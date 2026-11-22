@@ -1,0 +1,88 @@
+# Tugas akhir: PPO-L vs Stanley KAK, ringkasan + protokol uji mobil
+
+Setup uji (simulasi): lintasan nyata 36 stiker, tanpa ROI, v_real 0.11 m/s, noise detektor hasil kalibrasi, 10 seed noise.
+Lintasan nyata **tidak** dipakai untuk training maupun pemilihan checkpoint. Tabel lengkap ada di `final_table.md`.
+
+## 1. Hasil (apa adanya)
+
+| | RMS CTE [cm] | CTE maks [cm] | RMS HE [°] | max \|α\| [°] | lock [%] | osc > 1 Hz [°] (maks) | δ maks [°] | lulus KAK |
+|---|---|---|---|---|---|---|---|---|
+| Stanley k = 0.8 | 4.72 ± 0.08 | 14.6 | **11.54** | **12.7** | 98.51 | 0.27 (0.35) | 13.9 | 100 % |
+| Stanley k = 1.0 | 4.28 ± 0.06 | 11.8 | 12.31 | 14.7 | 98.42 | 0.17 (0.22) | 12.8 | 100 % |
+| Stanley k = 1.2 | 3.90 ± 0.06 | 12.7 | 12.96 | 16.4 | 98.34 | 0.13 (0.16) | 13.2 | 100 % |
+| **PPO-L car_final_c3** (3 seed) | **2.92 ± 0.23** | **11.6** | 14.08 ± 0.49 | 21.4 | **98.53** | 0.78 (1.23) | 21.3 | **100 %** |
+| (pembahasan) Stanley k = 4.0 | 2.07 | 9.8 | 15.97 | 31.5 | 98.62 | 1.82 | 24.6 | 100 % |
+
+c3 = w_dact 100, w_alpha 1, w_psi 1, w_e 2, e_ref 0.03. Varian ini dipilih karena skor validasinya (path acak) terbaik:
+lulus 99 %, 94 % episode osc < 1°. Varian lain di `final_table.md`.
+
+| Target | Tercapai? |
+|---|---|
+| RMS CTE lebih baik dari ketiga Stanley KAK | **ya**: 2.92 vs 3.90 / 4.28 / 4.72 cm (25–38 % lebih kecil) |
+| RMS HE lebih baik dari ketiga Stanley KAK | **tidak**: 14.08 vs 11.54 / 12.31 / 12.96° (tidak ada varian yang mencapai, terbaik c6 12.96) |
+| lock minimal setara | **ya**: 98.53 vs 98.34–98.51 % |
+| FOV (max \|α\|) minimal setara | **tidak**: 21.4 vs 12.7–16.4° |
+| osilasi < 1.0° | **tidak sepenuhnya**: rata-rata 0.78°, tetapi seed s2 maks 1.23° (s1 maks 0.76°, s3 0.95°) |
+| lulus KAK 100 % semua seed | **ya** (semua 6 varian, semua seed) |
+
+## 2. Mengapa HE tidak tercapai: diagnostik Pareto (`pareto_cte_he.png`, `pareto_diagnostic.json`)
+
+Semua 366 checkpoint dari 18 run (+ policy lama) dan Stanley k 0.3–4 dievaluasi di lintasan nyata. Ini hanya diagnostik,
+tidak dipakai untuk memilih policy.
+
+- **HE detektor praktis sama dengan α** (korelasi 0.96–0.98), dan bukan ψ geometris (0.3–0.5). HE diukur dari arah stiker di depan
+  (X ≈ 0.2–0.4 m), sehingga di tikungan R ≈ 0.5–0.6 m HE besar ketika mobil menempel garis. **Bagi Stanley, CTE dan HE berlawanan**:
+  k naik menurunkan CTE tetapi menaikkan HE (k 0.8: 4.72 / 11.5°, k 1.2: 3.90 / 13.0°).
+- **PPO-L mendominasi kurva Stanley.** Pada CTE yang sama, HE PPO-L ~1° lebih kecil (mis. CTE 3.9: Stanley 13.0°, PPO-L 11.8–11.9°),
+  atau pada HE yang sama CTE-nya ~0.5–0.8 cm lebih kecil.
+- **Target = CTE lebih baik dari k 1.2 DAN HE lebih baik dari k 0.8**, dua ujung kurva Stanley yang berbeda. **Tidak ada satu pun dari 366
+  checkpoint di daerah itu.** Yang terdekat (lulus, osc < 1°) adalah c2_s3 ckpt_0350 (CTE 3.81 / HE 11.92) dan c6_s3 last (4.08 / 11.48),
+  yang meleset ~0.4° atau ~0.2 cm.
+- Pemilihan checkpoint (lulus, lalu osc, lalu CTE + HE) memilih checkpoint ber-CTE kecil, dan di lintasan nyata HE-nya lebih tinggi
+  daripada di validasi (validasi c3 12.1°, nyata 14.1°). Lintasan nyata (R_min 0.50 m) ada di ujung tajam distribusi training (R_min 0.5–1.5 m).
+- Training: rata-rata 3 seed memenuhi batas cost di semua varian (J_C 14.5–14.8 ≤ 16.2; J_E 0.8–22 ≤ 24.7), tetapi per iterasi hanya
+  6–37 % feasible, dan λ belum turun ke 0 (c3 λ ≈ 72, `training_car_final_*.json`).
+
+## 3. Policy untuk mobil
+
+`deploy/models/policy_car_final_c3_s1.npz` (dari `runs/car_final_c3_s1/val_best.pt`, seed dengan skor validasi terbaik di c3:
+100 % episode osc < 1°). Seed ini di lintasan nyata (sim): RMS CTE 3.21 cm, RMS HE 13.39°, osc maks 0.76°, lulus 100 %.
+Prediksi Stanley k = 1: CTE 4.28 cm, HE 12.31°.
+
+- `python tests/test_deploy.py --ckpt runs/car_final_c3_s1/val_best.pt`: max |δ deploy − δ sim| = 6.8e-8 rad (1551 langkah, 28 tanpa lock).
+- Dry-run kode Pi + `pi_patch_rl_roi_delay.patch` (atau `stanley_field_rl.patch`) pada video 21 Nov: jalan sampai selesai tanpa error.
+- Simulator meremehkan CTE (~15 %, validasi Stanley 4.43 sim vs 5.10 mobil). Trim servo harus dikalibrasi karena policy simetris.
+
+## 4. Perintah uji mobil (tanpa ROI, 0.11 m/s = 75 RPM, tanpa ubah config.yaml)
+
+Laptop (folder `fov_safe_rl`):
+
+```bash
+python tests/test_deploy.py --ckpt runs/car_final_c3_s1/val_best.pt
+scp deploy/rl_steer.py deploy/lane_obs.py deploy/stanley_field_rl.patch pi@<ip>:~/stanley_field/
+scp deploy/models/policy_car_final_c3_s1.npz pi@<ip>:~/stanley_field/models/
+```
+
+Pi (`~/stanley_field`). Patch sekali; lewati bila patch Opsi B sudah terpasang, karena isinya sama plus ROI yang default mati:
+
+```bash
+cp stanley_field.py stanley_field.py.bak
+patch -p1 --dry-run < stanley_field_rl.patch && patch -p1 < stanley_field_rl.patch
+python3 stanley_field.py --dry-run --controller rl --rl-model models/policy_car_final_c3_s1.npz --rl-v 0.11   # cek arah setir, motor mati
+```
+
+Run bergantian, 3 kali masing-masing, start dari pose yang sama (titik awal lintasan, mobil lurus searah garis):
+
+```bash
+python3 stanley_field.py --controller stanley --k 1.0 --headless --auto-start 5 --max-time 40 --tag F_S1
+python3 stanley_field.py --controller rl --rl-model models/policy_car_final_c3_s1.npz --rl-v 0.11 --headless --auto-start 5 --max-time 40 --tag F_P1
+python3 stanley_field.py --controller stanley --k 1.0 --headless --auto-start 5 --max-time 40 --tag F_S2
+python3 stanley_field.py --controller rl --rl-model models/policy_car_final_c3_s1.npz --rl-v 0.11 --headless --auto-start 5 --max-time 40 --tag F_P2
+python3 stanley_field.py --controller stanley --k 1.0 --headless --auto-start 5 --max-time 40 --tag F_S3
+python3 stanley_field.py --controller rl --rl-model models/policy_car_final_c3_s1.npz --rl-v 0.11 --headless --auto-start 5 --max-time 40 --tag F_P3
+python3 analyze_run.py runs/*_F_S* runs/*_F_P* && cp runs/summary.csv runs/summary_final.csv
+```
+
+Laporkan per run: RMS CTE, CTE maks, RMS HE, lock %, osilasi > 1 Hz, δ maks, KAK lulus, selesai. Laporkan juga mean ± std per
+pengendali. Run yang dihentikan operator (SPACE) dihitung gagal. Prediksi sim yang akan diuji: CTE PPO-L lebih kecil (~1 cm), HE
+PPO-L lebih besar (~1°), keduanya lulus KAK.

@@ -27,7 +27,7 @@ NOISE_SEEDS = tuple(range(10))                      # seed noise di lintasan nya
 METRICS = ("cte_rms_cm", "cte_maks_cm", "he_rms_deg", "max_alpha_deg", "lock_%", "osc_amp_deg_>1Hz",
            "steer_maks_deg", "pass")
 LABELS = {"cte_rms_cm": "RMS CTE [cm]", "cte_maks_cm": "CTE maks [cm]", "he_rms_deg": "RMS HE [deg]",
-          "max_alpha_deg": "max |alpha| [deg]", "lock_%": "lock [%]", "osc_amp_deg_>1Hz": "osc >1 Hz [deg]",
+          "max_alpha_deg": "max \|alpha\| [deg]", "lock_%": "lock [%]", "osc_amp_deg_>1Hz": "osc >1 Hz [deg]",
           "steer_maks_deg": "delta maks [deg]", "pass": "lulus KAK [%]"}
 PRESET = "car_final"
 OSC_MAX = 1.0
@@ -217,7 +217,7 @@ def report(out, best_prefix, variants):
             b["he_rms_deg"] < min(x["he_rms_deg"] for x in kak))
         row("lock % >= Stanley KAK (min 0.2 % toleransi)", f"{b['lock_%']:.2f} vs maks {max(x['lock_%'] for x in kak):.2f} %",
             b["lock_%"] >= max(x["lock_%"] for x in kak) - 0.2)
-        row("max |alpha| <= Stanley KAK", f"{b['max_alpha_deg']:.2f} vs {', '.join(f'{x['max_alpha_deg']:.2f}' for x in kak)} deg",
+        row("max \|alpha\| <= Stanley KAK", f"{b['max_alpha_deg']:.2f} vs {', '.join(f'{x['max_alpha_deg']:.2f}' for x in kak)} deg",
             b["max_alpha_deg"] <= max(x["max_alpha_deg"] for x in kak))
         row("osilasi < 1.0 deg (semua episode)", f"maks {b['osc_max']:.2f} deg", b["osc_max"] < OSC_MAX)
         row("lulus KAK 100 % semua seed", f"seed terburuk {b['pass_min_seed']*100:.0f} %", b["pass_min_seed"] >= 1.0)
@@ -253,9 +253,58 @@ def plot_ts(out, rl_ckpt, seed=0):
     print("->", f"{out}/timeseries_k1_vs_ppol.png")
 
 
+def pareto(out, procs=None, seeds=(0, 1, 2, 3, 4)):
+    """DIAGNOSTIK (bukan pemilihan): semua checkpoint semua run car_final_* + Stanley k di lintasan nyata.
+    Menjawab: adakah kontroler yang mencapai CTE < Stanley k=1.2 DAN HE < Stanley k=0.8 sekaligus?"""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    cks = sorted(glob.glob("runs/car_final_c*_s*/ckpt_*.pt")) + sorted(glob.glob("runs/car_final_c*_s*/last.pt")) + \
+        [f"runs/car_v2abs_feas_s{s}/{c}" for s in (1, 2, 3) for c in ("best.pt", "last.pt")]
+    specs = [("rl", c) for c in cks] + [("stanley", k) for k in (0.3, 0.4, 0.5, 0.6, 0.7) + KAK_KS + OTHER_KS]
+    t0 = time.time()
+    with _pool(procs) as p:
+        rows = p.map(_real_job, [(sp, s) for sp in specs for s in seeds], chunksize=2)
+    res = {f"{sp[0]}:{sp[1]}": agg([r for r in rows if r["spec"] == list(sp)]) for sp in specs}
+    json.dump(dict(points=res, seeds=seeds), open(f"{out}/pareto_diagnostic.json", "w"), indent=1)
+    print(f"pareto: {len(rows)} episode, {time.time() - t0:.0f} s")
+    sr = json.load(open(f"{out}/stanley_real.json"))["per_k"]
+    c_t, h_t = sr["1.2"]["cte_rms_cm"], sr["0.8"]["he_rms_deg"]
+    fig, ax = plt.subplots(figsize=(8, 6))
+    rl = {k: v for k, v in res.items() if k.startswith("rl:")}
+    ok = [k for k, v in rl.items() if v["pass"] >= 1 and v["osc_max"] < OSC_MAX]
+    ax.scatter([rl[k]["cte_rms_cm"] for k in rl], [rl[k]["he_rms_deg"] for k in rl], s=10, c="lightgray",
+               label="checkpoint PPO-L (semua)")
+    ax.scatter([rl[k]["cte_rms_cm"] for k in ok], [rl[k]["he_rms_deg"] for k in ok], s=14, c="tab:red",
+               label="PPO-L lulus 100 % & osc < 1 deg")
+    st = sorted((float(k.split(":")[1]), v) for k, v in res.items() if k.startswith("stanley:"))
+    ax.plot([v["cte_rms_cm"] for _, v in st], [v["he_rms_deg"] for _, v in st], "o-", c="tab:blue", label="Stanley k")
+    for k, v in st:
+        ax.annotate(f"{k:g}", (v["cte_rms_cm"], v["he_rms_deg"]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+    ax.axvline(c_t, ls="--", c="k", lw=0.8)
+    ax.axhline(h_t, ls="--", c="k", lw=0.8)
+    ax.fill_between([0, c_t], 0, h_t, color="green", alpha=0.08, label="target (CTE < k1.2, HE < k0.8)")
+    ax.set_xlim(1.5, 6.5)
+    ax.set_ylim(9, 16.5)
+    ax.set_xlabel("RMS CTE [cm]")
+    ax.set_ylabel("RMS HE [deg]")
+    ax.set_title("Lintasan nyata 0.11 m/s (diagnostik, 5 seed noise)")
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(f"{out}/pareto_cte_he.png", dpi=120)
+    hit = [k for k in ok if rl[k]["cte_rms_cm"] < c_t and rl[k]["he_rms_deg"] < h_t]
+    print(f"checkpoint lulus & osc<1: {len(ok)} dari {len(rl)}; di daerah target: {len(hit)}")
+    for k in sorted(ok, key=lambda k: rl[k]["he_rms_deg"])[:10]:
+        v = rl[k]
+        print(f"  {k:48s} CTE {v['cte_rms_cm']:.2f}  HE {v['he_rms_deg']:.2f}  osc maks {v['osc_max']:.2f}  alpha {v['max_alpha_deg']:.1f}")
+    for k, v in st:
+        print(f"  stanley {k:4}: CTE {v['cte_rms_cm']:.2f}  HE {v['he_rms_deg']:.2f}  lulus {v['pass']*100:.0f} %")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["stanley", "costs", "select", "select_refs", "evalrl", "report", "plot"])
+    ap.add_argument("what", choices=["stanley", "costs", "select", "select_refs", "evalrl", "report", "plot", "pareto"])
     ap.add_argument("--runs", default="car_final_c1")
     ap.add_argument("--variants", default="", help="report: daftar varian dipisah koma")
     ap.add_argument("--ckname", default="val_best.pt")
@@ -276,6 +325,8 @@ def main():
         evalrl(a.out, a.runs, a.procs, a.ckname)
     elif a.what == "report":
         report(a.out, a.runs, [v for v in a.variants.split(",") if v])
+    elif a.what == "pareto":
+        pareto(a.out, a.procs)
     else:
         plot_ts(a.out, a.ckpt)
 

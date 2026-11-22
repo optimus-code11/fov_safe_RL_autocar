@@ -412,6 +412,30 @@ Hasil (detail dan protokol: `results/car/optionB/recommendation.md`):
   Stanley vs `deploy/models/policy_car_B_ext_s3.npz`, bergantian, ≥ 3 run masing-masing. `test_deploy` untuk policy ini:
   6.7e-8 rad.
 
+### Tugas akhir: PPO-L vs Stanley KAK (`results/car/final/`, `final.py`)
+
+Lintasan nyata, tanpa ROI, v_real 0.11 m/s, dengan noise. Pembanding Stanley KAK k = 0.8 / 1.0 / 1.2. Training di preset
+`car_final` (path acak berstiker R_min 0.5–1.5 m, panjang 2.5–4 m, v 0.09–0.15, noise ×0.7–1.5, delay 2 ± 1, gain ±10 %).
+
+```bash
+python final.py stanley && python final.py costs && python final.py select_refs
+bash results/car/final/train_sweep.sh                         # 6 kombinasi bobot x 3 seed -> runs/car_final_c*_s*
+python final.py select --runs car_final_c3 && python final.py evalrl --runs car_final_c3     # per varian
+python final.py report --runs car_final_c3 --variants car_final_c1,...,car_final_c6
+python final.py plot --ckpt runs/car_final_c3_s1/val_best.pt ; python final.py pareto       # pareto = diagnostik saja
+```
+
+Hasil (`final_summary.md`, `final_table.md`). Varian terbaik menurut validasi adalah c3 (w_dact 100, w_alpha 1), rata-rata 3 seed:
+
+- **RMS CTE 2.92 cm vs 3.90 / 4.28 / 4.72** (lebih baik dari ketiga Stanley KAK).
+- Lulus KAK 100 % untuk semua seed, dan lock setara.
+- **RMS HE 14.1° vs 11.5–13.0°, max |α| 21° vs 13–16°**: lebih buruk.
+- **Osilasi rata-rata 0.78°**, tetapi satu seed mencapai 1.23°.
+
+Diagnostik Pareto (366 checkpoint) menunjukkan HE detektor ≈ α dan CTE–HE saling berlawanan. PPO-L mendominasi kurva Stanley
+(~1° HE lebih kecil pada CTE sama), tetapi **tidak ada checkpoint yang sekaligus lebih baik dari k 1.2 di CTE dan dari k 0.8 di HE**.
+Policy uji mobil: `deploy/models/policy_car_final_c3_s1.npz`. Perintahnya ada di `final_summary.md`.
+
 ### Catatan untuk mobil (belum dieksekusi; ubah di Pi)
 
 1. **`actuator.rpm_min: 75`** memotong semua perintah kecepatan (v_cmd 0.12–0.30 m/s → 75 RPM), sehingga

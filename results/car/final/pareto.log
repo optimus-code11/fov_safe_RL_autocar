@@ -1,0 +1,26 @@
+pareto: 1905 episode, 364 s
+checkpoint lulus & osc<1: 85 dari 366; di daerah target: 0
+  rl:runs\car_final_c6_s3\last.pt                  CTE 4.08  HE 11.48  osc maks 0.49  alpha 11.5
+  rl:runs\car_final_c5_s3\ckpt_0425.pt             CTE 4.08  HE 11.66  osc maks 0.64  alpha 11.9
+  rl:runs\car_final_c4_s3\last.pt                  CTE 4.40  HE 11.70  osc maks 0.28  alpha 11.7
+  rl:runs/car_v2abs_feas_s1/last.pt                CTE 3.92  HE 11.77  osc maks 0.44  alpha 12.8
+  rl:runs\car_final_c6_s3\ckpt_0475.pt             CTE 3.99  HE 11.77  osc maks 0.51  alpha 12.5
+  rl:runs\car_final_c2_s3\ckpt_0450.pt             CTE 3.94  HE 11.82  osc maks 0.24  alpha 12.9
+  rl:runs\car_final_c2_s3\last.pt                  CTE 4.00  HE 11.90  osc maks 0.44  alpha 12.2
+  rl:runs\car_final_c1_s3\ckpt_0475.pt             CTE 3.97  HE 11.91  osc maks 0.27  alpha 13.0
+  rl:runs\car_final_c2_s3\ckpt_0350.pt             CTE 3.81  HE 11.92  osc maks 0.68  alpha 13.1
+  rl:runs\car_final_c2_s2\ckpt_0350.pt             CTE 3.95  HE 11.92  osc maks 0.30  alpha 13.4
+  stanley  0.3: CTE 6.66  HE 8.76  lulus 0 %
+  stanley  0.4: CTE 6.13  HE 9.40  lulus 0 %
+  stanley  0.5: CTE 5.67  HE 10.05  lulus 0 %
+  stanley  0.6: CTE 5.30  HE 10.58  lulus 0 %
+  stanley  0.7: CTE 5.02  HE 11.10  lulus 60 %
+  stanley 0.75: CTE 4.87  HE 11.41  lulus 100 %
+  stanley  0.8: CTE 4.72  HE 11.56  lulus 100 %
+  stanley  1.0: CTE 4.28  HE 12.23  lulus 100 %
+  stanley  1.2: CTE 3.89  HE 12.94  lulus 100 %
+  stanley  1.5: CTE 3.56  HE 13.72  lulus 100 %
+  stanley  2.0: CTE 3.05  HE 14.62  lulus 100 %
+  stanley  2.5: CTE 2.66  HE 15.05  lulus 100 %
+  stanley  3.0: CTE 2.42  HE 15.34  lulus 100 %
+  stanley  4.0: CTE 2.05  HE 15.87  lulus 100 %

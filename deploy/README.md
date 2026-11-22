@@ -80,6 +80,9 @@ python3 stanley_field.py --roi-x-max 0.45 --extra-delay 1        # ROI X <= 0.45
 `bev.yaml` dan ukuran BEV tidak berubah. Dengan delay buatan, observasi PPO-L tetap memakai sudut SEBELUM delay (sama dengan
 simulator). Log `delta_sent_rad` berisi sudut yang benar-benar dikirim (sesudah delay).
 
+Policy tugas akhir (tanpa ROI, 0.11 m/s): `models/policy_car_final_c3_s1.npz` (`runs/car_final_c3_s1/val_best.pt`, `test_deploy`
+6.8e-8 rad). Perintah uji ada di `results/car/final/final_summary.md`.
+
 Policy untuk uji Opsi B: `models/policy_car_B_ext_s3.npz` (dari `runs/car_B_ext_s3/val_best.pt`, `test_deploy` 6.7e-8 rad).
 `models/policy_car.npz` lama tidak diubah. Skenario, perintah persis, dan kriteria keputusan: `results/car/optionB/recommendation.md`.
 
