@@ -1,0 +1,39 @@
+stanley: 100 episode, 35 s
+  k= 0.8: cte_rms_   4.72  cte_maks  14.60  he_rms_d  11.54  max_alph  12.72  lock_%  98.51  osc_amp_   0.27  steer_ma  13.93  pass   1.00
+  k= 1.0: cte_rms_   4.28  cte_maks  11.79  he_rms_d  12.31  max_alph  14.68  lock_%  98.42  osc_amp_   0.17  steer_ma  12.83  pass   1.00
+  k= 1.2: cte_rms_   3.90  cte_maks  12.70  he_rms_d  12.96  max_alph  16.35  lock_%  98.34  osc_amp_   0.13  steer_ma  13.21  pass   1.00
+  k= 0.5: cte_rms_   5.66  cte_maks  15.16  he_rms_d  10.03  max_alph   9.24  lock_%  98.30  osc_amp_   0.48  steer_ma  15.12  pass   0.00
+  k=0.75: cte_rms_   4.86  cte_maks  13.98  he_rms_d  11.34  max_alph  12.13  lock_%  98.37  osc_amp_   0.34  steer_ma  13.14  pass   1.00
+  k= 1.5: cte_rms_   3.56  cte_maks  11.54  he_rms_d  13.75  max_alph  18.33  lock_%  98.28  osc_amp_   0.30  steer_ma  15.79  pass   1.00
+  k= 2.0: cte_rms_   3.02  cte_maks  10.89  he_rms_d  14.57  max_alph  22.92  lock_%  98.52  osc_amp_   0.63  steer_ma  19.70  pass   1.00
+  k= 2.5: cte_rms_   2.67  cte_maks  10.05  he_rms_d  15.15  max_alph  26.20  lock_%  98.52  osc_amp_   0.95  steer_ma  22.01  pass   1.00
+  k= 3.0: cte_rms_   2.38  cte_maks   9.05  he_rms_d  15.26  max_alph  28.48  lock_%  98.45  osc_amp_   1.17  steer_ma  23.97  pass   1.00
+  k= 4.0: cte_rms_   2.07  cte_maks   9.82  he_rms_d  15.97  max_alph  31.50  lock_%  98.62  osc_amp_   1.82  steer_ma  24.63  pass   1.00
+cost: 1800 episode, 280 s
+stanley:0.8                          J_C   14.0  J_E   122.2  selesai 1.00  langkah 939
+stanley:1.0                          J_C   13.8  J_E    62.3  selesai 1.00  langkah 938
+stanley:1.2                          J_C   14.1  J_E    21.5  selesai 1.00  langkah 938
+rl:runs/car_v2abs_feas_s1/best.pt    J_C   14.2  J_E     2.1  selesai 1.00  langkah 941
+rl:runs/car_v2abs_feas_s1/last.pt    J_C   13.8  J_E    35.2  selesai 1.00  langkah 937
+rl:runs/car_v2abs_feas_s2/best.pt    J_C   14.1  J_E     0.0  selesai 1.00  langkah 946
+rl:runs/car_v2abs_feas_s2/last.pt    J_C   13.9  J_E    24.9  selesai 1.00  langkah 938
+rl:runs/car_v2abs_feas_s3/best.pt    J_C   14.1  J_E     1.4  selesai 1.00  langkah 942
+rl:runs/car_v2abs_feas_s3/last.pt    J_C   14.0  J_E    14.8  selesai 1.00  langkah 937
+acuan rl:runs/car_v2abs_feas_s2/best.pt -> d = 16.2, d_e = 0.0
+  stanley:0.8                          lulus  75.0 %  osc<1 100.0 %  osc 0.21  CTE 4.25  HE 10.76
+  stanley:1.0                          lulus  82.5 %  osc<1 100.0 %  osc 0.14  CTE 3.75  HE 11.16
+  stanley:1.2                          lulus  95.0 %  osc<1 100.0 %  osc 0.11  CTE 3.38  HE 11.44
+  runs/car_v2abs_feas_s1/best.pt       lulus  97.5 %  osc<1  32.5 %  osc 1.24  CTE 3.01  HE 11.53
+  runs/car_v2abs_feas_s1/last.pt       lulus  80.0 %  osc<1 100.0 %  osc 0.25  CTE 3.65  HE 11.04
+  runs/car_v2abs_feas_s2/best.pt       lulus  97.5 %  osc<1   0.0 %  osc 2.57  CTE 2.54  HE 11.90
+  runs/car_v2abs_feas_s2/last.pt       lulus  85.0 %  osc<1  85.0 %  osc 0.68  CTE 3.53  HE 11.14
+  runs/car_v2abs_feas_s3/best.pt       lulus  97.5 %  osc<1  30.0 %  osc 1.40  CTE 2.87  HE 11.66
+  runs/car_v2abs_feas_s3/last.pt       lulus  95.0 %  osc<1 100.0 %  osc 0.23  CTE 3.32  HE 11.31
+car_v2abs_feas@best: cte_rms_   3.07±0.20  cte_maks  11.11±0.93  he_rms_d  12.92±0.38  max_alph  19.47±1.94  lock_%  98.54±0.05  osc_amp_   2.45±0.76  steer_ma  19.68±1.30  pass   1.00±0.00
+   runs/car_v2abs_feas_s1/best.pt: lulus 100 %  osc maks 2.27  CTE 3.23  HE 12.44
+   runs/car_v2abs_feas_s2/best.pt: lulus 100 %  osc maks 4.60  CTE 2.79  HE 13.36
+   runs/car_v2abs_feas_s3/best.pt: lulus 100 %  osc maks 2.64  CTE 3.17  HE 12.96
+car_v2abs_feas@last: cte_rms_   3.80±0.09  cte_maks  12.46±0.33  he_rms_d  12.04±0.35  max_alph  14.35±1.12  lock_%  98.52±0.05  osc_amp_   0.50±0.22  steer_ma  15.00±0.67  pass   1.00±0.00
+   runs/car_v2abs_feas_s1/last.pt: lulus 100 %  osc maks 0.44  CTE 3.93  HE 11.79
+   runs/car_v2abs_feas_s2/last.pt: lulus 100 %  osc maks 1.21  CTE 3.75  HE 11.80
+   runs/car_v2abs_feas_s3/last.pt: lulus 100 %  osc maks 0.45  CTE 3.72  HE 12.53

@@ -96,6 +96,7 @@ class CarConfig:
     # --- path training (lintasan nyata TIDAK dipakai untuk training)
     train_min_radius: float = 0.4       # [m] R minimum path acak
     train_path_len: tuple = (3.0, 5.0)  # [m] panjang path acak (tanpa lead-in 0.3 m)
+    train_min_radius_range: tuple = None  # DR: R_min path acak ~ U(a, b) per episode (None = train_min_radius tetap)
     # --- kontroler Pi (untuk Stanley "persis seperti di mobil" dan v_ref)
     pi_controller: dict = field(default_factory=lambda: dict(
         k=1.0, k_soft=0.1, heading_gain=1.0, v_max_mps=0.3, v_min_mps=0.12, slow_cte_gain=4.0, slow_he_gain=1.0))
@@ -255,5 +256,20 @@ def car_B_ext_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_B_EXT), kw)
 
 
+# --- Final (tugas): distribusi training mendekati kondisi nyata; lintasan nyata TIDAK dipakai untuk training
+TRAIN_FINAL = dict(train_min_radius_range=(0.5, 1.5), train_path_len=(2.5, 4.0),   # path acak berstiker
+                   v_range_abs=(0.09, 0.15),          # v_real 0.11 +- ~0.03
+                   noise_scale_range=(0.7, 1.5),      # noise detektor x0.7-1.5
+                   act_delay_range=(1, 3),            # delay nominal 2 +- 1
+                   g_range=(0.9, 1.1),                # gain setir +-10 %
+                   dash_period=0.0855)
+
+
+def car_final_config(**kw) -> EnvConfig:
+    """Tugas akhir: car_train + DR mendekati kondisi nyata (R_min 0.5-1.5 m, panjang 2.5-4 m, v 0.09-0.15,
+    noise x0.7-1.5, delay 2 +- 1, gain +-10 %). Tanpa ROI, tanpa delay buatan."""
+    return _apply(car_train_config(**TRAIN_FINAL), kw)
+
+
 PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
-           "car_B": car_B_config, "car_B_ext": car_B_ext_config}
+           "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config}

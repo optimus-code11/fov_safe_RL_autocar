@@ -1,0 +1,2949 @@
+{
+ "scores": {
+  "stanley:0.8": {
+   "pass_rate": 0.75,
+   "osc_ok": 1.0,
+   "osc": 0.20925,
+   "cte": 4.25475,
+   "he": 10.76325
+  },
+  "stanley:1.0": {
+   "pass_rate": 0.825,
+   "osc_ok": 1.0,
+   "osc": 0.1385,
+   "cte": 3.75475,
+   "he": 11.162
+  },
+  "stanley:1.2": {
+   "pass_rate": 0.95,
+   "osc_ok": 1.0,
+   "osc": 0.11324999999999999,
+   "cte": 3.3822500000000004,
+   "he": 11.43725
+  },
+  "runs/car_v2abs_feas_s1/best.pt": {
+   "pass_rate": 0.975,
+   "osc_ok": 0.325,
+   "osc": 1.2432500000000002,
+   "cte": 3.0127499999999996,
+   "he": 11.52975
+  },
+  "runs/car_v2abs_feas_s1/last.pt": {
+   "pass_rate": 0.8,
+   "osc_ok": 1.0,
+   "osc": 0.24924999999999997,
+   "cte": 3.65175,
+   "he": 11.035
+  },
+  "runs/car_v2abs_feas_s2/best.pt": {
+   "pass_rate": 0.975,
+   "osc_ok": 0.0,
+   "osc": 2.56525,
+   "cte": 2.54425,
+   "he": 11.89825
+  },
+  "runs/car_v2abs_feas_s2/last.pt": {
+   "pass_rate": 0.85,
+   "osc_ok": 0.85,
+   "osc": 0.6837500000000001,
+   "cte": 3.52725,
+   "he": 11.141499999999999
+  },
+  "runs/car_v2abs_feas_s3/best.pt": {
+   "pass_rate": 0.975,
+   "osc_ok": 0.3,
+   "osc": 1.3984999999999999,
+   "cte": 2.87225,
+   "he": 11.657
+  },
+  "runs/car_v2abs_feas_s3/last.pt": {
+   "pass_rate": 0.95,
+   "osc_ok": 1.0,
+   "osc": 0.231,
+   "cte": 3.3175,
+   "he": 11.30775
+  }
+ },
+ "rows": [
+  {
+   "ck": "stanley:0.8",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 1.98,
+   "he": 6.56
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 1,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 5.24,
+   "he": 10.59
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.36,
+   "cte": 4.0,
+   "he": 9.18
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.87,
+   "he": 10.62
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.21,
+   "cte": 2.19,
+   "he": 4.58
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 4.24,
+   "he": 19.62
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.29,
+   "cte": 8.94,
+   "he": 20.77
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 7,
+   "passed": false,
+   "osc": 0.16,
+   "cte": 5.59,
+   "he": 11.34
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 2.66,
+   "he": 8.97
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 3.45,
+   "he": 13.17
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 10,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 5.3,
+   "he": 11.09
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.29,
+   "cte": 5.89,
+   "he": 16.37
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 2.2,
+   "he": 6.07
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.36,
+   "cte": 6.88,
+   "he": 16.67
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.24,
+   "cte": 2.65,
+   "he": 5.56
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.24,
+   "cte": 4.25,
+   "he": 9.11
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 2.92,
+   "he": 5.95
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.27,
+   "he": 7.31
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.13,
+   "cte": 5.69,
+   "he": 15.25
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 4.6,
+   "he": 9.94
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 2.17,
+   "he": 6.4
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 3.5,
+   "he": 7.87
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.23,
+   "cte": 4.06,
+   "he": 8.83
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 3.89,
+   "he": 9.77
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.7,
+   "he": 11.85
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 2.83,
+   "he": 8.86
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.27,
+   "cte": 3.96,
+   "he": 8.23
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 4.97,
+   "he": 9.4
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 2.7,
+   "he": 6.18
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.16,
+   "cte": 6.7,
+   "he": 14.42
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.28,
+   "cte": 4.55,
+   "he": 10.6
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.64,
+   "he": 7.67
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.29,
+   "cte": 4.93,
+   "he": 11.15
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.25,
+   "cte": 2.61,
+   "he": 7.06
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 4.6,
+   "he": 9.35
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 35,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 4.73,
+   "he": 12.13
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 36,
+   "passed": false,
+   "osc": 0.24,
+   "cte": 6.33,
+   "he": 21.79
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.25,
+   "cte": 4.5,
+   "he": 15.03
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.66,
+   "he": 7.95
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.16,
+   "cte": 6.35,
+   "he": 17.27
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 1.88,
+   "he": 6.7
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.53,
+   "he": 11.11
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.68,
+   "he": 9.83
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.63,
+   "he": 11.49
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 2.26,
+   "he": 5.84
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 3.65,
+   "he": 19.3
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 7.82,
+   "he": 21.73
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.86,
+   "he": 12.0
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.41,
+   "he": 8.98
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.07,
+   "he": 13.42
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.39,
+   "he": 11.11
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 5.12,
+   "he": 17.01
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 2.02,
+   "he": 5.86
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 6.13,
+   "he": 17.68
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 2.32,
+   "he": 5.59
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 3.59,
+   "he": 9.23
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.62,
+   "he": 6.42
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.01,
+   "he": 7.85
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.09,
+   "cte": 5.18,
+   "he": 15.97
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.11,
+   "he": 10.71
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 1.97,
+   "he": 6.54
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.95,
+   "he": 7.82
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.53,
+   "he": 9.03
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.58,
+   "he": 10.58
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.32,
+   "he": 12.39
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 2.49,
+   "he": 8.85
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 3.51,
+   "he": 8.73
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.31,
+   "he": 9.78
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.54,
+   "he": 6.59
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.67,
+   "he": 14.78
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 3.93,
+   "he": 10.56
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.13,
+   "he": 7.96
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 4.38,
+   "he": 11.82
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 2.38,
+   "he": 7.41
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.95,
+   "he": 9.74
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 35,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 3.98,
+   "he": 12.32
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 36,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.48,
+   "he": 22.28
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.0,
+   "he": 15.67
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 3.33,
+   "he": 8.24
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.08,
+   "cte": 5.48,
+   "he": 17.56
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 1.83,
+   "he": 6.85
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 3.94,
+   "he": 11.21
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.07,
+   "cte": 3.48,
+   "he": 10.85
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.43,
+   "he": 12.08
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 1.97,
+   "he": 5.43
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 3.31,
+   "he": 19.21
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 6.94,
+   "he": 22.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 4.27,
+   "he": 12.21
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 2.22,
+   "he": 9.22
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.77,
+   "he": 13.56
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.99,
+   "he": 11.77
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 11,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 4.65,
+   "he": 17.88
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.07,
+   "cte": 1.88,
+   "he": 5.85
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 5.67,
+   "he": 18.76
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.14,
+   "he": 5.75
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 3.38,
+   "he": 10.02
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 2.25,
+   "he": 6.38
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 2.69,
+   "he": 8.22
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 18,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 4.41,
+   "he": 16.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 3.61,
+   "he": 10.79
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 1.9,
+   "he": 6.68
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.83,
+   "he": 8.23
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.19,
+   "he": 9.37
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.06,
+   "cte": 3.25,
+   "he": 10.77
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 2.94,
+   "he": 12.45
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.35,
+   "he": 9.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.13,
+   "he": 8.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 3.69,
+   "he": 9.58
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 2.36,
+   "he": 6.81
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 29,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 4.78,
+   "he": 14.44
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.45,
+   "he": 10.92
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.07,
+   "cte": 2.76,
+   "he": 8.12
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.96,
+   "he": 12.17
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 2.27,
+   "he": 7.77
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 3.6,
+   "he": 10.31
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 35,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.6,
+   "he": 12.56
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.23,
+   "cte": 4.96,
+   "he": 22.79
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.54,
+   "he": 15.54
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.05,
+   "he": 8.71
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 39,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 4.85,
+   "he": 17.83
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.99,
+   "cte": 1.96,
+   "he": 7.43
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 2.05,
+   "cte": 3.08,
+   "he": 11.21
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 1.65,
+   "cte": 2.85,
+   "he": 10.97
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 1.09,
+   "cte": 2.8,
+   "he": 10.79
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 1.29,
+   "cte": 1.61,
+   "he": 5.38
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 1.01,
+   "cte": 4.39,
+   "he": 19.31
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 1.37,
+   "cte": 6.05,
+   "he": 22.47
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.93,
+   "cte": 3.52,
+   "he": 12.92
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.7,
+   "cte": 2.28,
+   "he": 9.14
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.86,
+   "cte": 3.05,
+   "he": 13.2
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 2.11,
+   "cte": 3.13,
+   "he": 11.67
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 11,
+   "passed": true,
+   "osc": 1.42,
+   "cte": 4.22,
+   "he": 17.68
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.66,
+   "cte": 1.78,
+   "he": 5.8
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 13,
+   "passed": true,
+   "osc": 1.13,
+   "cte": 4.86,
+   "he": 18.75
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 1.26,
+   "cte": 1.8,
+   "he": 5.89
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 2.41,
+   "cte": 2.83,
+   "he": 10.15
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.83,
+   "cte": 1.76,
+   "he": 6.35
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 1.02,
+   "cte": 2.31,
+   "he": 8.73
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 18,
+   "passed": true,
+   "osc": 0.77,
+   "cte": 3.94,
+   "he": 15.79
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 1.31,
+   "cte": 2.96,
+   "he": 11.19
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.73,
+   "cte": 1.88,
+   "he": 7.21
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 1.07,
+   "cte": 2.42,
+   "he": 8.59
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 1.44,
+   "cte": 2.64,
+   "he": 9.75
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 1.75,
+   "cte": 2.87,
+   "he": 10.83
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.72,
+   "cte": 2.85,
+   "he": 11.91
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.91,
+   "cte": 2.23,
+   "he": 8.92
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 1.28,
+   "cte": 2.53,
+   "he": 8.86
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 1.68,
+   "cte": 2.94,
+   "he": 9.87
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 1.65,
+   "cte": 2.24,
+   "he": 7.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 1.87,
+   "cte": 4.19,
+   "he": 15.39
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 1.54,
+   "cte": 2.91,
+   "he": 11.06
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.49,
+   "cte": 2.22,
+   "he": 8.37
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 2.08,
+   "cte": 3.45,
+   "he": 12.35
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 1.23,
+   "cte": 2.08,
+   "he": 7.91
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 1.18,
+   "cte": 2.86,
+   "he": 10.19
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 35,
+   "passed": true,
+   "osc": 1.04,
+   "cte": 3.26,
+   "he": 12.92
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 1.07,
+   "cte": 4.87,
+   "he": 21.91
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.98,
+   "cte": 3.83,
+   "he": 15.93
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.7,
+   "cte": 2.59,
+   "he": 9.42
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/best.pt",
+   "seed": 39,
+   "passed": true,
+   "osc": 1.46,
+   "cte": 4.47,
+   "he": 17.75
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 1.91,
+   "he": 6.48
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.46,
+   "cte": 3.87,
+   "he": 10.73
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.23,
+   "cte": 3.38,
+   "he": 9.89
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 3.43,
+   "he": 10.76
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 1.82,
+   "he": 5.06
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 5,
+   "passed": false,
+   "osc": 0.37,
+   "cte": 5.15,
+   "he": 18.97
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 7.41,
+   "he": 21.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 4.39,
+   "he": 11.91
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 2.72,
+   "he": 9.01
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.26,
+   "cte": 3.68,
+   "he": 12.99
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.98,
+   "he": 11.08
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 5.16,
+   "he": 16.74
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.21,
+   "cte": 2.08,
+   "he": 6.33
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.29,
+   "cte": 5.89,
+   "he": 17.41
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.24,
+   "cte": 2.11,
+   "he": 5.8
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.34,
+   "cte": 3.42,
+   "he": 9.53
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 2.29,
+   "he": 6.41
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.73,
+   "he": 7.95
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 5.03,
+   "he": 15.49
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.67,
+   "he": 10.4
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 2.22,
+   "he": 6.77
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 2.77,
+   "he": 7.88
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.37,
+   "cte": 3.31,
+   "he": 9.43
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 3.48,
+   "he": 10.37
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.37,
+   "he": 11.55
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 2.81,
+   "he": 9.08
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.23,
+   "cte": 3.13,
+   "he": 8.59
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.25,
+   "cte": 3.58,
+   "he": 9.42
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.25,
+   "cte": 2.21,
+   "he": 6.32
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.34,
+   "cte": 5.44,
+   "he": 15.28
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.45,
+   "cte": 3.67,
+   "he": 10.62
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 2.9,
+   "he": 8.24
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.76,
+   "cte": 4.31,
+   "he": 12.19
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.35,
+   "cte": 2.48,
+   "he": 7.55
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.28,
+   "cte": 3.51,
+   "he": 9.72
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 35,
+   "passed": true,
+   "osc": 0.24,
+   "cte": 3.92,
+   "he": 12.17
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 36,
+   "passed": false,
+   "osc": 0.24,
+   "cte": 5.76,
+   "he": 21.42
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 4.55,
+   "he": 15.03
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 3.11,
+   "he": 8.78
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s1/last.pt",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.42,
+   "cte": 5.42,
+   "he": 16.82
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 1.65,
+   "cte": 1.77,
+   "he": 7.67
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 3.95,
+   "cte": 2.48,
+   "he": 11.42
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 3.68,
+   "cte": 2.46,
+   "he": 11.9
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 2.12,
+   "cte": 2.43,
+   "he": 11.68
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 2.25,
+   "cte": 1.32,
+   "he": 5.63
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 1.82,
+   "cte": 3.81,
+   "he": 19.39
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 4.14,
+   "cte": 5.19,
+   "he": 23.25
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 1.86,
+   "cte": 2.79,
+   "he": 12.99
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 1.27,
+   "cte": 1.91,
+   "he": 9.29
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 1.37,
+   "cte": 2.54,
+   "he": 13.05
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 3.2,
+   "cte": 2.63,
+   "he": 12.07
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 11,
+   "passed": true,
+   "osc": 3.73,
+   "cte": 3.65,
+   "he": 18.56
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 1.61,
+   "cte": 1.53,
+   "he": 5.79
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 13,
+   "passed": true,
+   "osc": 3.0,
+   "cte": 4.14,
+   "he": 19.76
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 2.41,
+   "cte": 1.71,
+   "he": 6.51
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 2.49,
+   "cte": 2.47,
+   "he": 10.54
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 2.03,
+   "cte": 1.54,
+   "he": 6.88
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 2.36,
+   "cte": 1.91,
+   "he": 9.06
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 18,
+   "passed": true,
+   "osc": 1.42,
+   "cte": 3.24,
+   "he": 16.26
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 4.92,
+   "cte": 2.37,
+   "he": 11.17
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 2.06,
+   "cte": 1.53,
+   "he": 7.2
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 4.09,
+   "cte": 2.05,
+   "he": 8.89
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 2.98,
+   "cte": 2.22,
+   "he": 9.91
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 2.51,
+   "cte": 2.38,
+   "he": 11.35
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 1.45,
+   "cte": 2.33,
+   "he": 12.12
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 1.36,
+   "cte": 1.99,
+   "he": 9.6
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 2.13,
+   "cte": 2.11,
+   "he": 9.29
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 3.81,
+   "cte": 2.46,
+   "he": 9.95
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 2.39,
+   "cte": 1.82,
+   "he": 7.58
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 3.16,
+   "cte": 3.48,
+   "he": 15.88
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 3.32,
+   "cte": 2.49,
+   "he": 11.58
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 1.06,
+   "cte": 1.78,
+   "he": 8.49
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 2.12,
+   "cte": 2.89,
+   "he": 12.63
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 2.18,
+   "cte": 1.9,
+   "he": 8.14
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 4.58,
+   "cte": 2.46,
+   "he": 10.68
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 35,
+   "passed": true,
+   "osc": 2.66,
+   "cte": 2.63,
+   "he": 12.97
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 1.64,
+   "cte": 4.29,
+   "he": 22.9
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 2.15,
+   "cte": 3.17,
+   "he": 16.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 2.24,
+   "cte": 2.25,
+   "he": 9.82
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/best.pt",
+   "seed": 39,
+   "passed": true,
+   "osc": 3.44,
+   "cte": 3.65,
+   "he": 17.85
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.37,
+   "cte": 2.08,
+   "he": 6.79
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.93,
+   "cte": 3.69,
+   "he": 11.22
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.82,
+   "cte": 3.31,
+   "he": 10.31
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.28,
+   "cte": 3.35,
+   "he": 10.67
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.59,
+   "cte": 1.74,
+   "he": 5.1
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 5,
+   "passed": false,
+   "osc": 0.29,
+   "cte": 5.32,
+   "he": 18.59
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 1.51,
+   "cte": 6.87,
+   "he": 23.18
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.59,
+   "cte": 4.03,
+   "he": 12.13
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.34,
+   "cte": 2.67,
+   "he": 8.76
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.38,
+   "cte": 3.8,
+   "he": 12.68
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 1.13,
+   "cte": 3.71,
+   "he": 11.25
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 11,
+   "passed": false,
+   "osc": 2.02,
+   "cte": 5.14,
+   "he": 16.94
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 1.93,
+   "he": 5.44
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.62,
+   "cte": 5.61,
+   "he": 17.9
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.56,
+   "cte": 2.06,
+   "he": 5.85
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.63,
+   "cte": 3.23,
+   "he": 9.74
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.69,
+   "cte": 2.18,
+   "he": 6.57
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.69,
+   "cte": 2.67,
+   "he": 8.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 18,
+   "passed": true,
+   "osc": 0.24,
+   "cte": 4.83,
+   "he": 15.57
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.96,
+   "cte": 3.56,
+   "he": 10.77
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.07,
+   "he": 6.51
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.56,
+   "cte": 2.72,
+   "he": 8.39
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.62,
+   "cte": 3.05,
+   "he": 9.26
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.58,
+   "cte": 3.36,
+   "he": 10.22
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.5,
+   "he": 11.44
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.36,
+   "cte": 2.83,
+   "he": 9.01
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.57,
+   "cte": 2.99,
+   "he": 8.85
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.66,
+   "cte": 3.37,
+   "he": 9.71
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.33,
+   "cte": 2.37,
+   "he": 6.94
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 0.73,
+   "cte": 4.74,
+   "he": 15.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 1.56,
+   "cte": 3.53,
+   "he": 10.78
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.28,
+   "cte": 2.65,
+   "he": 8.02
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 1.76,
+   "cte": 3.97,
+   "he": 11.9
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.52,
+   "cte": 2.45,
+   "he": 7.55
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 1.31,
+   "cte": 3.26,
+   "he": 9.86
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 35,
+   "passed": true,
+   "osc": 0.82,
+   "cte": 3.93,
+   "he": 12.37
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 36,
+   "passed": false,
+   "osc": 0.44,
+   "cte": 5.79,
+   "he": 21.54
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.38,
+   "cte": 4.63,
+   "he": 15.02
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.6,
+   "cte": 2.9,
+   "he": 8.66
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s2/last.pt",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.95,
+   "cte": 5.2,
+   "he": 16.71
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 1.2,
+   "cte": 1.64,
+   "he": 6.76
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 2.88,
+   "cte": 2.94,
+   "he": 11.5
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 1.76,
+   "cte": 2.67,
+   "he": 11.24
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 1.2,
+   "cte": 2.76,
+   "he": 11.5
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 1.15,
+   "cte": 1.47,
+   "he": 5.51
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.94,
+   "cte": 4.27,
+   "he": 19.18
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 2.05,
+   "cte": 6.02,
+   "he": 22.5
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 1.81,
+   "cte": 3.22,
+   "he": 12.47
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.89,
+   "cte": 2.18,
+   "he": 9.29
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.77,
+   "cte": 2.91,
+   "he": 13.12
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 1.7,
+   "cte": 3.03,
+   "he": 12.11
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 11,
+   "passed": true,
+   "osc": 1.5,
+   "cte": 4.17,
+   "he": 18.08
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.87,
+   "cte": 1.76,
+   "he": 6.04
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 13,
+   "passed": true,
+   "osc": 1.74,
+   "cte": 4.69,
+   "he": 19.01
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 1.27,
+   "cte": 1.79,
+   "he": 6.17
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 1.41,
+   "cte": 2.78,
+   "he": 10.64
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 1.6,
+   "cte": 1.76,
+   "he": 6.77
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 1.77,
+   "cte": 2.24,
+   "he": 9.03
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 18,
+   "passed": true,
+   "osc": 1.09,
+   "cte": 3.78,
+   "he": 15.92
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 1.93,
+   "cte": 2.66,
+   "he": 10.92
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.8,
+   "cte": 1.75,
+   "he": 7.19
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.94,
+   "cte": 2.26,
+   "he": 8.71
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 1.6,
+   "cte": 2.43,
+   "he": 9.53
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 1.57,
+   "cte": 2.75,
+   "he": 11.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.81,
+   "cte": 2.6,
+   "he": 11.78
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.83,
+   "cte": 2.15,
+   "he": 9.19
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 1.6,
+   "cte": 2.43,
+   "he": 9.38
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 1.79,
+   "cte": 2.74,
+   "he": 9.92
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.85,
+   "cte": 1.87,
+   "he": 7.09
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 1.72,
+   "cte": 4.01,
+   "he": 15.46
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 1.71,
+   "cte": 2.82,
+   "he": 11.4
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.7,
+   "cte": 2.03,
+   "he": 8.39
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 2.52,
+   "cte": 3.2,
+   "he": 12.3
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 1.45,
+   "cte": 2.01,
+   "he": 7.99
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.98,
+   "cte": 2.84,
+   "he": 10.88
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 35,
+   "passed": true,
+   "osc": 1.54,
+   "cte": 2.96,
+   "he": 12.73
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.92,
+   "cte": 4.92,
+   "he": 22.1
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 1.35,
+   "cte": 3.61,
+   "he": 15.84
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 1.57,
+   "cte": 2.55,
+   "he": 9.74
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/best.pt",
+   "seed": 39,
+   "passed": true,
+   "osc": 1.16,
+   "cte": 4.22,
+   "he": 17.67
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 1.79,
+   "he": 6.69
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.28,
+   "cte": 3.69,
+   "he": 11.14
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 3.14,
+   "he": 10.26
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.16,
+   "he": 11.13
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 1.8,
+   "he": 5.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.34,
+   "cte": 4.23,
+   "he": 19.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.4,
+   "cte": 6.92,
+   "he": 22.82
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 3.87,
+   "he": 11.75
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.39,
+   "he": 8.95
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.1,
+   "he": 13.0
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.27,
+   "cte": 3.75,
+   "he": 11.63
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 11,
+   "passed": true,
+   "osc": 0.29,
+   "cte": 4.62,
+   "he": 17.51
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 1.9,
+   "he": 5.91
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.38,
+   "cte": 5.44,
+   "he": 18.33
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 1.98,
+   "he": 5.71
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.21,
+   "cte": 3.07,
+   "he": 9.48
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 2.04,
+   "he": 6.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.49,
+   "he": 8.1
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 18,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 4.36,
+   "he": 15.58
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.21,
+   "cte": 3.38,
+   "he": 10.75
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 1.9,
+   "he": 6.7
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.21,
+   "cte": 2.68,
+   "he": 8.25
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.25,
+   "cte": 2.94,
+   "he": 9.23
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.19,
+   "he": 10.74
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.08,
+   "he": 12.18
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 2.56,
+   "he": 9.36
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 2.95,
+   "he": 8.9
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.3,
+   "cte": 3.42,
+   "he": 9.77
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.23,
+   "cte": 2.29,
+   "he": 7.0
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 0.26,
+   "cte": 4.79,
+   "he": 14.89
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.47,
+   "cte": 3.38,
+   "he": 10.99
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.6,
+   "he": 8.24
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 3.94,
+   "he": 12.25
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.22,
+   "he": 7.62
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.36,
+   "cte": 3.39,
+   "he": 10.19
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 35,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 3.54,
+   "he": 12.49
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.37,
+   "cte": 4.96,
+   "he": 22.35
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 4.03,
+   "he": 15.74
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.26,
+   "cte": 2.92,
+   "he": 8.85
+  },
+  {
+   "ck": "runs/car_v2abs_feas_s3/last.pt",
+   "seed": 39,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 4.8,
+   "he": 17.14
+  }
+ ]
+}

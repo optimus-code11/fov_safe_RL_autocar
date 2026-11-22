@@ -87,7 +87,10 @@ class CarEnv(FovPathEnv):
             self.path = RefPath(self.fixed_waypoints, num_samples=4000)
         else:
             from car_model import random_car_path
-            self.path = random_car_path(r, c.train_min_radius, c.train_path_len)
+            rmin = c.train_min_radius
+            if dr and c.train_min_radius_range is not None:   # bilangan acak hanya ditarik bila DR ini aktif
+                rmin = r.uniform(*c.train_min_radius_range)
+            self.path = random_car_path(r, rmin, c.train_path_len)
 
         # parameter fisik (DR saat training)
         self.L = veh.L * (1 + r.uniform(-cfg.L_rand, cfg.L_rand) if dr else 1.0)
