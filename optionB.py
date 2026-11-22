@@ -256,7 +256,8 @@ def report(out, prefix, extra=False):
         lines.append(f"- **Tidak ada.** Di semua {len(scenarios(extra))} skenario ada k Stanley yang lulus KAK, selesai, dan lock >= 95 %.")
     if extra:
         lines[0] = lines[0] + " - PELENGKAP (ROI/delay di luar daftar yang diminta)"
-    open(os.path.join(out, f"scenarios{sfx}.md"), "w", encoding="utf-8").write("\n".join(lines))
+    tag = f"_{prefix}" if rl else ""                     # tabel Stanley-saja lama tidak ditimpa
+    open(os.path.join(out, f"scenarios{tag}{sfx}.md"), "w", encoding="utf-8").write("\n".join(lines))
 
     # heatmap: baris = ROI, kolom = (v, delay)
     cols = [(v, d) for v in SPEEDS for d in delays]
@@ -285,8 +286,8 @@ def report(out, prefix, extra=False):
         ax.axis("off")
     fig.suptitle("Opsi B: skenario (baris ROI, kolom v_real / delay buatan)")
     fig.tight_layout()
-    fig.savefig(os.path.join(out, f"scenarios_heatmap{sfx}.png"), dpi=120)
-    print("->", os.path.join(out, f"scenarios{sfx}.md"), f"+ scenarios_heatmap{sfx}.png;", len(flagged), "skenario ditandai")
+    fig.savefig(os.path.join(out, f"scenarios_heatmap{tag}{sfx}.png"), dpi=120)
+    print("->", os.path.join(out, f"scenarios{tag}{sfx}.md"), f"+ scenarios_heatmap{tag}{sfx}.png;", len(flagged), "skenario ditandai")
     return flagged
 
 
@@ -296,6 +297,7 @@ def main():
     ap.add_argument("--runs", default="car_B")
     ap.add_argument("--extra", action="store_true", help="skenario pelengkap (ROIS_EXTRA x DELAYS_EXTRA)")
     ap.add_argument("--procs", type=int, default=None)
+    ap.add_argument("--ckname", default="val_best.pt", help="checkpoint per run untuk evalrl")
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -307,7 +309,7 @@ def main():
     elif a.what == "select":
         select(a.out, a.runs, a.procs)
     elif a.what == "evalrl":
-        evalrl(a.out, a.runs, a.procs, extra=a.extra)
+        evalrl(a.out, a.runs, a.procs, ckname=a.ckname, extra=a.extra)
         report(a.out, a.runs, a.extra)
     else:
         report(a.out, a.runs, a.extra)

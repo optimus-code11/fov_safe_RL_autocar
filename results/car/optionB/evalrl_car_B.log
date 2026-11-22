@@ -1,0 +1,4 @@
+evalrl: 810 episode, 128 s
+-> results/car/optionB\scenarios_car_B.md + scenarios_heatmap_car_B.png; 0 skenario ditandai
+evalrl: 675 episode, 76 s
+-> results/car/optionB\scenarios_car_B_extra.md + scenarios_heatmap_car_B_extra.png; 18 skenario ditandai
