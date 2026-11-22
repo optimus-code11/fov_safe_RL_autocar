@@ -175,9 +175,46 @@ def report():
     print("->", f"{OUT}/final_he_table.md, final_he.json, pareto_cte_he.png")
 
 
+def diag(procs=None, seeds=(0, 1, 2, 3, 4)):
+    """DIAGNOSTIK SAJA (bukan pemilihan, tidak diekspor): semua checkpoint car_he_* di lintasan nyata. Menjawab apakah
+    training car_he menghasilkan checkpoint yang mendominasi Stanley k = 1, dan apakah skor validasi bisa mengenalinya."""
+    cks = sorted(glob.glob("runs/car_he_*_s*/ckpt_*.pt")) + sorted(glob.glob("runs/car_he_*_s*/best.pt")) + \
+        sorted(glob.glob("runs/car_he_*_s*/last.pt"))
+    cks = [c.replace("\\", "/") for c in cks]
+    t0 = time.time()
+    with F._pool(procs) as p:
+        rows = p.map(F._real_job, [(("rl", ck), s) for ck in cks for s in seeds], chunksize=2)
+    real = {ck: F.agg([r for r in rows if r["spec"][1] == ck]) for ck in cks}
+    k1 = json.load(open(f"{SRC}/stanley_real.json"))["per_k"]["1.0"]
+    dom = lambda x: x["cte_rms_cm"] < k1["cte_rms_cm"] and x["he_rms_deg"] < k1["he_rms_deg"] and x["lock_%"] >= k1["lock_%"] \
+        and x["pass"] >= 1.0
+    val = {}
+    for v in VARIANTS:
+        sel = json.load(open(f"{OUT}/val_select_{v}.json"))
+        for s in (1, 2, 3):
+            for ck, sc in sel[f"s{s}"]["scores"].items():
+                val[ck.replace("\\", "/")] = sc
+    hits = sorted([c for c in cks if dom(real[c])], key=lambda c: real[c]["he_rms_deg"])
+    he_r = np.array([real[c]["he_rms_deg"] for c in cks if c in val])
+    he_v = np.array([val[c]["he"] for c in cks if c in val])
+    ct_r = np.array([real[c]["cte_rms_cm"] for c in cks if c in val])
+    ct_v = np.array([val[c]["cte"] for c in cks if c in val])
+    rep = dict(n=len(cks), n_dominate=len(hits), dominating={c: dict(real=real[c], val=val.get(c)) for c in hits},
+               corr_he_val_real=float(np.corrcoef(he_v, he_r)[0, 1]), corr_cte_val_real=float(np.corrcoef(ct_v, ct_r)[0, 1]),
+               real=real, seeds=seeds)
+    json.dump(rep, open(f"{OUT}/diag_all_ckpts_real.json", "w"), indent=1)
+    print(f"diag: {len(cks)} checkpoint, {len(rows)} episode, {time.time() - t0:.0f} s")
+    print(f"mendominasi Stanley k=1 (5 seed noise, lulus 100 %): {len(hits)} dari {len(cks)}")
+    print(f"korelasi validasi vs nyata (antar checkpoint): HE {rep['corr_he_val_real']:.2f}, CTE {rep['corr_cte_val_real']:.2f}")
+    for c in hits[:15]:
+        x, vv = real[c], val.get(c, {})
+        print(f"  {c:42s} nyata CTE {x['cte_rms_cm']:.2f} HE {x['he_rms_deg']:.2f} osc maks {x['osc_max']:.2f} | "
+              f"val lulus {vv.get('pass_rate', float('nan'))*100:.0f} % HE {vv.get('he', float('nan')):.2f} CTE {vv.get('cte', float('nan')):.2f}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["costs", "val_refs", "select", "evalrl", "report"])
+    ap.add_argument("what", choices=["costs", "val_refs", "select", "evalrl", "report", "diag"])
     ap.add_argument("--runs", default="car_he_a1")
     ap.add_argument("--procs", type=int, default=None)
     a = ap.parse_args()
@@ -190,6 +227,8 @@ def main():
         select(a.runs, a.procs)
     elif a.what == "evalrl":
         F.evalrl(OUT, a.runs, a.procs)
+    elif a.what == "diag":
+        diag(a.procs)
     else:
         report()
 

@@ -1,0 +1,18 @@
+diag: 378 checkpoint, 1890 episode, 421 s
+mendominasi Stanley k=1 (5 seed noise, lulus 100 %): 26 dari 378
+korelasi validasi vs nyata (antar checkpoint): HE 0.56, CTE 0.66
+  runs/car_he_a1_s2/ckpt_0475.pt             nyata CTE 4.27 HE 11.01 osc maks 0.68 | val lulus 28 % HE 16.65 CTE 6.64
+  runs/car_he_a1_s2/ckpt_0450.pt             nyata CTE 4.28 HE 11.37 osc maks 0.30 | val lulus 28 % HE 16.94 CTE 6.34
+  runs/car_he_a1_s2/last.pt                  nyata CTE 4.12 HE 11.49 osc maks 0.58 | val lulus 32 % HE 16.94 CTE 6.28
+  runs/car_he_a2_s1/ckpt_0450.pt             nyata CTE 3.93 HE 11.74 osc maks 0.26 | val lulus 42 % HE 17.47 CTE 5.65
+  runs/car_he_a2_s1/ckpt_0050.pt             nyata CTE 3.74 HE 11.81 osc maks 3.14 | val lulus 45 % HE 17.60 CTE 5.34
+  runs/car_he_a3_s1/best.pt                  nyata CTE 4.01 HE 11.82 osc maks 0.25 | val lulus 45 % HE 17.41 CTE 5.69
+  runs/car_he_a2_s2/ckpt_0375.pt             nyata CTE 3.72 HE 11.85 osc maks 0.82 | val lulus 52 % HE 17.55 CTE 5.37
+  runs/car_he_a2_s1/last.pt                  nyata CTE 3.85 HE 11.87 osc maks 0.20 | val lulus 55 % HE 17.73 CTE 5.58
+  runs/car_he_a1_s2/ckpt_0400.pt             nyata CTE 3.88 HE 11.89 osc maks 0.41 | val lulus 52 % HE 17.71 CTE 5.18
+  runs/car_he_a2_s2/ckpt_0400.pt             nyata CTE 3.76 HE 11.91 osc maks 0.99 | val lulus 40 % HE 17.53 CTE 5.47
+  runs/car_he_a3_s1/ckpt_0400.pt             nyata CTE 3.73 HE 11.92 osc maks 0.56 | val lulus 55 % HE 17.57 CTE 5.29
+  runs/car_he_a2_s2/best.pt                  nyata CTE 3.54 HE 11.96 osc maks 1.74 | val lulus 55 % HE 17.67 CTE 5.17
+  runs/car_he_a3_s1/ckpt_0450.pt             nyata CTE 3.77 HE 11.96 osc maks 0.22 | val lulus 57 % HE 17.63 CTE 5.35
+  runs/car_he_a3_s2/ckpt_0300.pt             nyata CTE 3.67 HE 12.01 osc maks 2.78 | val lulus 42 % HE 17.70 CTE 5.36
+  runs/car_he_a2_s1/ckpt_0375.pt             nyata CTE 3.56 HE 12.01 osc maks 1.45 | val lulus 55 % HE 17.73 CTE 5.12
