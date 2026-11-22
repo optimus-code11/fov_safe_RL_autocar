@@ -236,4 +236,24 @@ def car_train_config(**kw) -> EnvConfig:
     return _apply(base, kw)
 
 
-PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config}
+# --- Opsi B: randomisasi kenop mobil (ROI deteksi, delay buatan, kecepatan) di path acak R >= 0.33 m
+ROI_B = ((None, None, None), (0.25, None, None), (0.15, None, None), (0.10, None, None), (None, None, 0.60),
+         (None, None, 0.45))                                        # penuh, |Y|<=0.25/0.15/0.10, X<=0.60/0.45
+ROI_B_EXT = ROI_B + ((0.06, None, None), (0.04, None, None), (None, 0.25, None), (None, 0.35, None))  # + ROI ketat
+TRAIN_B = dict(roi_choices=ROI_B, extra_delay_range=(0, 2), v_range_abs=(0.08, 0.35), train_min_radius=0.33,
+               dash_period=0.0855)
+TRAIN_B_EXT = dict(TRAIN_B, roi_choices=ROI_B_EXT)
+
+
+def car_B_config(**kw) -> EnvConfig:
+    """Opsi B (spesifikasi): car_train + DR ROI {penuh .. |Y|<=0.10, X<=0.45}, v 0.08-0.35, delay buatan 0-2, R >= 0.33."""
+    return _apply(car_train_config(**TRAIN_B), kw)
+
+
+def car_B_ext_config(**kw) -> EnvConfig:
+    """Opsi B pelengkap: seperti car_B + ROI ketat (|Y|<=0.06/0.04, X>=0.25/0.35) yang benar-benar membatasi visibilitas."""
+    return _apply(car_train_config(**TRAIN_B_EXT), kw)
+
+
+PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
+           "car_B": car_B_config, "car_B_ext": car_B_ext_config}

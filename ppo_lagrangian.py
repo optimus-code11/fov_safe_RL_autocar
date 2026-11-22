@@ -166,6 +166,7 @@ def main():
     p.add_argument("--kp", type=float, default=0.05)
     p.add_argument("--ki", type=float, default=0.02)
     p.add_argument("--kd", type=float, default=0.0)
+    p.add_argument("--save-every", type=int, default=0, help="simpan ckpt_<iter>.pt tiap N iterasi (0 = tidak)")
     p.add_argument("--out", default="runs/paper")
     a = p.parse_args()
 
@@ -303,6 +304,8 @@ def main():
         ck = dict(model=agent.state_dict(), obs_dim=obs_dim, act_dim=act_dim, preset=a.preset, args=vars(a),
                   symmetric=a.symmetric, cfg_overrides=over, cost_e=use_e, obs_version=cfg.obs_version)
         torch.save(ck, f"{a.out}/last.pt")
+        if a.save_every and it % a.save_every == 0:
+            torch.save(ck, f"{a.out}/ckpt_{it:04d}.pt")
         feasible = Jc is not None and Jc <= a.cost_limit and (not use_e or (Je is not None and Je <= a.cost_limit_e))
         if feasible and R > best and it > n_iter // 5:
             best = R

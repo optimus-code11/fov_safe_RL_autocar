@@ -99,11 +99,11 @@ def sweep(out, procs=None, extra=False):
 
 # ----------------------------------------------------------------------------- 3. training
 def _cost_job(args):
-    spec, seed, preset_kw = args
+    spec, seed, preset = args
     from car_env import CarEnv
     from config import PRESETS
     from evaluate_car import make_controller
-    env = CarEnv(PRESETS["car_train"](e_max=0.04, **preset_kw))
+    env = CarEnv(PRESETS[preset](e_max=0.04))
     ctl = make_controller(spec)
     obs, info = env.reset(seed=70_000 + seed)
     Jc = Je = 0.0
@@ -119,19 +119,22 @@ def _cost_job(args):
     return dict(spec=list(spec), seed=seed, Jc=Jc, Je=Je, reached=bool(info["reached"]), steps=n)
 
 
-TRAIN_KW = dict(roi_choices=tuple(ROIS[r] for r in ROIS if r != "penuh") + ((None, None, None),) * 2,
-                extra_delay_range=(0, 2), v_range_abs=(0.08, 0.35), train_min_radius=0.33, dash_period=PERIOD)
+def variant_preset(prefix):
+    """Preset distribusi training/validasi per varian run (car_B -> car_B, car_B_ext -> car_B_ext)."""
+    return "car_B_ext" if prefix.startswith("car_B_ext") else "car_B"
 
 
-def costs(out, procs=None, n_ep=200, margin=0.15):
+def costs(out, procs=None, n_ep=200, margin=0.15, preset="car_B"):
     """J_C/J_E di distribusi training Opsi B untuk kontroler acuan; batas = pasangan dari kontroler dengan tingkat
     selesai tertinggi + margin (cara yang sama dengan results/car/feasible)."""
     from multiprocessing import Pool
     sw = json.load(open(os.path.join(out, "stanley_sweep.json")))["scenarios"]
+    if preset == "car_B_ext":
+        sw = {**sw, **json.load(open(os.path.join(out, "stanley_sweep_extra.json")))["scenarios"]}
     ks = sorted({v["best_k"] for v in sw.values()})
     specs = [("stanley", float(k)) for k in sorted(set(ks) | {1.0})] + \
             [("rl", f"runs/car_v2abs_feas_s{s}/best.pt") for s in (1, 2, 3)]
-    jobs = [(sp, i, TRAIN_KW) for sp in specs for i in range(n_ep)]
+    jobs = [(sp, i, preset) for sp in specs for i in range(n_ep)]
     t0 = time.time()
     with Pool(procs or os.cpu_count()) as pool:
         rows = pool.map(_cost_job, jobs, chunksize=4)
@@ -144,8 +147,8 @@ def costs(out, procs=None, n_ep=200, margin=0.15):
                                         steps=float(np.mean([r["steps"] for r in rs])))
     ref = max(summ, key=lambda k: summ[k]["reached"])
     d_c, d_e = round(summ[ref]["Jc"] * (1 + margin), 1), round(summ[ref]["Je"] * (1 + margin), 1)
-    json.dump(dict(summary=summ, ref=ref, cost_limit=d_c, cost_limit_e=d_e, margin=margin, train_kw=repr(TRAIN_KW),
-                   rows=rows), open(os.path.join(out, "costs_training_dist.json"), "w"), indent=1)
+    json.dump(dict(summary=summ, ref=ref, cost_limit=d_c, cost_limit_e=d_e, margin=margin, preset=preset,
+                   rows=rows), open(os.path.join(out, f"costs_training_dist_{preset}.json"), "w"), indent=1)
     for k, s in summ.items():
         print(f"{k:36s} J_C {s['Jc']:6.1f}  J_E {s['Je']:7.1f}  selesai {s['reached']:.2f}  langkah {s['steps']:.0f}")
     print(f"acuan {ref} -> d = {d_c}, d_e = {d_e}")
@@ -153,13 +156,13 @@ def costs(out, procs=None, n_ep=200, margin=0.15):
 
 
 def _val_job(args):
-    ck, seed = args
+    ck, seed, preset = args
     from car_env import CarEnv
     from config import PRESETS
     from controllers import RLPolicy
     from evaluate_car import kak
     from car_env import run_car_episode
-    env = CarEnv(PRESETS["car_train"](**TRAIN_KW))          # DR penuh Opsi B, seed validasi terpisah
+    env = CarEnv(PRESETS[preset]())                         # DR penuh varian, seed validasi terpisah
     lg = run_car_episode(env, RLPolicy(ck), seed=90_000 + seed)
     m = kak(lg)
     return dict(ck=ck, seed=seed, cte=m["cte_rms_cm"], passed=bool(m["kak_lulus"] and m["selesai"]))
@@ -176,7 +179,7 @@ def select(out, prefix, procs=None, n_val=60):
         cks = sorted(glob.glob(f"{d}/ckpt_*.pt")) + [f"{d}/best.pt", f"{d}/last.pt"]
         t0 = time.time()
         with Pool(procs or os.cpu_count()) as pool:
-            rows = pool.map(_val_job, [(ck, i) for ck in cks for i in range(n_val)], chunksize=4)
+            rows = pool.map(_val_job, [(ck, i, variant_preset(prefix)) for ck in cks for i in range(n_val)], chunksize=4)
         sc = {}
         for ck in cks:
             r = [x for x in rows if x["ck"] == ck]
@@ -292,7 +295,7 @@ def main():
         sweep(a.out, a.procs, a.extra)
         report(a.out, a.runs, a.extra)
     elif a.what == "costs":
-        costs(a.out, a.procs)
+        costs(a.out, a.procs, preset=variant_preset(a.runs))
     elif a.what == "select":
         select(a.out, a.runs, a.procs)
     elif a.what == "evalrl":
