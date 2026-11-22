@@ -385,6 +385,33 @@ dengan `--k 2` lalu `--k 3` di mobil (tanpa kode baru). PPO-L layak diuji sebaga
   `python tools/export_car_mat.py`). Stanley versi mobil, tanpa noise, 736 langkah: selisih maks MATLAB vs Python
   x/y 5.6e-17 m, δ 4.2e-16 rad, CTE 1.4e-16 m, lock identik (`matlab/car_equivalence.txt`).
 
+### Opsi B: skenario dengan batasan visibilitas aktif (`results/car/optionB/`, `optionB.py`)
+
+Kenop mobil saja, semua default MATI. Flag ROI deteksi (`--roi-y-half/--roi-x-min/--roi-x-max`) dan delay buatan (`--extra-delay`)
+ada di simulator dan di `deploy/pi_patch_rl_roi_delay.patch`. Dry-run dengan opsi default menghasilkan log identik byte demi byte
+dengan kode Pi asli (`patch_check.md`). Lintasan: 36 stiker (periode 8.55 cm) + 4 tersembunyi (`track_check.md`).
+
+```bash
+python optionB.py sweep [--extra]                      # Stanley k 0.5–4 per skenario -> stanley_sweep*.json, scenarios*.md
+python optionB.py costs --runs car_B                    # batas cost feasible dari pengendali acuan
+python optionB.py select --runs car_B                   # pilih checkpoint di path acak validasi -> runs/car_B_s*/val_best.pt
+python optionB.py evalrl --runs car_B [--extra]         # PPO-L di semua skenario -> scenarios_car_B[_extra].md + heatmap
+python optionB.py evalrl --runs car_v2abs_feas --ckname best.pt [--extra]   # pembanding: policy lama
+```
+
+Hasil (detail dan protokol: `results/car/optionB/recommendation.md`):
+
+- **Pada 54 skenario yang diminta, PPO-L tidak unggul di mana pun.** Stanley k* (≈ 4) lulus KAK 100 %, CTE 1.9–2.2 cm. PPO-L
+  lulus 93–100 % tetapi CTE 0.5–1.3 cm lebih besar. Sebabnya, ROI yang diminta tidak mengikat: detektor hanya memakai 2 stiker
+  terdekat, sehingga batasan visibilitas tidak aktif.
+- Training ulang dengan DR ROI (car_B, car_B_ext, 3 seed) **tidak lebih baik** dari policy lama car_v2abs_feas.
+- PPO-L hanya unggul saat ROI lateral sangat sempit. Pada |Y| ≤ 0.06 m, v 0.11–0.20, semua lulus, tetapi CTE PPO-L ~1 cm lebih
+  kecil dari Stanley k* 1.25. Pada |Y| ≤ 0.04 m, v 0.11, tidak ada k Stanley yang lulus: k ≤ 1 CTE > 5 cm, k ≥ 1.25 kehilangan
+  garis. PPO-L car_B_ext lulus 93 ± 9 %. Jika ROI terlalu jauh (X ≥ 0.35), semua pengendali gagal.
+- Uji mobil yang direkomendasikan memakai 0.11 m/s (75 RPM yang sudah diukur) dengan `--roi-y-half 0.06` (A) dan `0.04` (B),
+  Stanley vs `deploy/models/policy_car_B_ext_s3.npz`, bergantian, ≥ 3 run masing-masing. `test_deploy` untuk policy ini:
+  6.7e-8 rad.
+
 ### Catatan untuk mobil (belum dieksekusi; ubah di Pi)
 
 1. **`actuator.rpm_min: 75`** memotong semua perintah kecepatan (v_cmd 0.12–0.30 m/s → 75 RPM), sehingga

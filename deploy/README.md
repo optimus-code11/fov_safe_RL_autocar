@@ -80,6 +80,9 @@ python3 stanley_field.py --roi-x-max 0.45 --extra-delay 1        # ROI X <= 0.45
 `bev.yaml` dan ukuran BEV tidak berubah. Dengan delay buatan, observasi PPO-L tetap memakai sudut SEBELUM delay (sama dengan
 simulator). Log `delta_sent_rad` berisi sudut yang benar-benar dikirim (sesudah delay).
 
+Policy untuk uji Opsi B: `models/policy_car_B_ext_s3.npz` (dari `runs/car_B_ext_s3/val_best.pt`, `test_deploy` 6.7e-8 rad).
+`models/policy_car.npz` lama tidak diubah. Skenario, perintah persis, dan kriteria keputusan: `results/car/optionB/recommendation.md`.
+
 Uji (`results/car/optionB/patch_check.md`): dry-run deterministik (`tests/pi_dryrun_harness.py`, jam palsu 1/30 s/frame) pada
 video asli 21 Nov memberi `log.csv` **identik byte demi byte** antara kode Pi asli dan patch dengan opsi default (Stanley),
 serta antara patch lama dan patch baru (`--controller rl`).
