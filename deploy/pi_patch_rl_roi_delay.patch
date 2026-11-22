@@ -1,0 +1,129 @@
+--- a/stanley_field.py
++++ b/stanley_field.py
+@@ -8,6 +8,8 @@
+   python3 stanley_field.py                          # mode normal (lewat VNC)
+   python3 stanley_field.py --headless --auto-start 5 --max-time 30
+   python3 stanley_field.py --k 1.5 --vmax 0.25      # override gain untuk eksperimen
++  python3 stanley_field.py --controller rl --rl-model models/policy_car.npz --rl-v 0.11   # PPO-L (deploy/README.md)
++  python3 stanley_field.py --roi-y-half 0.15 --extra-delay 1   # Opsi B: ROI deteksi & delay buatan (default mati)
+ 
+ Tombol (jendela OpenCV aktif):  g = jalan   SPACE = berhenti   q = keluar
+ Ctrl+C di terminal selalu menghentikan mobil.
+@@ -15,6 +17,7 @@
+ """
+ import argparse
+ import csv
++from collections import deque
+ import math
+ import os
+ import signal
+@@ -45,7 +48,14 @@
+     ap.add_argument("--headless", action="store_true")
+     ap.add_argument("--auto-start", type=float, default=None, help="mulai jalan otomatis setelah N detik")
+     ap.add_argument("--max-time", type=float, default=None, help="berhenti otomatis setelah N detik berjalan")
+-    ap.add_argument("--controller", choices=["stanley", "blf"])
++    ap.add_argument("--controller", choices=["stanley", "blf", "rl"])
++    ap.add_argument("--rl-model", default="models/policy_car.npz", help="bobot PPO-L (.npz, tools/export_policy_npz.py)")
++    ap.add_argument("--rl-v", type=float, default=0.11,
++                    help="kecepatan nominal [m/s] untuk observasi PPO-L (kecepatan NYATA, bukan v_cmd; ~0.11 selama rpm_min 75)")
++    ap.add_argument("--roi-y-half", type=float, help="ROI deteksi |Y| <= nilai [m] (override lane.roi_y_half_m)")
++    ap.add_argument("--roi-x-min", type=float, help="ROI deteksi X >= nilai [m] (override lane.roi_x_min_m)")
++    ap.add_argument("--roi-x-max", type=float, help="ROI deteksi X <= nilai [m] (override lane.roi_x_max_m)")
++    ap.add_argument("--extra-delay", type=int, help="delay buatan perintah setir [frame] (override controller.extra_delay_frames)")
+     ap.add_argument("--k", type=float)
+     ap.add_argument("--vmax", type=float)
+     ap.add_argument("--udp", action="store_true", help="Stanley dihitung di Simulink via UDP (arsitektur KAK)")
+@@ -63,6 +73,13 @@
+         c["v_max_mps"] = args.vmax
+     if args.udp:
+         c["source"] = "udp"
++    for k_, v_ in (("roi_y_half_m", args.roi_y_half), ("roi_x_min_m", args.roi_x_min), ("roi_x_max_m", args.roi_x_max)):
++        if v_ is not None:
++            cfg["lane"][k_] = v_
++    if args.extra_delay is not None:
++        c["extra_delay_frames"] = args.extra_delay
++    extra_delay = int(c.get("extra_delay_frames", 0) or 0)
++    delay_q = deque([0.0] * extra_delay)          # delay buatan (Opsi B): antrean sudut setelah RateLimiter
+     veh = cfg["vehicle"]
+     gui = not args.headless and has_display()
+ 
+@@ -73,6 +90,12 @@
+     cam = Camera(cfg["camera"], source=args.source)
+     car = CarBridge(cfg, dry_run=args.dry_run)
+     steer_rl = RateLimiter(math.radians(c["steer_rate_deg_s"]))
++    rl = None
++    if c["type"] == "rl":
++        from rl_steer import RLSteer
++        rl = RLSteer(path(args.rl_model), v_obs=args.rl_v, max_steer_deg=veh["max_steer_deg"])
++        print(f"PPO-L: {args.rl_model}, v_obs = {args.rl_v} m/s")
++    last_delta_sent = 0.0           # sudut terkirim frame sebelumnya (observasi PPO-L)
+ 
+     link = None
+     if c.get("source") == "udp":
+@@ -150,6 +173,8 @@
+                 v_ref = speed_profile(res.cte, res.he, c)
+                 if c["type"] == "stanley":
+                     delta_cmd = stanley_steer(res.cte, res.he, v_ref, c["k"], c["k_soft"], c["heading_gain"])
++                elif c["type"] == "rl":
++                    delta_cmd = rl.act(res, last_delta_sent)
+                 else:
+                     b = c["blf"]
+                     delta_cmd = blf_steer(res.lookahead_lat, res.he, v_ref, veh["wheelbase_m"], b["rho_m"], b["alpha_bar_deg"], b["kb"])
+@@ -161,12 +186,21 @@
+                 delta_cmd = steer_rl.y          # tahan setir & kecepatan terakhir selama garis hilang sebentar
+                 v_cmd = last_v
+             delta_rl = steer_rl(delta_cmd, dt)
++            delta_out = delta_rl
++            if extra_delay > 0:                     # Opsi B: perintah ke servo ditunda extra_delay frame
++                delay_q.append(delta_rl)
++                delta_out = delay_q.popleft()
+             if go:
+-                out_a, out_b, delta_sent = car.command(delta_rl, v_cmd)
++                out_a, out_b, delta_sent = car.command(delta_out, v_cmd)
+             else:
+                 car.stop()
+-                out_a, out_b, delta_sent = car.last[0], 0, delta_rl
++                out_a, out_b, delta_sent = car.last[0], 0, delta_out
+                 v_cmd = 0.0
++            if rl is not None:
++                rl.commit(delta_cmd)        # a_prev = perintah akhir (setelah "tahan setir" saat lock hilang)
++            # observasi PPO-L = sudut terkirim SEBELUM delay buatan (sama dengan simulator); = delta_sent bila delay 0
++            mx = math.radians(veh["max_steer_deg"])
++            last_delta_sent = delta_sent if extra_delay == 0 else max(-mx, min(mx, delta_rl))
+             # odometri (model sepeda kinematik), origin = posisi saat program mulai
+             oth += v_cmd / veh["wheelbase_m"] * math.tan(delta_sent) * dt
+             ox += v_cmd * math.cos(oth) * dt
+--- a/lane_detector.py
++++ b/lane_detector.py
+@@ -43,6 +43,11 @@
+         self.k_open = np.ones((3, 3), np.uint8)
+         self.dash_area = lane_cfg["dash_length_m"] * lane_cfg["dash_width_m"]
+         self.last_cte = None
++        # ROI deteksi (Opsi B, default MATI): stiker yang pusatnya di luar ROI (frame kendaraan) diabaikan
++        # sebelum _finish(). bev.yaml dan ukuran BEV tidak berubah.
++        self.roi_y_half = lane_cfg.get("roi_y_half_m")
++        self.roi_x_min = lane_cfg.get("roi_x_min_m")
++        self.roi_x_max = lane_cfg.get("roi_x_max_m")
+         self.yolo = None
+         if lane_cfg.get("detector", "hsv") == "yolo":
+             from ultralytics import YOLO
+@@ -61,6 +66,11 @@
+             out.append((self._to_vehicle((x1 + x2) / 2, (y1 + y2) / 2), None, cnt))
+         return out
+ 
++    def _roi_ok(self, p):
++        return not ((self.roi_y_half is not None and abs(p[1]) > self.roi_y_half)
++                    or (self.roi_x_min is not None and p[0] < self.roi_x_min)
++                    or (self.roi_x_max is not None and p[0] > self.roi_x_max))
++
+     def set_hsv(self, low, high):
+         self.low, self.high = np.array(low, np.uint8), np.array(high, np.uint8)
+ 
+@@ -102,6 +112,7 @@
+         return self._finish(r, bev_img, dashes, rho, render)
+ 
+     def _finish(self, r, bev_img, dashes, rho, render):
++        dashes = [t for t in dashes if self._roi_ok(t[0])]      # ROI (tanpa efek bila semua None)
+         mask = r.mask
+         direction = None
+         dashes.sort(key=lambda t: t[0][0])   # urut dari yang paling dekat (X kecil)

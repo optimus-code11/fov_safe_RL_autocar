@@ -9,6 +9,7 @@ Contoh:
   python3 stanley_field.py --headless --auto-start 5 --max-time 30
   python3 stanley_field.py --k 1.5 --vmax 0.25      # override gain untuk eksperimen
   python3 stanley_field.py --controller rl --rl-model models/policy_car.npz --rl-v 0.11   # PPO-L (deploy/README.md)
+  python3 stanley_field.py --roi-y-half 0.15 --extra-delay 1   # Opsi B: ROI deteksi & delay buatan (default mati)
 
 Tombol (jendela OpenCV aktif):  g = jalan   SPACE = berhenti   q = keluar
 Ctrl+C di terminal selalu menghentikan mobil.
@@ -16,6 +17,7 @@ Log: runs/<waktu>_<controller>_k<k>/log.csv (+ video.mp4)
 """
 import argparse
 import csv
+from collections import deque
 import math
 import os
 import signal
@@ -50,6 +52,10 @@ def main():
     ap.add_argument("--rl-model", default="models/policy_car.npz", help="bobot PPO-L (.npz, tools/export_policy_npz.py)")
     ap.add_argument("--rl-v", type=float, default=0.11,
                     help="kecepatan nominal [m/s] untuk observasi PPO-L (kecepatan NYATA, bukan v_cmd; ~0.11 selama rpm_min 75)")
+    ap.add_argument("--roi-y-half", type=float, help="ROI deteksi |Y| <= nilai [m] (override lane.roi_y_half_m)")
+    ap.add_argument("--roi-x-min", type=float, help="ROI deteksi X >= nilai [m] (override lane.roi_x_min_m)")
+    ap.add_argument("--roi-x-max", type=float, help="ROI deteksi X <= nilai [m] (override lane.roi_x_max_m)")
+    ap.add_argument("--extra-delay", type=int, help="delay buatan perintah setir [frame] (override controller.extra_delay_frames)")
     ap.add_argument("--k", type=float)
     ap.add_argument("--vmax", type=float)
     ap.add_argument("--udp", action="store_true", help="Stanley dihitung di Simulink via UDP (arsitektur KAK)")
@@ -67,6 +73,13 @@ def main():
         c["v_max_mps"] = args.vmax
     if args.udp:
         c["source"] = "udp"
+    for k_, v_ in (("roi_y_half_m", args.roi_y_half), ("roi_x_min_m", args.roi_x_min), ("roi_x_max_m", args.roi_x_max)):
+        if v_ is not None:
+            cfg["lane"][k_] = v_
+    if args.extra_delay is not None:
+        c["extra_delay_frames"] = args.extra_delay
+    extra_delay = int(c.get("extra_delay_frames", 0) or 0)
+    delay_q = deque([0.0] * extra_delay)          # delay buatan (Opsi B): antrean sudut setelah RateLimiter
     veh = cfg["vehicle"]
     gui = not args.headless and has_display()
 
@@ -173,15 +186,21 @@ def main():
                 delta_cmd = steer_rl.y          # tahan setir & kecepatan terakhir selama garis hilang sebentar
                 v_cmd = last_v
             delta_rl = steer_rl(delta_cmd, dt)
+            delta_out = delta_rl
+            if extra_delay > 0:                     # Opsi B: perintah ke servo ditunda extra_delay frame
+                delay_q.append(delta_rl)
+                delta_out = delay_q.popleft()
             if go:
-                out_a, out_b, delta_sent = car.command(delta_rl, v_cmd)
+                out_a, out_b, delta_sent = car.command(delta_out, v_cmd)
             else:
                 car.stop()
-                out_a, out_b, delta_sent = car.last[0], 0, delta_rl
+                out_a, out_b, delta_sent = car.last[0], 0, delta_out
                 v_cmd = 0.0
             if rl is not None:
                 rl.commit(delta_cmd)        # a_prev = perintah akhir (setelah "tahan setir" saat lock hilang)
-            last_delta_sent = delta_sent
+            # observasi PPO-L = sudut terkirim SEBELUM delay buatan (sama dengan simulator); = delta_sent bila delay 0
+            mx = math.radians(veh["max_steer_deg"])
+            last_delta_sent = delta_sent if extra_delay == 0 else max(-mx, min(mx, delta_rl))
             # odometri (model sepeda kinematik), origin = posisi saat program mulai
             oth += v_cmd / veh["wheelbase_m"] * math.tan(delta_sent) * dt
             ox += v_cmd * math.cos(oth) * dt

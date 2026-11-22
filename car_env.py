@@ -108,6 +108,15 @@ class CarEnv(FovPathEnv):
         self.g_left, self.g_right = c.g_left * gl, c.g_right * gr
         self.wheel_offset = np.deg2rad(c.wheel_offset_deg + (r.uniform(-1, 1) * c.wheel_offset_range_deg if dr else 0.0))
         self.noise_k = r.uniform(*c.noise_scale_range) if dr else 1.0
+        # Opsi B: ROI deteksi & delay buatan (bilangan acak HANYA ditarik bila DR-nya aktif -> preset lama identik)
+        self.roi = (c.roi_y_half_m, c.roi_x_min_m, c.roi_x_max_m)
+        if dr and c.roi_choices:
+            self.roi = tuple(c.roi_choices[int(r.integers(len(c.roi_choices)))])
+        extra = c.extra_delay_frames
+        if dr and tuple(c.extra_delay_range) != (0, 0):
+            extra = int(r.integers(c.extra_delay_range[0], c.extra_delay_range[1] + 1))
+        self.extra_delay = int(extra)
+        self.delay += self.extra_delay
 
         # stiker sepanjang path
         s0 = self.dash_s0 if self.dash_s0 is not None else (r.uniform(0, c.dash_period) if dr else 0.0)
@@ -201,12 +210,19 @@ class CarEnv(FovPathEnv):
                 d = np.array([math.cos(a_), math.sin(a_)])
                 if d[0] < 0:
                     d = -d
+                if not self._roi_ok(p):                  # ROI deteksi (Opsi B), diterapkan pada pusat terukur
+                    continue
                 dashes.append((p, d))
         lane = self.finish(dashes, rho=self.rho)
         if lane.has_lock and (c.bias_cte or c.bias_he_deg):
             lane.cte += c.bias_cte
             lane.he += math.radians(c.bias_he_deg)
         return lane
+
+    def _roi_ok(self, p):
+        yh, x0, x1 = self.roi if hasattr(self, "roi") else (None, None, None)
+        return not ((yh is not None and abs(p[1]) > yh) or (x0 is not None and p[0] < x0)
+                    or (x1 is not None and p[0] > x1))
 
     def _make_obs(self):
         if self.cfg.car.obs_mode == "detector":

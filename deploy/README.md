@@ -57,3 +57,29 @@ Tanda: δ + = belok kiri, cte + = garis di kiri mobil, sama dengan `stanley_stee
 `python tests/test_deploy.py --ckpt <ckpt>` menjalankan episode simulator (lintasan nyata, dengan noise, v 0.11/0.20/0.30).
 Untuk urutan pengukuran yang sama, uji ini memeriksa bahwa observasi dan δ dari `RLSteer` (numpy) identik dengan
 simulator/torch (< 1e-6), termasuk logika "tahan saat lock hilang" + `commit`.
+
+## Opsi B: ROI deteksi & delay buatan (default MATI)
+
+`pi_patch_rl_roi_delay.patch` = patch gabungan untuk `stanley_field.py` (`--controller rl` + delay buatan + flag ROI) dan
+`lane_detector.py` (ROI). Patch ini **menggantikan** `stanley_field_rl.patch` (keduanya dibuat terhadap file Pi asli; terapkan
+salah satu saja).
+
+```bash
+cd ~/stanley_field && cp stanley_field.py stanley_field.py.bak && cp lane_detector.py lane_detector.py.bak
+patch -p1 --dry-run < pi_patch_rl_roi_delay.patch && patch -p1 < pi_patch_rl_roi_delay.patch
+python3 stanley_field.py --roi-y-half 0.15 --dry-run            # ROI |Y| <= 0.15 m
+python3 stanley_field.py --roi-x-max 0.45 --extra-delay 1        # ROI X <= 0.45 m + delay buatan 1 frame
+```
+
+| Kenop | Flag | Config | Arti |
+|---|---|---|---|
+| ROI lateral | `--roi-y-half M` | `lane.roi_y_half_m` | stiker yang pusatnya \|Y\| > M (frame kendaraan) diabaikan sebelum `_finish()` |
+| ROI jarak | `--roi-x-min M`, `--roi-x-max M` | `lane.roi_x_min_m`, `lane.roi_x_max_m` | stiker dengan X di luar [min, max] diabaikan |
+| Delay buatan | `--extra-delay N` | `controller.extra_delay_frames` | sudut setelah RateLimiter dikirim ke servo N frame kemudian |
+
+`bev.yaml` dan ukuran BEV tidak berubah. Dengan delay buatan, observasi PPO-L tetap memakai sudut SEBELUM delay (sama dengan
+simulator). Log `delta_sent_rad` berisi sudut yang benar-benar dikirim (sesudah delay).
+
+Uji (`results/car/optionB/patch_check.md`): dry-run deterministik (`tests/pi_dryrun_harness.py`, jam palsu 1/30 s/frame) pada
+video asli 21 Nov memberi `log.csv` **identik byte demi byte** antara kode Pi asli dan patch dengan opsi default (Stanley),
+serta antara patch lama dan patch baru (`--controller rl`).

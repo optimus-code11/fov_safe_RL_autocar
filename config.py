@@ -134,6 +134,15 @@ class CarConfig:
     # cost FOV: "alpha" = 1[|alpha| >= cost_margin * alpha_bar] (FovPathEnv; lihat README tentang R = 0.4 m)
     #           "lock"  = 1[lock hilang pada frame ini] (kegagalan fisik di mobil = lock hilang >= 8 frame)
     fov_cost_mode: str = "alpha"
+    # --- Opsi B (kenop yang bisa diatur di mobil; default MATI = perilaku lama)
+    # ROI deteksi di frame kendaraan: stiker yang pusatnya di luar ROI diabaikan sebelum LaneFinish
+    # (sama dengan lane.roi_* di patch deploy/lane_detector.py). None = tidak dibatasi.
+    roi_y_half_m: float = None
+    roi_x_min_m: float = None
+    roi_x_max_m: float = None
+    extra_delay_frames: int = 0         # delay buatan perintah setir [frame] (controller.extra_delay_frames di Pi)
+    roi_choices: tuple = None           # DR: daftar (y_half, x_min, x_max) dipilih acak per episode (training)
+    extra_delay_range: tuple = (0, 0)   # DR: delay buatan U{a..b} (training)
     # --- DR aktuator (training)
     act_delay_range: tuple = (0, 0)     # [langkah] DR delay
     g_range: tuple = (1.0, 1.0)         # pengali g_left & g_right (independen)
