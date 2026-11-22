@@ -157,13 +157,13 @@ def costs(out, procs=None, n_ep=200, margin=0.15, preset="car_B"):
 
 def _val_job(args):
     ck, seed, preset = args
-    from car_env import CarEnv
+    from car_env import CarEnv, PiStanley, run_car_episode
     from config import PRESETS
     from controllers import RLPolicy
     from evaluate_car import kak
-    from car_env import run_car_episode
     env = CarEnv(PRESETS[preset]())                         # DR penuh varian, seed validasi terpisah
-    lg = run_car_episode(env, RLPolicy(ck), seed=90_000 + seed)
+    ctl = PiStanley(k=float(ck.split(":")[1])) if ck.startswith("stanley:") else RLPolicy(ck)
+    lg = run_car_episode(env, ctl, seed=90_000 + seed)
     m = kak(lg)
     return dict(ck=ck, seed=seed, cte=m["cte_rms_cm"], passed=bool(m["kak_lulus"] and m["selesai"]))
 
@@ -183,12 +183,20 @@ def select(out, prefix, procs=None, n_val=60):
         sc = {}
         for ck in cks:
             r = [x for x in rows if x["ck"] == ck]
-            sc[ck] = dict(pass_rate=float(np.mean([x["passed"] for x in r])), cte=float(np.mean([x["cte"] for x in r])))
+            sc[ck] = dict(pass_rate=float(np.mean([x["passed"] for x in r])), cte=float(np.nanmean([x["cte"] for x in r])))
         best = max(cks, key=lambda c: (round(sc[c]["pass_rate"], 6), -sc[c]["cte"]))
         shutil.copyfile(best, f"{d}/val_best.pt")
-        rep[f"s{s}"] = dict(scores=sc, chosen=best)
+        rep[f"s{s}"] = dict(scores=sc, chosen=best, rows=rows)
         print(f"{d}: {len(cks)} kandidat, {time.time() - t0:.0f} s -> {os.path.basename(best)} "
               f"(lulus {sc[best]['pass_rate']*100:.1f} %, CTE {sc[best]['cte']:.2f} cm)")
+    # konteks: kontroler acuan di set validasi yang sama
+    refs = ["stanley:1.0", "stanley:4.0"] + [f"runs/car_v2abs_feas_s{s}/best.pt" for s in (1, 2, 3)]
+    with Pool(procs or os.cpu_count()) as pool:
+        rr = pool.map(_val_job, [(ck, i, variant_preset(prefix)) for ck in refs for i in range(n_val)], chunksize=4)
+    rep["references"] = {ck: dict(pass_rate=float(np.mean([x["passed"] for x in rr if x["ck"] == ck])),
+                                  cte=float(np.nanmean([x["cte"] for x in rr if x["ck"] == ck]))) for ck in refs}
+    for ck, v in rep["references"].items():
+        print(f"   acuan {ck:32s} lulus {v['pass_rate']*100:5.1f} %  CTE {v['cte']:.2f} cm")
     json.dump(rep, open(os.path.join(out, f"val_select_{prefix}.json"), "w"), indent=1)
 
 

@@ -1,0 +1,8 @@
+runs/car_B_s1: 21 kandidat, 199 s -> ckpt_0375.pt (lulus 23.3 %, CTE 4.45 cm)
+runs/car_B_s2: 21 kandidat, 207 s -> best.pt (lulus 25.0 %, CTE 4.50 cm)
+runs/car_B_s3: 21 kandidat, 191 s -> best.pt (lulus 30.0 %, CTE 4.90 cm)
+   acuan stanley:1.0                      lulus   8.3 %  CTE 6.77 cm
+   acuan stanley:4.0                      lulus  11.7 %  CTE 2.91 cm
+   acuan runs/car_v2abs_feas_s1/best.pt   lulus  21.7 %  CTE 5.45 cm
+   acuan runs/car_v2abs_feas_s2/best.pt   lulus  26.7 %  CTE 4.98 cm
+   acuan runs/car_v2abs_feas_s3/best.pt   lulus  25.0 %  CTE 5.49 cm
