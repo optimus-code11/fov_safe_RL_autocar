@@ -1,0 +1,259 @@
+{
+ "results": {
+  "car_he_a1": {
+   "real": {
+    "cte_rms_cm": 3.328666666666667,
+    "cte_maks_cm": 12.350666666666667,
+    "he_rms_deg": 14.429000000000002,
+    "max_alpha_deg": 21.302029980382702,
+    "lock_%": 98.48666666666668,
+    "osc_amp_deg_>1Hz": 0.36600000000000005,
+    "steer_maks_deg": 15.82,
+    "pass": 1.0,
+    "cte_rms_cm_std": 0.20189491215866634,
+    "cte_maks_cm_std": 0.29935746005217384,
+    "he_rms_deg_std": 0.7347829611524755,
+    "max_alpha_deg_std": 1.189761305461267,
+    "lock_%_std": 0.03091206165165079,
+    "osc_amp_deg_>1Hz_std": 0.2055302086474557,
+    "steer_maks_deg_std": 0.4801340090710792,
+    "pass_std": 0.0,
+    "osc_max": 0.94,
+    "pass_min_seed": 1.0
+   },
+   "val": {
+    "pass_rate": 0.6750000000000002,
+    "he": 18.398916666666665,
+    "cte": 3.8310833333333334
+   },
+   "dominates_k1": false,
+   "seed_dominates_k1": [
+    false,
+    false,
+    false
+   ],
+   "ckpts": [
+    "runs/car_he_a1_s1\\ckpt_0025.pt",
+    "runs/car_he_a1_s2\\ckpt_0350.pt",
+    "runs/car_he_a1_s3\\ckpt_0025.pt"
+   ],
+   "dcte_vs_c3": 0.40433333333333366
+  },
+  "car_he_a2": {
+   "real": {
+    "cte_rms_cm": 3.155666666666667,
+    "cte_maks_cm": 11.447999999999999,
+    "he_rms_deg": 12.923666666666668,
+    "max_alpha_deg": 20.939594222914383,
+    "lock_%": 98.51666666666667,
+    "osc_amp_deg_>1Hz": 1.313,
+    "steer_maks_deg": 18.96166666666667,
+    "pass": 1.0,
+    "cte_rms_cm_std": 0.20646441716565977,
+    "cte_maks_cm_std": 0.3486010135766478,
+    "he_rms_deg_std": 0.6678769014987389,
+    "max_alpha_deg_std": 5.150444903124385,
+    "lock_%_std": 0.04496912521076769,
+    "osc_amp_deg_>1Hz_std": 0.7279757321962503,
+    "steer_maks_deg_std": 4.289570478368305,
+    "pass_std": 0.0,
+    "osc_max": 2.94,
+    "pass_min_seed": 1.0
+   },
+   "val": {
+    "pass_rate": 0.6416666666666667,
+    "he": 18.429333333333332,
+    "cte": 4.390833333333334
+   },
+   "dominates_k1": false,
+   "seed_dominates_k1": [
+    false,
+    false,
+    false
+   ],
+   "ckpts": [
+    "runs/car_he_a2_s1\\ckpt_0425.pt",
+    "runs/car_he_a2_s2\\ckpt_0350.pt",
+    "runs/car_he_a2_s3\\ckpt_0475.pt"
+   ],
+   "dcte_vs_c3": 0.2313333333333336
+  },
+  "car_he_a3": {
+   "real": {
+    "cte_rms_cm": 3.2526666666666664,
+    "cte_maks_cm": 11.808333333333335,
+    "he_rms_deg": 13.293333333333331,
+    "max_alpha_deg": 18.931505169794132,
+    "lock_%": 98.48666666666668,
+    "osc_amp_deg_>1Hz": 0.6926666666666668,
+    "steer_maks_deg": 16.307333333333332,
+    "pass": 1.0,
+    "cte_rms_cm_std": 0.07436994614015065,
+    "cte_maks_cm_std": 0.3680057366702619,
+    "he_rms_deg_std": 0.9106778915852877,
+    "max_alpha_deg_std": 2.5238274721225045,
+    "lock_%_std": 0.08498365855988793,
+    "osc_amp_deg_>1Hz_std": 0.3750753998272288,
+    "steer_maks_deg_std": 0.8967438628480012,
+    "pass_std": 0.0,
+    "osc_max": 1.53,
+    "pass_min_seed": 1.0
+   },
+   "val": {
+    "pass_rate": 0.6749999999999999,
+    "he": 18.171,
+    "cte": 4.164916666666667
+   },
+   "dominates_k1": false,
+   "seed_dominates_k1": [
+    false,
+    false,
+    false
+   ],
+   "ckpts": [
+    "runs/car_he_a3_s1\\ckpt_0350.pt",
+    "runs/car_he_a3_s2/last.pt",
+    "runs/car_he_a3_s3\\ckpt_0025.pt"
+   ],
+   "dcte_vs_c3": 0.32833333333333314
+  },
+  "car_he_b1": {
+   "real": {
+    "cte_rms_cm": 3.422,
+    "cte_maks_cm": 11.436666666666667,
+    "he_rms_deg": 13.160666666666666,
+    "max_alpha_deg": 20.71932028697773,
+    "lock_%": 98.45333333333333,
+    "osc_amp_deg_>1Hz": 2.1149999999999998,
+    "steer_maks_deg": 18.895,
+    "pass": 0.9666666666666667,
+    "cte_rms_cm_std": 0.1680238078368659,
+    "cte_maks_cm_std": 0.6977398432717519,
+    "he_rms_deg_std": 0.830913687187517,
+    "max_alpha_deg_std": 5.7939066195751705,
+    "lock_%_std": 0.08055363982396503,
+    "osc_amp_deg_>1Hz_std": 1.2901359101531382,
+    "steer_maks_deg_std": 4.457520162601624,
+    "pass_std": 0.04714045207910316,
+    "osc_max": 5.56,
+    "pass_min_seed": 0.9
+   },
+   "val": {
+    "pass_rate": 0.5916666666666667,
+    "he": 18.355999999999998,
+    "cte": 4.6258333333333335
+   },
+   "dominates_k1": false,
+   "seed_dominates_k1": [
+    false,
+    false,
+    false
+   ],
+   "ckpts": [
+    "runs/car_he_b1_s1\\ckpt_0050.pt",
+    "runs/car_he_b1_s2\\ckpt_0025.pt",
+    "runs/car_he_b1_s3\\ckpt_0125.pt"
+   ],
+   "dcte_vs_c3": 0.4976666666666669
+  },
+  "car_he_b2": {
+   "real": {
+    "cte_rms_cm": 3.5429999999999997,
+    "cte_maks_cm": 12.651000000000002,
+    "he_rms_deg": 14.920333333333332,
+    "max_alpha_deg": 22.88539864371995,
+    "lock_%": 98.41333333333334,
+    "osc_amp_deg_>1Hz": 0.7360000000000001,
+    "steer_maks_deg": 17.377333333333336,
+    "pass": 1.0,
+    "cte_rms_cm_std": 0.24909971229743874,
+    "cte_maks_cm_std": 1.1131262282418835,
+    "he_rms_deg_std": 1.6232133425879536,
+    "max_alpha_deg_std": 3.543328123871293,
+    "lock_%_std": 0.03299831645537666,
+    "osc_amp_deg_>1Hz_std": 0.7191624758471946,
+    "steer_maks_deg_std": 1.3583581592823317,
+    "pass_std": 0.0,
+    "osc_max": 2.13,
+    "pass_min_seed": 1.0
+   },
+   "val": {
+    "pass_rate": 0.6083333333333333,
+    "he": 18.21441666666667,
+    "cte": 3.82525
+   },
+   "dominates_k1": false,
+   "seed_dominates_k1": [
+    false,
+    false,
+    false
+   ],
+   "ckpts": [
+    "runs/car_he_b2_s1\\ckpt_0025.pt",
+    "runs/car_he_b2_s2\\ckpt_0025.pt",
+    "runs/car_he_b2_s3\\ckpt_0025.pt"
+   ],
+   "dcte_vs_c3": 0.6186666666666665
+  },
+  "car_he_b3": {
+   "real": {
+    "cte_rms_cm": 3.296333333333333,
+    "cte_maks_cm": 12.174,
+    "he_rms_deg": 13.626,
+    "max_alpha_deg": 23.708173656237523,
+    "lock_%": 98.59666666666668,
+    "osc_amp_deg_>1Hz": 2.1910000000000003,
+    "steer_maks_deg": 22.05633333333334,
+    "pass": 0.9666666666666667,
+    "cte_rms_cm_std": 0.20855428283516228,
+    "cte_maks_cm_std": 0.5148676205265454,
+    "he_rms_deg_std": 0.541028649888341,
+    "max_alpha_deg_std": 4.452684438553765,
+    "lock_%_std": 0.04988876515698356,
+    "osc_amp_deg_>1Hz_std": 1.3975810054042188,
+    "steer_maks_deg_std": 4.162973323105599,
+    "pass_std": 0.04714045207910316,
+    "osc_max": 5.27,
+    "pass_min_seed": 0.9
+   },
+   "val": {
+    "pass_rate": 0.6333333333333334,
+    "he": 18.73275,
+    "cte": 4.4265
+   },
+   "dominates_k1": false,
+   "seed_dominates_k1": [
+    false,
+    false,
+    false
+   ],
+   "ckpts": [
+    "runs/car_he_b3_s1\\ckpt_0175.pt",
+    "runs/car_he_b3_s2\\ckpt_0425.pt",
+    "runs/car_he_b3_s3\\ckpt_0025.pt"
+   ],
+   "dcte_vs_c3": 0.3719999999999999
+  }
+ },
+ "k1": {
+  "cte_rms_cm": 4.284,
+  "cte_maks_cm": 11.792,
+  "he_rms_deg": 12.308,
+  "max_alpha_deg": 14.683345294702496,
+  "lock_%": 98.42,
+  "osc_amp_deg_>1Hz": 0.16799999999999998,
+  "steer_maks_deg": 12.828999999999999,
+  "pass": 1.0,
+  "cte_rms_cm_std": 0.05953150426454886,
+  "cte_maks_cm_std": 0.9519642850443499,
+  "he_rms_deg_std": 0.21362584113351088,
+  "max_alpha_deg_std": 0.050312421236480526,
+  "lock_%_std": 0.2993325909419158,
+  "osc_amp_deg_>1Hz_std": 0.03218695387886216,
+  "steer_maks_deg_std": 0.8882392695664834,
+  "pass_std": 0.0,
+  "osc_max": 0.22,
+  "n": 10
+ },
+ "he_val_k1": 17.78
+}

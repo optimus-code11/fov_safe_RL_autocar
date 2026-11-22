@@ -1,0 +1,24 @@
+car_he_a1: cte_rms_   3.33±0.20  cte_maks  12.35±0.30  he_rms_d  14.43±0.73  max_alph  21.30±1.19  lock_%  98.49±0.03  osc_amp_   0.37±0.21  steer_ma  15.82±0.48  pass   1.00±0.00
+   runs/car_he_a1_s1/val_best.pt: lulus 100 %  osc maks 0.29  CTE 3.51  HE 14.67
+   runs/car_he_a1_s2/val_best.pt: lulus 100 %  osc maks 0.94  CTE 3.05  HE 13.43
+   runs/car_he_a1_s3/val_best.pt: lulus 100 %  osc maks 0.31  CTE 3.43  HE 15.19
+car_he_a2: cte_rms_   3.16±0.21  cte_maks  11.45±0.35  he_rms_d  12.92±0.67  max_alph  20.94±5.15  lock_%  98.52±0.04  osc_amp_   1.31±0.73  steer_ma  18.96±4.29  pass   1.00±0.00
+   runs/car_he_a2_s1/val_best.pt: lulus 100 %  osc maks 0.72  CTE 3.28  HE 12.49
+   runs/car_he_a2_s2/val_best.pt: lulus 100 %  osc maks 1.61  CTE 3.33  HE 12.41
+   runs/car_he_a2_s3/val_best.pt: lulus 100 %  osc maks 2.94  CTE 2.86  HE 13.87
+car_he_a3: cte_rms_   3.25±0.07  cte_maks  11.81±0.37  he_rms_d  13.29±0.91  max_alph  18.93±2.52  lock_%  98.49±0.08  osc_amp_   0.69±0.38  steer_ma  16.31±0.90  pass   1.00±0.00
+   runs/car_he_a3_s1/val_best.pt: lulus 100 %  osc maks 1.02  CTE 3.36  HE 12.49
+   runs/car_he_a3_s2/val_best.pt: lulus 100 %  osc maks 0.31  CTE 3.21  HE 14.57
+   runs/car_he_a3_s3/val_best.pt: lulus 100 %  osc maks 1.53  CTE 3.19  HE 12.83
+car_he_b1: cte_rms_   3.42±0.17  cte_maks  11.44±0.70  he_rms_d  13.16±0.83  max_alph  20.72±5.79  lock_%  98.45±0.08  osc_amp_   2.11±1.29  steer_ma  18.89±4.46  pass   0.97±0.05
+   runs/car_he_b1_s1/val_best.pt: lulus 100 %  osc maks 2.54  CTE 3.19  HE 12.61
+   runs/car_he_b1_s2/val_best.pt: lulus 100 %  osc maks 0.89  CTE 3.52  HE 12.54
+   runs/car_he_b1_s3/val_best.pt: lulus 90 %  osc maks 5.56  CTE 3.56  HE 14.33
+car_he_b2: cte_rms_   3.54±0.25  cte_maks  12.65±1.11  he_rms_d  14.92±1.62  max_alph  22.89±3.54  lock_%  98.41±0.03  osc_amp_   0.74±0.72  steer_ma  17.38±1.36  pass   1.00±0.00
+   runs/car_he_b2_s1/val_best.pt: lulus 100 %  osc maks 0.33  CTE 3.61  HE 16.38
+   runs/car_he_b2_s2/val_best.pt: lulus 100 %  osc maks 0.26  CTE 3.81  HE 15.72
+   runs/car_he_b2_s3/val_best.pt: lulus 100 %  osc maks 2.13  CTE 3.21  HE 12.66
+car_he_b3: cte_rms_   3.30±0.21  cte_maks  12.17±0.51  he_rms_d  13.63±0.54  max_alph  23.71±4.45  lock_%  98.60±0.05  osc_amp_   2.19±1.40  steer_ma  22.06±4.16  pass   0.97±0.05
+   runs/car_he_b3_s1/val_best.pt: lulus 90 %  osc maks 5.27  CTE 3.52  HE 14.32
+   runs/car_he_b3_s2/val_best.pt: lulus 100 %  osc maks 3.45  CTE 3.02  HE 13.00
+   runs/car_he_b3_s3/val_best.pt: lulus 100 %  osc maks 0.47  CTE 3.35  HE 13.56
