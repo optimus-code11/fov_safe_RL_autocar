@@ -271,8 +271,9 @@ def pareto(out, procs=None, seeds=(0, 1, 2, 3, 4)):
     _plot_pareto(out, res)
 
 
-def _plot_pareto(out, res, overlay=None):
-    """overlay: list dict(label, color, marker, seeds=[(cte, he)], mean=(cte, he)) -> titik pemilihan ulang (reselect)."""
+def _plot_pareto(out, res, overlay=None, png=None, title=None):
+    """overlay: list dict(label, color, marker, seeds=[(cte, he)], mean=(cte, he)) -> titik pemilihan ulang (reselect).
+    out = folder sumber stanley_real.json; png = file keluaran (default <out>/pareto_cte_he.png)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -302,13 +303,13 @@ def _plot_pareto(out, res, overlay=None):
     ax.set_ylim(9, 16.5)
     ax.set_xlabel("RMS CTE [cm]")
     ax.set_ylabel("RMS HE [deg]")
-    ax.set_title("Lintasan nyata 0.11 m/s (diagnostik, 5 seed noise)" +
-                 ("\n+ pemilihan ulang berbobot HE (10 seed noise; isi = mean 3 seed, kosong = per seed)" if overlay else ""),
+    ax.set_title(title or ("Lintasan nyata 0.11 m/s (diagnostik, 5 seed noise)" +
+                 ("\n+ pemilihan ulang berbobot HE (10 seed noise; isi = mean 3 seed, kosong = per seed)" if overlay else "")),
                  fontsize=10)
     ax.grid(alpha=0.3)
     ax.legend(fontsize=7, loc="upper right")
     fig.tight_layout()
-    fig.savefig(f"{out}/pareto_cte_he.png", dpi=120)
+    fig.savefig(png or f"{out}/pareto_cte_he.png", dpi=120)
     if overlay:
         return
     hit = [k for k in ok if rl[k]["cte_rms_cm"] < c_t and rl[k]["he_rms_deg"] < h_t]

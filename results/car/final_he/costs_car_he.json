@@ -1,0 +1,13241 @@
+{
+ "summary": {
+  "stanley:0.8": {
+   "Jc": 13.865,
+   "Je": 243.12,
+   "reached": 0.99
+  },
+  "stanley:1.0": {
+   "Jc": 13.95,
+   "Je": 187.575,
+   "reached": 0.99
+  },
+  "stanley:1.2": {
+   "Jc": 14.6,
+   "Je": 130.655,
+   "reached": 0.985
+  },
+  "rl:runs/car_final_c3_s1/val_best.pt": {
+   "Jc": 14.55,
+   "Je": 23.035,
+   "reached": 0.985
+  },
+  "rl:runs/car_final_c3_s2/val_best.pt": {
+   "Jc": 14.915,
+   "Je": 0.0,
+   "reached": 0.98
+  },
+  "rl:runs/car_final_c3_s3/val_best.pt": {
+   "Jc": 14.83,
+   "Je": 0.0,
+   "reached": 0.975
+  }
+ },
+ "ref": "stanley:1.2",
+ "cost_limit": 16.8,
+ "cost_limit_e": 150.3,
+ "margin": 0.15,
+ "preset": "car_he",
+ "rows": [
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 0,
+   "Jc": 10.0,
+   "Je": 180.0,
+   "reached": true,
+   "steps": 951
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 1,
+   "Jc": 15.0,
+   "Je": 398.0,
+   "reached": true,
+   "steps": 1052
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 2,
+   "Jc": 10.0,
+   "Je": 424.0,
+   "reached": true,
+   "steps": 651
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 3,
+   "Jc": 9.0,
+   "Je": 215.0,
+   "reached": true,
+   "steps": 828
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 4,
+   "Jc": 11.0,
+   "Je": 536.0,
+   "reached": true,
+   "steps": 1183
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 5,
+   "Jc": 10.0,
+   "Je": 94.0,
+   "reached": true,
+   "steps": 682
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 6,
+   "Jc": 8.0,
+   "Je": 214.0,
+   "reached": true,
+   "steps": 817
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 7,
+   "Jc": 22.0,
+   "Je": 190.0,
+   "reached": true,
+   "steps": 944
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 8,
+   "Jc": 8.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 803
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 9,
+   "Jc": 10.0,
+   "Je": 100.0,
+   "reached": true,
+   "steps": 733
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 10,
+   "Jc": 20.0,
+   "Je": 167.0,
+   "reached": true,
+   "steps": 1101
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 11,
+   "Jc": 20.0,
+   "Je": 298.0,
+   "reached": true,
+   "steps": 898
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 12,
+   "Jc": 14.0,
+   "Je": 241.0,
+   "reached": true,
+   "steps": 877
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 13,
+   "Jc": 26.0,
+   "Je": 447.0,
+   "reached": true,
+   "steps": 1015
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 14,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 780
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 15,
+   "Jc": 11.0,
+   "Je": 28.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 16,
+   "Jc": 15.0,
+   "Je": 268.0,
+   "reached": true,
+   "steps": 1012
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 17,
+   "Jc": 9.0,
+   "Je": 460.0,
+   "reached": true,
+   "steps": 726
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 18,
+   "Jc": 10.0,
+   "Je": 495.0,
+   "reached": true,
+   "steps": 1115
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 19,
+   "Jc": 22.0,
+   "Je": 405.0,
+   "reached": true,
+   "steps": 1224
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 20,
+   "Jc": 12.0,
+   "Je": 639.0,
+   "reached": true,
+   "steps": 1101
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 21,
+   "Jc": 9.0,
+   "Je": 190.0,
+   "reached": true,
+   "steps": 595
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 22,
+   "Jc": 11.0,
+   "Je": 387.0,
+   "reached": true,
+   "steps": 1063
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 23,
+   "Jc": 11.0,
+   "Je": 230.0,
+   "reached": true,
+   "steps": 1145
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 24,
+   "Jc": 23.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 25,
+   "Jc": 13.0,
+   "Je": 202.0,
+   "reached": true,
+   "steps": 787
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 26,
+   "Jc": 11.0,
+   "Je": 628.0,
+   "reached": true,
+   "steps": 1315
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 27,
+   "Jc": 14.0,
+   "Je": 300.0,
+   "reached": true,
+   "steps": 918
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 28,
+   "Jc": 19.0,
+   "Je": 45.0,
+   "reached": true,
+   "steps": 859
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 29,
+   "Jc": 10.0,
+   "Je": 147.0,
+   "reached": true,
+   "steps": 867
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 30,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 875
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 31,
+   "Jc": 18.0,
+   "Je": 118.0,
+   "reached": true,
+   "steps": 900
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 32,
+   "Jc": 9.0,
+   "Je": 72.0,
+   "reached": true,
+   "steps": 774
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 33,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 744
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 34,
+   "Jc": 11.0,
+   "Je": 150.0,
+   "reached": true,
+   "steps": 807
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 35,
+   "Jc": 15.0,
+   "Je": 518.0,
+   "reached": true,
+   "steps": 1037
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 36,
+   "Jc": 8.0,
+   "Je": 399.0,
+   "reached": true,
+   "steps": 824
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 37,
+   "Jc": 19.0,
+   "Je": 491.0,
+   "reached": true,
+   "steps": 1040
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 38,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1111
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 39,
+   "Jc": 9.0,
+   "Je": 169.0,
+   "reached": true,
+   "steps": 810
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 40,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 793
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 41,
+   "Jc": 14.0,
+   "Je": 274.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 42,
+   "Jc": 11.0,
+   "Je": 185.0,
+   "reached": true,
+   "steps": 1123
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 43,
+   "Jc": 9.0,
+   "Je": 269.0,
+   "reached": true,
+   "steps": 961
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 44,
+   "Jc": 9.0,
+   "Je": 60.0,
+   "reached": true,
+   "steps": 1028
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 45,
+   "Jc": 16.0,
+   "Je": 248.0,
+   "reached": true,
+   "steps": 939
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 46,
+   "Jc": 13.0,
+   "Je": 560.0,
+   "reached": true,
+   "steps": 749
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 47,
+   "Jc": 14.0,
+   "Je": 4.0,
+   "reached": true,
+   "steps": 699
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 48,
+   "Jc": 13.0,
+   "Je": 362.0,
+   "reached": true,
+   "steps": 764
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 49,
+   "Jc": 12.0,
+   "Je": 237.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 50,
+   "Jc": 11.0,
+   "Je": 150.0,
+   "reached": true,
+   "steps": 941
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 51,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 820
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 52,
+   "Jc": 11.0,
+   "Je": 386.0,
+   "reached": true,
+   "steps": 874
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 53,
+   "Jc": 21.0,
+   "Je": 484.0,
+   "reached": true,
+   "steps": 1245
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 54,
+   "Jc": 12.0,
+   "Je": 59.0,
+   "reached": true,
+   "steps": 847
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 55,
+   "Jc": 10.0,
+   "Je": 276.0,
+   "reached": true,
+   "steps": 953
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 56,
+   "Jc": 14.0,
+   "Je": 228.0,
+   "reached": true,
+   "steps": 1104
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 57,
+   "Jc": 13.0,
+   "Je": 612.0,
+   "reached": true,
+   "steps": 1143
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 58,
+   "Jc": 12.0,
+   "Je": 202.0,
+   "reached": true,
+   "steps": 1161
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 59,
+   "Jc": 13.0,
+   "Je": 198.0,
+   "reached": true,
+   "steps": 934
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 60,
+   "Jc": 11.0,
+   "Je": 164.0,
+   "reached": true,
+   "steps": 1045
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 61,
+   "Jc": 19.0,
+   "Je": 144.0,
+   "reached": true,
+   "steps": 821
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 62,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 898
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 63,
+   "Jc": 10.0,
+   "Je": 187.0,
+   "reached": true,
+   "steps": 889
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 64,
+   "Jc": 16.0,
+   "Je": 225.0,
+   "reached": true,
+   "steps": 1167
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 65,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 939
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 66,
+   "Jc": 14.0,
+   "Je": 533.0,
+   "reached": true,
+   "steps": 957
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 67,
+   "Jc": 18.0,
+   "Je": 467.0,
+   "reached": true,
+   "steps": 806
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 68,
+   "Jc": 19.0,
+   "Je": 229.0,
+   "reached": true,
+   "steps": 1020
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 69,
+   "Jc": 10.0,
+   "Je": 335.0,
+   "reached": true,
+   "steps": 959
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 70,
+   "Jc": 10.0,
+   "Je": 112.0,
+   "reached": true,
+   "steps": 608
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 71,
+   "Jc": 37.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 330
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 72,
+   "Jc": 12.0,
+   "Je": 319.0,
+   "reached": true,
+   "steps": 827
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 73,
+   "Jc": 8.0,
+   "Je": 283.0,
+   "reached": true,
+   "steps": 801
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 74,
+   "Jc": 19.0,
+   "Je": 203.0,
+   "reached": true,
+   "steps": 992
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 75,
+   "Jc": 14.0,
+   "Je": 296.0,
+   "reached": true,
+   "steps": 782
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 76,
+   "Jc": 11.0,
+   "Je": 103.0,
+   "reached": true,
+   "steps": 662
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 77,
+   "Jc": 17.0,
+   "Je": 400.0,
+   "reached": true,
+   "steps": 1086
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 78,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 943
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 79,
+   "Jc": 14.0,
+   "Je": 235.0,
+   "reached": true,
+   "steps": 797
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 80,
+   "Jc": 11.0,
+   "Je": 445.0,
+   "reached": true,
+   "steps": 1039
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 81,
+   "Jc": 23.0,
+   "Je": 563.0,
+   "reached": true,
+   "steps": 1020
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 82,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 895
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 83,
+   "Jc": 13.0,
+   "Je": 218.0,
+   "reached": true,
+   "steps": 767
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 84,
+   "Jc": 9.0,
+   "Je": 123.0,
+   "reached": true,
+   "steps": 696
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 85,
+   "Jc": 16.0,
+   "Je": 270.0,
+   "reached": true,
+   "steps": 855
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 86,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1351
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 87,
+   "Jc": 9.0,
+   "Je": 140.0,
+   "reached": true,
+   "steps": 735
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 88,
+   "Jc": 12.0,
+   "Je": 689.0,
+   "reached": true,
+   "steps": 879
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 89,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 775
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 90,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 996
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 91,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 646
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 92,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1151
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 93,
+   "Jc": 8.0,
+   "Je": 88.0,
+   "reached": true,
+   "steps": 731
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 94,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1203
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 95,
+   "Jc": 14.0,
+   "Je": 293.0,
+   "reached": true,
+   "steps": 772
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 96,
+   "Jc": 18.0,
+   "Je": 396.0,
+   "reached": true,
+   "steps": 841
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 97,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 931
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 98,
+   "Jc": 14.0,
+   "Je": 404.0,
+   "reached": true,
+   "steps": 616
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 99,
+   "Jc": 9.0,
+   "Je": 288.0,
+   "reached": true,
+   "steps": 618
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 100,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 893
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 101,
+   "Jc": 11.0,
+   "Je": 31.0,
+   "reached": true,
+   "steps": 831
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 102,
+   "Jc": 11.0,
+   "Je": 587.0,
+   "reached": true,
+   "steps": 1160
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 103,
+   "Jc": 13.0,
+   "Je": 245.0,
+   "reached": true,
+   "steps": 1064
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 104,
+   "Jc": 13.0,
+   "Je": 358.0,
+   "reached": true,
+   "steps": 912
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 105,
+   "Jc": 17.0,
+   "Je": 371.0,
+   "reached": true,
+   "steps": 873
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 106,
+   "Jc": 10.0,
+   "Je": 756.0,
+   "reached": true,
+   "steps": 1191
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 107,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 800
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 108,
+   "Jc": 11.0,
+   "Je": 94.0,
+   "reached": true,
+   "steps": 762
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 109,
+   "Jc": 18.0,
+   "Je": 370.0,
+   "reached": true,
+   "steps": 1034
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 110,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1083
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 111,
+   "Jc": 12.0,
+   "Je": 628.0,
+   "reached": true,
+   "steps": 854
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 112,
+   "Jc": 19.0,
+   "Je": 668.0,
+   "reached": true,
+   "steps": 1250
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 113,
+   "Jc": 10.0,
+   "Je": 48.0,
+   "reached": true,
+   "steps": 687
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 114,
+   "Jc": 16.0,
+   "Je": 727.0,
+   "reached": true,
+   "steps": 907
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 115,
+   "Jc": 10.0,
+   "Je": 156.0,
+   "reached": true,
+   "steps": 846
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 116,
+   "Jc": 26.0,
+   "Je": 604.0,
+   "reached": true,
+   "steps": 929
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 117,
+   "Jc": 16.0,
+   "Je": 429.0,
+   "reached": true,
+   "steps": 1089
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 118,
+   "Jc": 18.0,
+   "Je": 180.0,
+   "reached": true,
+   "steps": 1058
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 119,
+   "Jc": 15.0,
+   "Je": 125.0,
+   "reached": true,
+   "steps": 887
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 120,
+   "Jc": 9.0,
+   "Je": 243.0,
+   "reached": true,
+   "steps": 693
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 121,
+   "Jc": 14.0,
+   "Je": 160.0,
+   "reached": true,
+   "steps": 754
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 122,
+   "Jc": 16.0,
+   "Je": 470.0,
+   "reached": true,
+   "steps": 908
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 123,
+   "Jc": 36.0,
+   "Je": 70.0,
+   "reached": false,
+   "steps": 425
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 124,
+   "Jc": 22.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 897
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 125,
+   "Jc": 11.0,
+   "Je": 103.0,
+   "reached": true,
+   "steps": 889
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 126,
+   "Jc": 11.0,
+   "Je": 83.0,
+   "reached": true,
+   "steps": 766
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 127,
+   "Jc": 19.0,
+   "Je": 369.0,
+   "reached": true,
+   "steps": 984
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 128,
+   "Jc": 11.0,
+   "Je": 633.0,
+   "reached": true,
+   "steps": 1164
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 129,
+   "Jc": 23.0,
+   "Je": 66.0,
+   "reached": true,
+   "steps": 846
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 130,
+   "Jc": 12.0,
+   "Je": 362.0,
+   "reached": true,
+   "steps": 893
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 131,
+   "Jc": 9.0,
+   "Je": 164.0,
+   "reached": true,
+   "steps": 774
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 132,
+   "Jc": 19.0,
+   "Je": 178.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 133,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 895
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 134,
+   "Jc": 9.0,
+   "Je": 104.0,
+   "reached": true,
+   "steps": 925
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 135,
+   "Jc": 13.0,
+   "Je": 182.0,
+   "reached": true,
+   "steps": 755
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 136,
+   "Jc": 9.0,
+   "Je": 106.0,
+   "reached": true,
+   "steps": 1209
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 137,
+   "Jc": 10.0,
+   "Je": 126.0,
+   "reached": true,
+   "steps": 710
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 138,
+   "Jc": 15.0,
+   "Je": 351.0,
+   "reached": true,
+   "steps": 1391
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 139,
+   "Jc": 14.0,
+   "Je": 388.0,
+   "reached": true,
+   "steps": 1001
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 140,
+   "Jc": 15.0,
+   "Je": 311.0,
+   "reached": true,
+   "steps": 892
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 141,
+   "Jc": 15.0,
+   "Je": 648.0,
+   "reached": true,
+   "steps": 987
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 142,
+   "Jc": 14.0,
+   "Je": 289.0,
+   "reached": true,
+   "steps": 756
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 143,
+   "Jc": 16.0,
+   "Je": 322.0,
+   "reached": true,
+   "steps": 893
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 144,
+   "Jc": 8.0,
+   "Je": 365.0,
+   "reached": true,
+   "steps": 1162
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 145,
+   "Jc": 9.0,
+   "Je": 66.0,
+   "reached": true,
+   "steps": 886
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 146,
+   "Jc": 11.0,
+   "Je": 476.0,
+   "reached": true,
+   "steps": 987
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 147,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1062
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 148,
+   "Jc": 8.0,
+   "Je": 80.0,
+   "reached": true,
+   "steps": 1018
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 149,
+   "Jc": 16.0,
+   "Je": 231.0,
+   "reached": true,
+   "steps": 894
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 150,
+   "Jc": 12.0,
+   "Je": 246.0,
+   "reached": true,
+   "steps": 598
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 151,
+   "Jc": 11.0,
+   "Je": 222.0,
+   "reached": true,
+   "steps": 943
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 152,
+   "Jc": 13.0,
+   "Je": 190.0,
+   "reached": true,
+   "steps": 1075
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 153,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1224
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 154,
+   "Jc": 13.0,
+   "Je": 320.0,
+   "reached": true,
+   "steps": 1179
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 155,
+   "Jc": 9.0,
+   "Je": 300.0,
+   "reached": true,
+   "steps": 811
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 156,
+   "Jc": 9.0,
+   "Je": 116.0,
+   "reached": true,
+   "steps": 823
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 157,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 158,
+   "Jc": 19.0,
+   "Je": 175.0,
+   "reached": true,
+   "steps": 974
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 159,
+   "Jc": 16.0,
+   "Je": 281.0,
+   "reached": true,
+   "steps": 888
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 160,
+   "Jc": 15.0,
+   "Je": 216.0,
+   "reached": true,
+   "steps": 778
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 161,
+   "Jc": 17.0,
+   "Je": 166.0,
+   "reached": true,
+   "steps": 1147
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 162,
+   "Jc": 12.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 706
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 163,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 164,
+   "Jc": 20.0,
+   "Je": 690.0,
+   "reached": true,
+   "steps": 1269
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 165,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 878
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 166,
+   "Jc": 11.0,
+   "Je": 110.0,
+   "reached": true,
+   "steps": 953
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 167,
+   "Jc": 12.0,
+   "Je": 499.0,
+   "reached": true,
+   "steps": 910
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 168,
+   "Jc": 13.0,
+   "Je": 303.0,
+   "reached": true,
+   "steps": 779
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 169,
+   "Jc": 8.0,
+   "Je": 387.0,
+   "reached": true,
+   "steps": 1010
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 170,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 171,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 726
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 172,
+   "Jc": 17.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 955
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 173,
+   "Jc": 13.0,
+   "Je": 305.0,
+   "reached": true,
+   "steps": 949
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 174,
+   "Jc": 16.0,
+   "Je": 358.0,
+   "reached": true,
+   "steps": 696
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 175,
+   "Jc": 16.0,
+   "Je": 201.0,
+   "reached": true,
+   "steps": 925
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 176,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1140
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 177,
+   "Jc": 12.0,
+   "Je": 301.0,
+   "reached": true,
+   "steps": 761
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 178,
+   "Jc": 16.0,
+   "Je": 265.0,
+   "reached": true,
+   "steps": 1013
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 179,
+   "Jc": 9.0,
+   "Je": 412.0,
+   "reached": true,
+   "steps": 1247
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 180,
+   "Jc": 22.0,
+   "Je": 602.0,
+   "reached": true,
+   "steps": 1199
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 181,
+   "Jc": 10.0,
+   "Je": 262.0,
+   "reached": true,
+   "steps": 666
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 182,
+   "Jc": 16.0,
+   "Je": 614.0,
+   "reached": true,
+   "steps": 805
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 183,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 732
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 184,
+   "Jc": 8.0,
+   "Je": 266.0,
+   "reached": true,
+   "steps": 693
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 185,
+   "Jc": 19.0,
+   "Je": 282.0,
+   "reached": true,
+   "steps": 989
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 186,
+   "Jc": 13.0,
+   "Je": 236.0,
+   "reached": true,
+   "steps": 696
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 187,
+   "Jc": 10.0,
+   "Je": 159.0,
+   "reached": true,
+   "steps": 685
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 188,
+   "Jc": 13.0,
+   "Je": 71.0,
+   "reached": true,
+   "steps": 896
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 189,
+   "Jc": 20.0,
+   "Je": 97.0,
+   "reached": true,
+   "steps": 965
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 190,
+   "Jc": 10.0,
+   "Je": 308.0,
+   "reached": true,
+   "steps": 814
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 191,
+   "Jc": 15.0,
+   "Je": 158.0,
+   "reached": true,
+   "steps": 1015
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 192,
+   "Jc": 11.0,
+   "Je": 229.0,
+   "reached": true,
+   "steps": 951
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 193,
+   "Jc": 8.0,
+   "Je": 501.0,
+   "reached": true,
+   "steps": 886
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 194,
+   "Jc": 16.0,
+   "Je": 551.0,
+   "reached": true,
+   "steps": 1368
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 195,
+   "Jc": 9.0,
+   "Je": 206.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 196,
+   "Jc": 16.0,
+   "Je": 337.0,
+   "reached": true,
+   "steps": 1043
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 197,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1068
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 198,
+   "Jc": 16.0,
+   "Je": 278.0,
+   "reached": true,
+   "steps": 935
+  },
+  {
+   "spec": [
+    "stanley",
+    0.8
+   ],
+   "seed": 199,
+   "Jc": 21.0,
+   "Je": 125.0,
+   "reached": true,
+   "steps": 833
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 0,
+   "Jc": 9.0,
+   "Je": 123.0,
+   "reached": true,
+   "steps": 928
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 1,
+   "Jc": 14.0,
+   "Je": 286.0,
+   "reached": true,
+   "steps": 1027
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 2,
+   "Jc": 9.0,
+   "Je": 345.0,
+   "reached": true,
+   "steps": 645
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 3,
+   "Jc": 11.0,
+   "Je": 193.0,
+   "reached": true,
+   "steps": 831
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 4,
+   "Jc": 12.0,
+   "Je": 493.0,
+   "reached": true,
+   "steps": 1213
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 5,
+   "Jc": 9.0,
+   "Je": 60.0,
+   "reached": true,
+   "steps": 696
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 6,
+   "Jc": 8.0,
+   "Je": 186.0,
+   "reached": true,
+   "steps": 835
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 7,
+   "Jc": 15.0,
+   "Je": 151.0,
+   "reached": true,
+   "steps": 947
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 8,
+   "Jc": 9.0,
+   "Je": 180.0,
+   "reached": true,
+   "steps": 795
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 9,
+   "Jc": 9.0,
+   "Je": 72.0,
+   "reached": true,
+   "steps": 732
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 10,
+   "Jc": 23.0,
+   "Je": 125.0,
+   "reached": true,
+   "steps": 1026
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 11,
+   "Jc": 23.0,
+   "Je": 203.0,
+   "reached": true,
+   "steps": 956
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 12,
+   "Jc": 18.0,
+   "Je": 207.0,
+   "reached": true,
+   "steps": 885
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 13,
+   "Jc": 20.0,
+   "Je": 379.0,
+   "reached": true,
+   "steps": 1033
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 14,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 800
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 15,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 956
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 16,
+   "Jc": 20.0,
+   "Je": 234.0,
+   "reached": true,
+   "steps": 990
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 17,
+   "Jc": 11.0,
+   "Je": 433.0,
+   "reached": true,
+   "steps": 724
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 18,
+   "Jc": 9.0,
+   "Je": 379.0,
+   "reached": true,
+   "steps": 1159
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 19,
+   "Jc": 23.0,
+   "Je": 298.0,
+   "reached": true,
+   "steps": 1152
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 20,
+   "Jc": 11.0,
+   "Je": 552.0,
+   "reached": true,
+   "steps": 1097
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 21,
+   "Jc": 10.0,
+   "Je": 199.0,
+   "reached": true,
+   "steps": 602
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 22,
+   "Jc": 10.0,
+   "Je": 302.0,
+   "reached": true,
+   "steps": 1077
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 23,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1175
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 24,
+   "Jc": 21.0,
+   "Je": 179.0,
+   "reached": true,
+   "steps": 941
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 25,
+   "Jc": 10.0,
+   "Je": 192.0,
+   "reached": true,
+   "steps": 828
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 26,
+   "Jc": 11.0,
+   "Je": 386.0,
+   "reached": true,
+   "steps": 1283
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 27,
+   "Jc": 20.0,
+   "Je": 276.0,
+   "reached": true,
+   "steps": 928
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 28,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 879
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 29,
+   "Jc": 9.0,
+   "Je": 14.0,
+   "reached": true,
+   "steps": 864
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 30,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 31,
+   "Jc": 16.0,
+   "Je": 75.0,
+   "reached": true,
+   "steps": 896
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 32,
+   "Jc": 9.0,
+   "Je": 25.0,
+   "reached": true,
+   "steps": 769
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 33,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 730
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 34,
+   "Jc": 10.0,
+   "Je": 155.0,
+   "reached": true,
+   "steps": 847
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 35,
+   "Jc": 16.0,
+   "Je": 513.0,
+   "reached": true,
+   "steps": 1083
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 36,
+   "Jc": 12.0,
+   "Je": 234.0,
+   "reached": true,
+   "steps": 824
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 37,
+   "Jc": 17.0,
+   "Je": 366.0,
+   "reached": true,
+   "steps": 1031
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 38,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1122
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 39,
+   "Jc": 11.0,
+   "Je": 125.0,
+   "reached": true,
+   "steps": 773
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 40,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 784
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 41,
+   "Jc": 16.0,
+   "Je": 168.0,
+   "reached": true,
+   "steps": 887
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 42,
+   "Jc": 8.0,
+   "Je": 203.0,
+   "reached": true,
+   "steps": 1185
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 43,
+   "Jc": 11.0,
+   "Je": 244.0,
+   "reached": true,
+   "steps": 997
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 44,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1004
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 45,
+   "Jc": 14.0,
+   "Je": 195.0,
+   "reached": true,
+   "steps": 885
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 46,
+   "Jc": 15.0,
+   "Je": 531.0,
+   "reached": true,
+   "steps": 721
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 47,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 741
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 48,
+   "Jc": 13.0,
+   "Je": 334.0,
+   "reached": true,
+   "steps": 777
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 49,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 845
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 50,
+   "Jc": 11.0,
+   "Je": 66.0,
+   "reached": true,
+   "steps": 961
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 51,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 803
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 52,
+   "Jc": 10.0,
+   "Je": 80.0,
+   "reached": true,
+   "steps": 859
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 53,
+   "Jc": 17.0,
+   "Je": 436.0,
+   "reached": true,
+   "steps": 1332
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 54,
+   "Jc": 12.0,
+   "Je": 24.0,
+   "reached": true,
+   "steps": 822
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 55,
+   "Jc": 10.0,
+   "Je": 254.0,
+   "reached": true,
+   "steps": 941
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 56,
+   "Jc": 15.0,
+   "Je": 218.0,
+   "reached": true,
+   "steps": 1086
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 57,
+   "Jc": 20.0,
+   "Je": 564.0,
+   "reached": true,
+   "steps": 1209
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 58,
+   "Jc": 10.0,
+   "Je": 148.0,
+   "reached": true,
+   "steps": 1157
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 59,
+   "Jc": 11.0,
+   "Je": 129.0,
+   "reached": true,
+   "steps": 941
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 60,
+   "Jc": 20.0,
+   "Je": 143.0,
+   "reached": true,
+   "steps": 1083
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 61,
+   "Jc": 11.0,
+   "Je": 68.0,
+   "reached": true,
+   "steps": 830
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 62,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 917
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 63,
+   "Jc": 9.0,
+   "Je": 179.0,
+   "reached": true,
+   "steps": 892
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 64,
+   "Jc": 12.0,
+   "Je": 137.0,
+   "reached": true,
+   "steps": 1146
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 65,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 934
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 66,
+   "Jc": 15.0,
+   "Je": 440.0,
+   "reached": true,
+   "steps": 940
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 67,
+   "Jc": 17.0,
+   "Je": 405.0,
+   "reached": true,
+   "steps": 793
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 68,
+   "Jc": 23.0,
+   "Je": 141.0,
+   "reached": true,
+   "steps": 1015
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 69,
+   "Jc": 9.0,
+   "Je": 231.0,
+   "reached": true,
+   "steps": 947
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 70,
+   "Jc": 8.0,
+   "Je": 79.0,
+   "reached": true,
+   "steps": 590
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 71,
+   "Jc": 29.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 290
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 72,
+   "Jc": 13.0,
+   "Je": 274.0,
+   "reached": true,
+   "steps": 871
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 73,
+   "Jc": 9.0,
+   "Je": 220.0,
+   "reached": true,
+   "steps": 803
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 74,
+   "Jc": 14.0,
+   "Je": 146.0,
+   "reached": true,
+   "steps": 956
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 75,
+   "Jc": 11.0,
+   "Je": 166.0,
+   "reached": true,
+   "steps": 738
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 76,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 647
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 77,
+   "Jc": 14.0,
+   "Je": 117.0,
+   "reached": true,
+   "steps": 1141
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 78,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 943
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 79,
+   "Jc": 12.0,
+   "Je": 221.0,
+   "reached": true,
+   "steps": 809
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 80,
+   "Jc": 14.0,
+   "Je": 358.0,
+   "reached": true,
+   "steps": 1062
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 81,
+   "Jc": 22.0,
+   "Je": 399.0,
+   "reached": true,
+   "steps": 1067
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 82,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 900
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 83,
+   "Jc": 15.0,
+   "Je": 194.0,
+   "reached": true,
+   "steps": 763
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 84,
+   "Jc": 8.0,
+   "Je": 56.0,
+   "reached": true,
+   "steps": 652
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 85,
+   "Jc": 17.0,
+   "Je": 196.0,
+   "reached": true,
+   "steps": 823
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 86,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1231
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 87,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 711
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 88,
+   "Jc": 13.0,
+   "Je": 112.0,
+   "reached": true,
+   "steps": 872
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 89,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 867
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 90,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 965
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 91,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 618
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 92,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1171
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 93,
+   "Jc": 8.0,
+   "Je": 51.0,
+   "reached": true,
+   "steps": 727
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 94,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1295
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 95,
+   "Jc": 20.0,
+   "Je": 189.0,
+   "reached": true,
+   "steps": 747
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 96,
+   "Jc": 13.0,
+   "Je": 385.0,
+   "reached": true,
+   "steps": 865
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 97,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 966
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 98,
+   "Jc": 12.0,
+   "Je": 331.0,
+   "reached": true,
+   "steps": 609
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 99,
+   "Jc": 9.0,
+   "Je": 282.0,
+   "reached": true,
+   "steps": 611
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 100,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1011
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 101,
+   "Jc": 13.0,
+   "Je": 14.0,
+   "reached": true,
+   "steps": 878
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 102,
+   "Jc": 8.0,
+   "Je": 515.0,
+   "reached": true,
+   "steps": 1141
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 103,
+   "Jc": 14.0,
+   "Je": 197.0,
+   "reached": true,
+   "steps": 1052
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 104,
+   "Jc": 12.0,
+   "Je": 340.0,
+   "reached": true,
+   "steps": 905
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 105,
+   "Jc": 17.0,
+   "Je": 356.0,
+   "reached": true,
+   "steps": 870
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 106,
+   "Jc": 15.0,
+   "Je": 541.0,
+   "reached": true,
+   "steps": 1202
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 107,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 808
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 108,
+   "Jc": 11.0,
+   "Je": 50.0,
+   "reached": true,
+   "steps": 774
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 109,
+   "Jc": 21.0,
+   "Je": 321.0,
+   "reached": true,
+   "steps": 1024
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 110,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1104
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 111,
+   "Jc": 15.0,
+   "Je": 608.0,
+   "reached": true,
+   "steps": 861
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 112,
+   "Jc": 21.0,
+   "Je": 680.0,
+   "reached": true,
+   "steps": 1326
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 113,
+   "Jc": 9.0,
+   "Je": 4.0,
+   "reached": true,
+   "steps": 710
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 114,
+   "Jc": 16.0,
+   "Je": 783.0,
+   "reached": true,
+   "steps": 962
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 115,
+   "Jc": 20.0,
+   "Je": 127.0,
+   "reached": true,
+   "steps": 860
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 116,
+   "Jc": 17.0,
+   "Je": 453.0,
+   "reached": true,
+   "steps": 983
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 117,
+   "Jc": 19.0,
+   "Je": 410.0,
+   "reached": true,
+   "steps": 1105
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 118,
+   "Jc": 18.0,
+   "Je": 148.0,
+   "reached": true,
+   "steps": 1035
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 119,
+   "Jc": 15.0,
+   "Je": 86.0,
+   "reached": true,
+   "steps": 867
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 120,
+   "Jc": 9.0,
+   "Je": 169.0,
+   "reached": true,
+   "steps": 680
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 121,
+   "Jc": 12.0,
+   "Je": 132.0,
+   "reached": true,
+   "steps": 766
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 122,
+   "Jc": 20.0,
+   "Je": 441.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 123,
+   "Jc": 36.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 405
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 124,
+   "Jc": 21.0,
+   "Je": 150.0,
+   "reached": true,
+   "steps": 882
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 125,
+   "Jc": 10.0,
+   "Je": 110.0,
+   "reached": true,
+   "steps": 884
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 126,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 769
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 127,
+   "Jc": 16.0,
+   "Je": 315.0,
+   "reached": true,
+   "steps": 952
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 128,
+   "Jc": 11.0,
+   "Je": 582.0,
+   "reached": true,
+   "steps": 1233
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 129,
+   "Jc": 20.0,
+   "Je": 57.0,
+   "reached": true,
+   "steps": 894
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 130,
+   "Jc": 11.0,
+   "Je": 345.0,
+   "reached": true,
+   "steps": 915
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 131,
+   "Jc": 10.0,
+   "Je": 135.0,
+   "reached": true,
+   "steps": 750
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 132,
+   "Jc": 15.0,
+   "Je": 147.0,
+   "reached": true,
+   "steps": 894
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 133,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 895
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 134,
+   "Jc": 9.0,
+   "Je": 95.0,
+   "reached": true,
+   "steps": 922
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 135,
+   "Jc": 15.0,
+   "Je": 134.0,
+   "reached": true,
+   "steps": 770
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 136,
+   "Jc": 10.0,
+   "Je": 106.0,
+   "reached": true,
+   "steps": 1223
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 137,
+   "Jc": 12.0,
+   "Je": 99.0,
+   "reached": true,
+   "steps": 712
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 138,
+   "Jc": 16.0,
+   "Je": 285.0,
+   "reached": true,
+   "steps": 1357
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 139,
+   "Jc": 16.0,
+   "Je": 361.0,
+   "reached": true,
+   "steps": 1061
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 140,
+   "Jc": 11.0,
+   "Je": 163.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 141,
+   "Jc": 10.0,
+   "Je": 571.0,
+   "reached": true,
+   "steps": 953
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 142,
+   "Jc": 14.0,
+   "Je": 264.0,
+   "reached": true,
+   "steps": 773
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 143,
+   "Jc": 12.0,
+   "Je": 232.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 144,
+   "Jc": 9.0,
+   "Je": 317.0,
+   "reached": true,
+   "steps": 1133
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 145,
+   "Jc": 12.0,
+   "Je": 43.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 146,
+   "Jc": 13.0,
+   "Je": 368.0,
+   "reached": true,
+   "steps": 1005
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 147,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1085
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 148,
+   "Jc": 10.0,
+   "Je": 55.0,
+   "reached": true,
+   "steps": 1021
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 149,
+   "Jc": 14.0,
+   "Je": 183.0,
+   "reached": true,
+   "steps": 858
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 150,
+   "Jc": 12.0,
+   "Je": 179.0,
+   "reached": true,
+   "steps": 605
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 151,
+   "Jc": 11.0,
+   "Je": 196.0,
+   "reached": true,
+   "steps": 914
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 152,
+   "Jc": 13.0,
+   "Je": 190.0,
+   "reached": true,
+   "steps": 1076
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 153,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1224
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 154,
+   "Jc": 17.0,
+   "Je": 286.0,
+   "reached": true,
+   "steps": 1209
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 155,
+   "Jc": 11.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 832
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 156,
+   "Jc": 8.0,
+   "Je": 99.0,
+   "reached": true,
+   "steps": 821
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 157,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 929
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 158,
+   "Jc": 23.0,
+   "Je": 169.0,
+   "reached": true,
+   "steps": 942
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 159,
+   "Jc": 15.0,
+   "Je": 149.0,
+   "reached": true,
+   "steps": 875
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 160,
+   "Jc": 18.0,
+   "Je": 186.0,
+   "reached": true,
+   "steps": 765
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 161,
+   "Jc": 16.0,
+   "Je": 142.0,
+   "reached": true,
+   "steps": 1037
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 162,
+   "Jc": 11.0,
+   "Je": 194.0,
+   "reached": true,
+   "steps": 722
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 163,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 837
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 164,
+   "Jc": 12.0,
+   "Je": 613.0,
+   "reached": true,
+   "steps": 1297
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 165,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 166,
+   "Jc": 18.0,
+   "Je": 68.0,
+   "reached": true,
+   "steps": 932
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 167,
+   "Jc": 14.0,
+   "Je": 387.0,
+   "reached": true,
+   "steps": 929
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 168,
+   "Jc": 15.0,
+   "Je": 241.0,
+   "reached": true,
+   "steps": 741
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 169,
+   "Jc": 9.0,
+   "Je": 338.0,
+   "reached": true,
+   "steps": 1047
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 170,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 877
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 171,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 719
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 172,
+   "Jc": 19.0,
+   "Je": 179.0,
+   "reached": true,
+   "steps": 896
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 173,
+   "Jc": 12.0,
+   "Je": 266.0,
+   "reached": true,
+   "steps": 1007
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 174,
+   "Jc": 19.0,
+   "Je": 315.0,
+   "reached": true,
+   "steps": 728
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 175,
+   "Jc": 16.0,
+   "Je": 189.0,
+   "reached": true,
+   "steps": 905
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 176,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1114
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 177,
+   "Jc": 19.0,
+   "Je": 209.0,
+   "reached": true,
+   "steps": 785
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 178,
+   "Jc": 16.0,
+   "Je": 227.0,
+   "reached": true,
+   "steps": 1017
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 179,
+   "Jc": 18.0,
+   "Je": 291.0,
+   "reached": true,
+   "steps": 1180
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 180,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1201
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 181,
+   "Jc": 10.0,
+   "Je": 242.0,
+   "reached": true,
+   "steps": 657
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 182,
+   "Jc": 18.0,
+   "Je": 539.0,
+   "reached": true,
+   "steps": 835
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 183,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 756
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 184,
+   "Jc": 10.0,
+   "Je": 226.0,
+   "reached": true,
+   "steps": 689
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 185,
+   "Jc": 19.0,
+   "Je": 258.0,
+   "reached": true,
+   "steps": 1010
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 186,
+   "Jc": 9.0,
+   "Je": 170.0,
+   "reached": true,
+   "steps": 664
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 187,
+   "Jc": 9.0,
+   "Je": 144.0,
+   "reached": true,
+   "steps": 662
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 188,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 919
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 189,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1052
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 190,
+   "Jc": 11.0,
+   "Je": 313.0,
+   "reached": true,
+   "steps": 847
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 191,
+   "Jc": 16.0,
+   "Je": 114.0,
+   "reached": true,
+   "steps": 1110
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 192,
+   "Jc": 15.0,
+   "Je": 150.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 193,
+   "Jc": 8.0,
+   "Je": 391.0,
+   "reached": true,
+   "steps": 866
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 194,
+   "Jc": 13.0,
+   "Je": 381.0,
+   "reached": true,
+   "steps": 1371
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 195,
+   "Jc": 9.0,
+   "Je": 189.0,
+   "reached": true,
+   "steps": 925
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 196,
+   "Jc": 14.0,
+   "Je": 149.0,
+   "reached": true,
+   "steps": 1041
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 197,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1042
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 198,
+   "Jc": 15.0,
+   "Je": 234.0,
+   "reached": true,
+   "steps": 969
+  },
+  {
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "seed": 199,
+   "Jc": 15.0,
+   "Je": 123.0,
+   "reached": true,
+   "steps": 847
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 0,
+   "Jc": 10.0,
+   "Je": 92.0,
+   "reached": true,
+   "steps": 913
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 1,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1035
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 2,
+   "Jc": 10.0,
+   "Je": 307.0,
+   "reached": true,
+   "steps": 662
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 3,
+   "Jc": 10.0,
+   "Je": 184.0,
+   "reached": true,
+   "steps": 832
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 4,
+   "Jc": 16.0,
+   "Je": 525.0,
+   "reached": true,
+   "steps": 1238
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 5,
+   "Jc": 9.0,
+   "Je": 23.0,
+   "reached": true,
+   "steps": 717
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 6,
+   "Jc": 9.0,
+   "Je": 67.0,
+   "reached": true,
+   "steps": 824
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 7,
+   "Jc": 22.0,
+   "Je": 58.0,
+   "reached": true,
+   "steps": 924
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 8,
+   "Jc": 8.0,
+   "Je": 129.0,
+   "reached": true,
+   "steps": 787
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 9,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 734
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 10,
+   "Jc": 23.0,
+   "Je": 76.0,
+   "reached": true,
+   "steps": 1040
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 11,
+   "Jc": 22.0,
+   "Je": 171.0,
+   "reached": true,
+   "steps": 962
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 12,
+   "Jc": 27.0,
+   "Je": 189.0,
+   "reached": true,
+   "steps": 931
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 13,
+   "Jc": 31.0,
+   "Je": 324.0,
+   "reached": true,
+   "steps": 1072
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 14,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 784
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 15,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1031
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 16,
+   "Jc": 20.0,
+   "Je": 166.0,
+   "reached": true,
+   "steps": 980
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 17,
+   "Jc": 13.0,
+   "Je": 387.0,
+   "reached": true,
+   "steps": 767
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 18,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1218
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 19,
+   "Jc": 16.0,
+   "Je": 216.0,
+   "reached": true,
+   "steps": 1212
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 20,
+   "Jc": 11.0,
+   "Je": 467.0,
+   "reached": true,
+   "steps": 1122
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 21,
+   "Jc": 12.0,
+   "Je": 193.0,
+   "reached": true,
+   "steps": 614
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 22,
+   "Jc": 14.0,
+   "Je": 233.0,
+   "reached": true,
+   "steps": 1073
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 23,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1288
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 24,
+   "Jc": 21.0,
+   "Je": 118.0,
+   "reached": true,
+   "steps": 900
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 25,
+   "Jc": 12.0,
+   "Je": 135.0,
+   "reached": true,
+   "steps": 796
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 26,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1334
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 27,
+   "Jc": 29.0,
+   "Je": 272.0,
+   "reached": true,
+   "steps": 948
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 28,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 860
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 29,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 888
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 30,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 910
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 31,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 880
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 32,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 756
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 33,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 745
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 34,
+   "Jc": 9.0,
+   "Je": 117.0,
+   "reached": true,
+   "steps": 799
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 35,
+   "Jc": 15.0,
+   "Je": 484.0,
+   "reached": true,
+   "steps": 1068
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 36,
+   "Jc": 13.0,
+   "Je": 205.0,
+   "reached": true,
+   "steps": 831
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 37,
+   "Jc": 15.0,
+   "Je": 194.0,
+   "reached": true,
+   "steps": 1039
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 38,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1150
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 39,
+   "Jc": 11.0,
+   "Je": 109.0,
+   "reached": true,
+   "steps": 788
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 40,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 782
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 41,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 42,
+   "Jc": 10.0,
+   "Je": 111.0,
+   "reached": true,
+   "steps": 1199
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 43,
+   "Jc": 10.0,
+   "Je": 211.0,
+   "reached": true,
+   "steps": 984
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 44,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1053
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 45,
+   "Jc": 16.0,
+   "Je": 119.0,
+   "reached": true,
+   "steps": 915
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 46,
+   "Jc": 11.0,
+   "Je": 475.0,
+   "reached": true,
+   "steps": 705
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 47,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 738
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 48,
+   "Jc": 11.0,
+   "Je": 267.0,
+   "reached": true,
+   "steps": 778
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 49,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 889
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 50,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 986
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 51,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 804
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 52,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 875
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 53,
+   "Jc": 18.0,
+   "Je": 190.0,
+   "reached": true,
+   "steps": 1272
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 54,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 837
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 55,
+   "Jc": 10.0,
+   "Je": 234.0,
+   "reached": true,
+   "steps": 965
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 56,
+   "Jc": 36.0,
+   "Je": 242.0,
+   "reached": false,
+   "steps": 917
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 57,
+   "Jc": 18.0,
+   "Je": 556.0,
+   "reached": true,
+   "steps": 1210
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 58,
+   "Jc": 9.0,
+   "Je": 70.0,
+   "reached": true,
+   "steps": 1069
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 59,
+   "Jc": 8.0,
+   "Je": 83.0,
+   "reached": true,
+   "steps": 939
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 60,
+   "Jc": 20.0,
+   "Je": 113.0,
+   "reached": true,
+   "steps": 1072
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 61,
+   "Jc": 13.0,
+   "Je": 34.0,
+   "reached": true,
+   "steps": 843
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 62,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 953
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 63,
+   "Jc": 13.0,
+   "Je": 100.0,
+   "reached": true,
+   "steps": 895
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 64,
+   "Jc": 12.0,
+   "Je": 85.0,
+   "reached": true,
+   "steps": 1150
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 65,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 907
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 66,
+   "Jc": 13.0,
+   "Je": 359.0,
+   "reached": true,
+   "steps": 1028
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 67,
+   "Jc": 15.0,
+   "Je": 339.0,
+   "reached": true,
+   "steps": 793
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 68,
+   "Jc": 21.0,
+   "Je": 77.0,
+   "reached": true,
+   "steps": 1000
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 69,
+   "Jc": 10.0,
+   "Je": 140.0,
+   "reached": true,
+   "steps": 973
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 70,
+   "Jc": 10.0,
+   "Je": 14.0,
+   "reached": true,
+   "steps": 626
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 71,
+   "Jc": 30.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 276
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 72,
+   "Jc": 12.0,
+   "Je": 156.0,
+   "reached": true,
+   "steps": 861
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 73,
+   "Jc": 9.0,
+   "Je": 171.0,
+   "reached": true,
+   "steps": 812
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 74,
+   "Jc": 13.0,
+   "Je": 93.0,
+   "reached": true,
+   "steps": 991
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 75,
+   "Jc": 11.0,
+   "Je": 170.0,
+   "reached": true,
+   "steps": 747
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 76,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 673
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 77,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1181
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 78,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 948
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 79,
+   "Jc": 11.0,
+   "Je": 162.0,
+   "reached": true,
+   "steps": 783
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 80,
+   "Jc": 15.0,
+   "Je": 317.0,
+   "reached": true,
+   "steps": 1094
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 81,
+   "Jc": 19.0,
+   "Je": 47.0,
+   "reached": true,
+   "steps": 1004
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 82,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 908
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 83,
+   "Jc": 18.0,
+   "Je": 166.0,
+   "reached": true,
+   "steps": 773
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 84,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 655
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 85,
+   "Jc": 17.0,
+   "Je": 142.0,
+   "reached": true,
+   "steps": 832
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 86,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1353
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 87,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 717
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 88,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 864
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 89,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 824
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 90,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 969
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 91,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 642
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 92,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1123
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 93,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 751
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 94,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1244
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 95,
+   "Jc": 20.0,
+   "Je": 156.0,
+   "reached": true,
+   "steps": 782
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 96,
+   "Jc": 19.0,
+   "Je": 290.0,
+   "reached": true,
+   "steps": 799
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 97,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 929
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 98,
+   "Jc": 11.0,
+   "Je": 231.0,
+   "reached": true,
+   "steps": 632
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 99,
+   "Jc": 9.0,
+   "Je": 228.0,
+   "reached": true,
+   "steps": 616
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 100,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 945
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 101,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 884
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 102,
+   "Jc": 9.0,
+   "Je": 409.0,
+   "reached": true,
+   "steps": 1116
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 103,
+   "Jc": 13.0,
+   "Je": 162.0,
+   "reached": true,
+   "steps": 1066
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 104,
+   "Jc": 18.0,
+   "Je": 287.0,
+   "reached": true,
+   "steps": 935
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 105,
+   "Jc": 14.0,
+   "Je": 304.0,
+   "reached": true,
+   "steps": 885
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 106,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1192
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 107,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 816
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 108,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 776
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 109,
+   "Jc": 17.0,
+   "Je": 273.0,
+   "reached": true,
+   "steps": 1087
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 110,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1038
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 111,
+   "Jc": 14.0,
+   "Je": 521.0,
+   "reached": true,
+   "steps": 874
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 112,
+   "Jc": 24.0,
+   "Je": 599.0,
+   "reached": true,
+   "steps": 1292
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 113,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 664
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 114,
+   "Jc": 17.0,
+   "Je": 591.0,
+   "reached": true,
+   "steps": 955
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 115,
+   "Jc": 11.0,
+   "Je": 107.0,
+   "reached": true,
+   "steps": 873
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 116,
+   "Jc": 26.0,
+   "Je": 331.0,
+   "reached": true,
+   "steps": 997
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 117,
+   "Jc": 18.0,
+   "Je": 370.0,
+   "reached": true,
+   "steps": 1147
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 118,
+   "Jc": 14.0,
+   "Je": 80.0,
+   "reached": true,
+   "steps": 1044
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 119,
+   "Jc": 11.0,
+   "Je": 15.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 120,
+   "Jc": 11.0,
+   "Je": 174.0,
+   "reached": true,
+   "steps": 708
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 121,
+   "Jc": 11.0,
+   "Je": 79.0,
+   "reached": true,
+   "steps": 770
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 122,
+   "Jc": 18.0,
+   "Je": 292.0,
+   "reached": true,
+   "steps": 922
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 123,
+   "Jc": 40.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 413
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 124,
+   "Jc": 22.0,
+   "Je": 52.0,
+   "reached": true,
+   "steps": 904
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 125,
+   "Jc": 9.0,
+   "Je": 89.0,
+   "reached": true,
+   "steps": 887
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 126,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 763
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 127,
+   "Jc": 23.0,
+   "Je": 274.0,
+   "reached": true,
+   "steps": 967
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 128,
+   "Jc": 18.0,
+   "Je": 472.0,
+   "reached": true,
+   "steps": 1203
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 129,
+   "Jc": 18.0,
+   "Je": 12.0,
+   "reached": true,
+   "steps": 899
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 130,
+   "Jc": 12.0,
+   "Je": 316.0,
+   "reached": true,
+   "steps": 921
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 131,
+   "Jc": 9.0,
+   "Je": 105.0,
+   "reached": true,
+   "steps": 755
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 132,
+   "Jc": 13.0,
+   "Je": 115.0,
+   "reached": true,
+   "steps": 903
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 133,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 909
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 134,
+   "Jc": 8.0,
+   "Je": 87.0,
+   "reached": true,
+   "steps": 967
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 135,
+   "Jc": 10.0,
+   "Je": 78.0,
+   "reached": true,
+   "steps": 744
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 136,
+   "Jc": 9.0,
+   "Je": 62.0,
+   "reached": true,
+   "steps": 1244
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 137,
+   "Jc": 16.0,
+   "Je": 34.0,
+   "reached": true,
+   "steps": 721
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 138,
+   "Jc": 14.0,
+   "Je": 216.0,
+   "reached": true,
+   "steps": 1317
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 139,
+   "Jc": 17.0,
+   "Je": 266.0,
+   "reached": true,
+   "steps": 1071
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 140,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 879
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 141,
+   "Jc": 15.0,
+   "Je": 538.0,
+   "reached": true,
+   "steps": 1017
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 142,
+   "Jc": 16.0,
+   "Je": 211.0,
+   "reached": true,
+   "steps": 819
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 143,
+   "Jc": 16.0,
+   "Je": 113.0,
+   "reached": true,
+   "steps": 892
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 144,
+   "Jc": 12.0,
+   "Je": 271.0,
+   "reached": true,
+   "steps": 1162
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 145,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 878
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 146,
+   "Jc": 13.0,
+   "Je": 279.0,
+   "reached": true,
+   "steps": 966
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 147,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1075
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 148,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 985
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 149,
+   "Jc": 10.0,
+   "Je": 139.0,
+   "reached": true,
+   "steps": 905
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 150,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 599
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 151,
+   "Jc": 18.0,
+   "Je": 207.0,
+   "reached": true,
+   "steps": 983
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 152,
+   "Jc": 9.0,
+   "Je": 117.0,
+   "reached": true,
+   "steps": 1074
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 153,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1303
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 154,
+   "Jc": 19.0,
+   "Je": 255.0,
+   "reached": true,
+   "steps": 1320
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 155,
+   "Jc": 14.0,
+   "Je": 151.0,
+   "reached": true,
+   "steps": 813
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 156,
+   "Jc": 11.0,
+   "Je": 73.0,
+   "reached": true,
+   "steps": 857
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 157,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 938
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 158,
+   "Jc": 25.0,
+   "Je": 120.0,
+   "reached": true,
+   "steps": 947
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 159,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 893
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 160,
+   "Jc": 18.0,
+   "Je": 150.0,
+   "reached": true,
+   "steps": 809
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 161,
+   "Jc": 19.0,
+   "Je": 130.0,
+   "reached": true,
+   "steps": 1089
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 162,
+   "Jc": 10.0,
+   "Je": 122.0,
+   "reached": true,
+   "steps": 676
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 163,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 846
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 164,
+   "Jc": 14.0,
+   "Je": 533.0,
+   "reached": true,
+   "steps": 1269
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 165,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 878
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 166,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 963
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 167,
+   "Jc": 13.0,
+   "Je": 313.0,
+   "reached": true,
+   "steps": 949
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 168,
+   "Jc": 17.0,
+   "Je": 223.0,
+   "reached": true,
+   "steps": 768
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 169,
+   "Jc": 9.0,
+   "Je": 257.0,
+   "reached": true,
+   "steps": 1081
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 170,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 897
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 171,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 731
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 172,
+   "Jc": 21.0,
+   "Je": 113.0,
+   "reached": true,
+   "steps": 886
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 173,
+   "Jc": 14.0,
+   "Je": 213.0,
+   "reached": true,
+   "steps": 997
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 174,
+   "Jc": 18.0,
+   "Je": 237.0,
+   "reached": true,
+   "steps": 709
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 175,
+   "Jc": 19.0,
+   "Je": 150.0,
+   "reached": true,
+   "steps": 950
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 176,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1223
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 177,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 798
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 178,
+   "Jc": 16.0,
+   "Je": 196.0,
+   "reached": true,
+   "steps": 1009
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 179,
+   "Jc": 10.0,
+   "Je": 183.0,
+   "reached": true,
+   "steps": 1193
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 180,
+   "Jc": 24.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1248
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 181,
+   "Jc": 17.0,
+   "Je": 211.0,
+   "reached": true,
+   "steps": 711
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 182,
+   "Jc": 27.0,
+   "Je": 451.0,
+   "reached": true,
+   "steps": 822
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 183,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 750
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 184,
+   "Jc": 10.0,
+   "Je": 177.0,
+   "reached": true,
+   "steps": 673
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 185,
+   "Jc": 19.0,
+   "Je": 163.0,
+   "reached": true,
+   "steps": 983
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 186,
+   "Jc": 11.0,
+   "Je": 147.0,
+   "reached": true,
+   "steps": 693
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 187,
+   "Jc": 11.0,
+   "Je": 96.0,
+   "reached": true,
+   "steps": 659
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 188,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 914
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 189,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1032
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 190,
+   "Jc": 10.0,
+   "Je": 264.0,
+   "reached": true,
+   "steps": 843
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 191,
+   "Jc": 13.0,
+   "Je": 81.0,
+   "reached": true,
+   "steps": 1090
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 192,
+   "Jc": 15.0,
+   "Je": 118.0,
+   "reached": true,
+   "steps": 976
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 193,
+   "Jc": 8.0,
+   "Je": 1.0,
+   "reached": true,
+   "steps": 903
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 194,
+   "Jc": 20.0,
+   "Je": 306.0,
+   "reached": true,
+   "steps": 1316
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 195,
+   "Jc": 12.0,
+   "Je": 159.0,
+   "reached": true,
+   "steps": 891
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 196,
+   "Jc": 14.0,
+   "Je": 41.0,
+   "reached": true,
+   "steps": 1004
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 197,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1011
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 198,
+   "Jc": 15.0,
+   "Je": 142.0,
+   "reached": true,
+   "steps": 954
+  },
+  {
+   "spec": [
+    "stanley",
+    1.2
+   ],
+   "seed": 199,
+   "Jc": 14.0,
+   "Je": 119.0,
+   "reached": true,
+   "steps": 885
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 0,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 956
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 1,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1031
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 2,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 651
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 3,
+   "Jc": 10.0,
+   "Je": 51.0,
+   "reached": true,
+   "steps": 842
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 4,
+   "Jc": 9.0,
+   "Je": 455.0,
+   "reached": true,
+   "steps": 1260
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 5,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 708
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 6,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 851
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 7,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 979
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 8,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 771
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 9,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 748
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 10,
+   "Jc": 25.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1073
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 11,
+   "Jc": 17.0,
+   "Je": 42.0,
+   "reached": true,
+   "steps": 976
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 12,
+   "Jc": 24.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 899
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 13,
+   "Jc": 24.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1064
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 14,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 789
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 15,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 952
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 16,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1017
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 17,
+   "Jc": 10.0,
+   "Je": 160.0,
+   "reached": true,
+   "steps": 733
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 18,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1197
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 19,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1266
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 20,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1111
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 21,
+   "Jc": 10.0,
+   "Je": 12.0,
+   "reached": true,
+   "steps": 594
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 22,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1096
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 23,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1234
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 24,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 929
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 25,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 832
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 26,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1344
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 27,
+   "Jc": 14.0,
+   "Je": 126.0,
+   "reached": true,
+   "steps": 980
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 28,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 863
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 29,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 879
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 30,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 31,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 32,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 769
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 33,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 743
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 34,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 850
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 35,
+   "Jc": 17.0,
+   "Je": 248.0,
+   "reached": true,
+   "steps": 1072
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 36,
+   "Jc": 9.0,
+   "Je": 101.0,
+   "reached": true,
+   "steps": 816
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 37,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1045
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 38,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1138
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 39,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 812
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 40,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 779
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 41,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 913
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 42,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1196
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 43,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1012
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 44,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1007
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 45,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 951
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 46,
+   "Jc": 17.0,
+   "Je": 22.0,
+   "reached": true,
+   "steps": 739
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 47,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 695
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 48,
+   "Jc": 14.0,
+   "Je": 102.0,
+   "reached": true,
+   "steps": 767
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 49,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 861
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 50,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 934
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 51,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 771
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 52,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 848
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 53,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1315
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 54,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 811
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 55,
+   "Jc": 10.0,
+   "Je": 145.0,
+   "reached": true,
+   "steps": 990
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 56,
+   "Jc": 34.0,
+   "Je": 142.0,
+   "reached": false,
+   "steps": 921
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 57,
+   "Jc": 25.0,
+   "Je": 10.0,
+   "reached": true,
+   "steps": 1203
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 58,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1139
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 59,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 60,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1133
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 61,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 796
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 62,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 913
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 63,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 890
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 64,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1115
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 65,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 938
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 66,
+   "Jc": 9.0,
+   "Je": 149.0,
+   "reached": true,
+   "steps": 996
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 67,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 783
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 68,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1047
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 69,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 930
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 70,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 630
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 71,
+   "Jc": 33.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 290
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 72,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 835
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 73,
+   "Jc": 10.0,
+   "Je": 1.0,
+   "reached": true,
+   "steps": 825
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 74,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 990
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 75,
+   "Jc": 12.0,
+   "Je": 104.0,
+   "reached": true,
+   "steps": 748
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 76,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 680
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 77,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1091
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 78,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 927
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 79,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 814
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 80,
+   "Jc": 22.0,
+   "Je": 212.0,
+   "reached": true,
+   "steps": 1084
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 81,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1043
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 82,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 896
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 83,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 797
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 84,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 655
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 85,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 822
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 86,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1320
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 87,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 700
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 88,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 872
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 89,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 795
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 90,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 946
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 91,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 648
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 92,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1149
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 93,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 740
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 94,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1247
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 95,
+   "Jc": 15.0,
+   "Je": 22.0,
+   "reached": true,
+   "steps": 791
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 96,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 850
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 97,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 925
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 98,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 633
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 99,
+   "Jc": 10.0,
+   "Je": 69.0,
+   "reached": true,
+   "steps": 615
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 100,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 917
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 101,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 912
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 102,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1163
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 103,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1107
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 104,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 947
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 105,
+   "Jc": 17.0,
+   "Je": 244.0,
+   "reached": true,
+   "steps": 898
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 106,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1200
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 107,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 806
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 108,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 751
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 109,
+   "Jc": 19.0,
+   "Je": 55.0,
+   "reached": true,
+   "steps": 1069
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 110,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 997
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 111,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 112,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1241
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 113,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 714
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 114,
+   "Jc": 13.0,
+   "Je": 289.0,
+   "reached": true,
+   "steps": 962
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 115,
+   "Jc": 15.0,
+   "Je": 52.0,
+   "reached": true,
+   "steps": 858
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 116,
+   "Jc": 24.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1041
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 117,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1118
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 118,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1028
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 119,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 904
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 120,
+   "Jc": 10.0,
+   "Je": 108.0,
+   "reached": true,
+   "steps": 732
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 121,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 734
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 122,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 953
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 123,
+   "Jc": 37.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 470
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 124,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 902
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 125,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 842
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 126,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 774
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 127,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 976
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 128,
+   "Jc": 10.0,
+   "Je": 246.0,
+   "reached": true,
+   "steps": 1202
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 129,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 901
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 130,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 971
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 131,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 778
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 132,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 909
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 133,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 913
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 134,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 930
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 135,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 791
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 136,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1203
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 137,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 742
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 138,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1377
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 139,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1068
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 140,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 906
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 141,
+   "Jc": 13.0,
+   "Je": 186.0,
+   "reached": true,
+   "steps": 982
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 142,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 801
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 143,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 938
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 144,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1133
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 145,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 847
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 146,
+   "Jc": 10.0,
+   "Je": 105.0,
+   "reached": true,
+   "steps": 986
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 147,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1033
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 148,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 993
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 149,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 863
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 150,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 597
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 151,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 949
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 152,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1145
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 153,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1218
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 154,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1231
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 155,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 814
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 156,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 847
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 157,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 913
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 158,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1014
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 159,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 857
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 160,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 755
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 161,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1123
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 162,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 717
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 163,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 807
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 164,
+   "Jc": 14.0,
+   "Je": 517.0,
+   "reached": true,
+   "steps": 1356
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 165,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 857
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 166,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 941
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 167,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 908
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 168,
+   "Jc": 24.0,
+   "Je": 22.0,
+   "reached": true,
+   "steps": 735
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 169,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1086
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 170,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 894
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 171,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 754
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 172,
+   "Jc": 16.0,
+   "Je": 12.0,
+   "reached": true,
+   "steps": 901
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 173,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1019
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 174,
+   "Jc": 15.0,
+   "Je": 106.0,
+   "reached": true,
+   "steps": 722
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 175,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 942
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 176,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1191
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 177,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 795
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 178,
+   "Jc": 16.0,
+   "Je": 124.0,
+   "reached": true,
+   "steps": 1025
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 179,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1244
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 180,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1258
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 181,
+   "Jc": 15.0,
+   "Je": 11.0,
+   "reached": true,
+   "steps": 671
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 182,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 818
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 183,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 707
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 184,
+   "Jc": 8.0,
+   "Je": 68.0,
+   "reached": true,
+   "steps": 702
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 185,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1020
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 186,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 705
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 187,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 663
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 188,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 941
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 189,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1014
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 190,
+   "Jc": 10.0,
+   "Je": 113.0,
+   "reached": true,
+   "steps": 911
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 191,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1104
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 192,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 933
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 193,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 864
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 194,
+   "Jc": 18.0,
+   "Je": 141.0,
+   "reached": true,
+   "steps": 1331
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 195,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 900
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 196,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1054
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 197,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1013
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 198,
+   "Jc": 18.0,
+   "Je": 19.0,
+   "reached": true,
+   "steps": 977
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s1/val_best.pt"
+   ],
+   "seed": 199,
+   "Jc": 17.0,
+   "Je": 16.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 0,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 960
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 1,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1069
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 2,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 681
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 3,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 848
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 4,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1284
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 5,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 709
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 6,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 835
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 7,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1016
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 8,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 820
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 9,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 748
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 10,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1080
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 11,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 930
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 12,
+   "Jc": 24.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 13,
+   "Jc": 25.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1051
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 14,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 768
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 15,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1020
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 16,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1031
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 17,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 750
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 18,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1110
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 19,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1232
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 20,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1127
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 21,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 618
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 22,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1106
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 23,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1285
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 24,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 915
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 25,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 825
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 26,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1211
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 27,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 942
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 28,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 852
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 29,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 30,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 31,
+   "Jc": 25.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 32,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 772
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 33,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 747
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 34,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 842
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 35,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1136
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 36,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 845
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 37,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1054
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 38,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1230
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 39,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 765
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 40,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 791
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 41,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 912
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 42,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1213
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 43,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 999
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 44,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1026
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 45,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 899
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 46,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 763
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 47,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 744
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 48,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 789
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 49,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 879
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 50,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 921
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 51,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 820
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 52,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 849
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 53,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1275
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 54,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 841
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 55,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 961
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 56,
+   "Jc": 30.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 312
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 57,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1236
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 58,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1097
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 59,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 967
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 60,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1060
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 61,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 811
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 62,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 945
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 63,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 882
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 64,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1251
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 65,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 943
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 66,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 980
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 67,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 829
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 68,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1026
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 69,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 70,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 647
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 71,
+   "Jc": 29.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 222
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 72,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 860
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 73,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 853
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 74,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 969
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 75,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 779
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 76,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 698
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 77,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1115
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 78,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 937
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 79,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 809
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 80,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1078
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 81,
+   "Jc": 27.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1081
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 82,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 910
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 83,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 791
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 84,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 701
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 85,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 838
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 86,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1297
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 87,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 705
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 88,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 89,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 815
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 90,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 978
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 91,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 625
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 92,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1180
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 93,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 755
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 94,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1254
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 95,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 816
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 96,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 905
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 97,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 935
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 98,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 619
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 99,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 621
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 100,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 924
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 101,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 893
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 102,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1142
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 103,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1094
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 104,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 932
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 105,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 886
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 106,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1236
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 107,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 852
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 108,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 767
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 109,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1142
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 110,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1043
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 111,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 948
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 112,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1308
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 113,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 718
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 114,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 969
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 115,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 880
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 116,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1007
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 117,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1154
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 118,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1026
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 119,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 894
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 120,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 756
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 121,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 763
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 122,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 909
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 123,
+   "Jc": 38.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 376
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 124,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 911
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 125,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 126,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 775
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 127,
+   "Jc": 26.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 984
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 128,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1260
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 129,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 908
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 130,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 977
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 131,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 772
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 132,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 924
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 133,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 919
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 134,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 985
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 135,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 758
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 136,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1246
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 137,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 746
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 138,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1372
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 139,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1090
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 140,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 880
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 141,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1034
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 142,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 793
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 143,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 958
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 144,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1198
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 145,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 887
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 146,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1018
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 147,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1079
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 148,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 997
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 149,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 923
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 150,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 618
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 151,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 980
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 152,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1106
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 153,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1250
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 154,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1189
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 155,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 797
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 156,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 856
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 157,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 960
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 158,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 979
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 159,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 160,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 802
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 161,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1168
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 162,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 722
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 163,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 858
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 164,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1333
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 165,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 909
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 166,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 948
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 167,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 920
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 168,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 768
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 169,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1050
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 170,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 914
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 171,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 724
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 172,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 935
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 173,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1031
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 174,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 754
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 175,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 964
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 176,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1177
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 177,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 789
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 178,
+   "Jc": 34.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 693
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 179,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1203
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 180,
+   "Jc": 29.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1280
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 181,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 701
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 182,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 844
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 183,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 728
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 184,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 721
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 185,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 992
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 186,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 727
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 187,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 678
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 188,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 914
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 189,
+   "Jc": 35.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1025
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 190,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 891
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 191,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1138
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 192,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 971
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 193,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 845
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 194,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1362
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 195,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 196,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1044
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 197,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1005
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 198,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 963
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s2/val_best.pt"
+   ],
+   "seed": 199,
+   "Jc": 26.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 0,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 926
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 1,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1025
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 2,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 694
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 3,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 852
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 4,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1289
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 5,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 720
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 6,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 820
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 7,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 946
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 8,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 783
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 9,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 768
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 10,
+   "Jc": 25.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1096
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 11,
+   "Jc": 25.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 924
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 12,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 13,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1047
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 14,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 823
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 15,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 972
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 16,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 982
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 17,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 775
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 18,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1233
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 19,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1250
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 20,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1114
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 21,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 614
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 22,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1096
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 23,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1282
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 24,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 911
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 25,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 823
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 26,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1287
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 27,
+   "Jc": 42.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 444
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 28,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 834
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 29,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 880
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 30,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 31,
+   "Jc": 27.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 910
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 32,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 808
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 33,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 722
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 34,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 846
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 35,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1090
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 36,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 849
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 37,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1044
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 38,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1166
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 39,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 802
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 40,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 783
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 41,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 931
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 42,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1192
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 43,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1025
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 44,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1020
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 45,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 928
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 46,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 761
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 47,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 744
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 48,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 803
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 49,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 869
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 50,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 953
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 51,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 795
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 52,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 816
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 53,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1313
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 54,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 845
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 55,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1009
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 56,
+   "Jc": 28.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 285
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 57,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1210
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 58,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1044
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 59,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 977
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 60,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1076
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 61,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 839
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 62,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 952
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 63,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 935
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 64,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1145
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 65,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 970
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 66,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 971
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 67,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 811
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 68,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1001
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 69,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 986
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 70,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 613
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 71,
+   "Jc": 33.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 249
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 72,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 856
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 73,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 851
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 74,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 968
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 75,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 767
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 76,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 671
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 77,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1084
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 78,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 999
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 79,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 816
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 80,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1084
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 81,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1036
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 82,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 936
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 83,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 769
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 84,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 687
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 85,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 806
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 86,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1319
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 87,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 713
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 88,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 921
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 89,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 822
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 90,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1020
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 91,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 648
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 92,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1157
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 93,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 748
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 94,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1331
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 95,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 783
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 96,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 845
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 97,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 909
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 98,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 617
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 99,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 634
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 100,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 956
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 101,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 903
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 102,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1140
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 103,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1073
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 104,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 966
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 105,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 916
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 106,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1155
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 107,
+   "Jc": 20.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 854
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 108,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 760
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 109,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1029
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 110,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1061
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 111,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 889
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 112,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1294
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 113,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 710
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 114,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 983
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 115,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 870
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 116,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1025
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 117,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1066
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 118,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1083
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 119,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 886
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 120,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 766
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 121,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 745
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 122,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 961
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 123,
+   "Jc": 39.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 409
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 124,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 906
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 125,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 918
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 126,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 777
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 127,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1002
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 128,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1276
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 129,
+   "Jc": 25.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 130,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 952
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 131,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 797
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 132,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 924
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 133,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 913
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 134,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 947
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 135,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 784
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 136,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1245
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 137,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 710
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 138,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1363
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 139,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1089
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 140,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 930
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 141,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1009
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 142,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 799
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 143,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 977
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 144,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1161
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 145,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 890
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 146,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1003
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 147,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1041
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 148,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1017
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 149,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 897
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 150,
+   "Jc": 12.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 609
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 151,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 920
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 152,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1098
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 153,
+   "Jc": 22.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1219
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 154,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1218
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 155,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 798
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 156,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 858
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 157,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 967
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 158,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 992
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 159,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 879
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 160,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 805
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 161,
+   "Jc": 19.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1174
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 162,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 690
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 163,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 859
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 164,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1373
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 165,
+   "Jc": 17.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 891
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 166,
+   "Jc": 26.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 960
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 167,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 989
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 168,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 756
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 169,
+   "Jc": 10.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1033
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 170,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 887
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 171,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 755
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 172,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 920
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 173,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1045
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 174,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 725
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 175,
+   "Jc": 16.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 994
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 176,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1169
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 177,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 791
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 178,
+   "Jc": 37.0,
+   "Je": 0.0,
+   "reached": false,
+   "steps": 673
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 179,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1195
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 180,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1226
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 181,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 677
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 182,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 864
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 183,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 802
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 184,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 701
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 185,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1066
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 186,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 711
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 187,
+   "Jc": 13.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 667
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 188,
+   "Jc": 11.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 940
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 189,
+   "Jc": 28.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1027
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 190,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 868
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 191,
+   "Jc": 23.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1064
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 192,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 924
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 193,
+   "Jc": 8.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 883
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 194,
+   "Jc": 21.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1330
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 195,
+   "Jc": 9.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 907
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 196,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 1030
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 197,
+   "Jc": 15.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 970
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 198,
+   "Jc": 18.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 948
+  },
+  {
+   "spec": [
+    "rl",
+    "runs/car_final_c3_s3/val_best.pt"
+   ],
+   "seed": 199,
+   "Jc": 14.0,
+   "Je": 0.0,
+   "reached": true,
+   "steps": 894
+  }
+ ]
+}

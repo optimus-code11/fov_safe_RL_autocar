@@ -1,0 +1,14 @@
+cost: 1200 episode, 354 s
+stanley:0.8                          J_C   13.9  J_E   243.1  selesai 0.99
+stanley:1.0                          J_C   13.9  J_E   187.6  selesai 0.99
+stanley:1.2                          J_C   14.6  J_E   130.7  selesai 0.98
+rl:runs/car_final_c3_s1/val_best.pt  J_C   14.6  J_E    23.0  selesai 0.98
+rl:runs/car_final_c3_s2/val_best.pt  J_C   14.9  J_E     0.0  selesai 0.98
+rl:runs/car_final_c3_s3/val_best.pt  J_C   14.8  J_E     0.0  selesai 0.97
+acuan stanley:1.2 -> d = 16.8, d_e = 150.3
+  stanley:0.8                          lulus  37.5 %  CTE 6.23  HE 17.30  osc 0.26
+  stanley:1.0                          lulus  47.5 %  CTE 5.44  HE 17.78  osc 0.14
+  stanley:1.2                          lulus  60.0 %  CTE 4.92  HE 18.25  osc 0.15
+  runs/car_final_c3_s1/val_best.pt     lulus  70.0 %  CTE 4.26  HE 18.42  osc 0.50
+  runs/car_final_c3_s2/val_best.pt     lulus  92.5 %  CTE 3.33  HE 19.12  osc 0.96
+  runs/car_final_c3_s3/val_best.pt     lulus  85.0 %  CTE 3.53  HE 19.11  osc 0.74

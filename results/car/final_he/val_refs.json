@@ -1,0 +1,2208 @@
+{
+ "scores": {
+  "stanley:0.8": {
+   "pass_rate": 0.375,
+   "osc_ok": 1.0,
+   "osc": 0.26025,
+   "cte": 6.23375,
+   "he": 17.29975
+  },
+  "stanley:1.0": {
+   "pass_rate": 0.475,
+   "osc_ok": 1.0,
+   "osc": 0.142,
+   "cte": 5.44475,
+   "he": 17.78
+  },
+  "stanley:1.2": {
+   "pass_rate": 0.6,
+   "osc_ok": 1.0,
+   "osc": 0.14775,
+   "cte": 4.92,
+   "he": 18.254250000000003
+  },
+  "runs/car_final_c3_s1/val_best.pt": {
+   "pass_rate": 0.7,
+   "osc_ok": 1.0,
+   "osc": 0.5029999999999999,
+   "cte": 4.261750000000001,
+   "he": 18.41975
+  },
+  "runs/car_final_c3_s2/val_best.pt": {
+   "pass_rate": 0.925,
+   "osc_ok": 0.6,
+   "osc": 0.9567500000000001,
+   "cte": 3.3347499999999997,
+   "he": 19.12025
+  },
+  "runs/car_final_c3_s3/val_best.pt": {
+   "pass_rate": 0.85,
+   "osc_ok": 0.9,
+   "osc": 0.7384999999999999,
+   "cte": 3.532,
+   "he": 19.10975
+  }
+ },
+ "rows": [
+  {
+   "ck": "stanley:0.8",
+   "seed": 0,
+   "passed": false,
+   "osc": 0.29,
+   "cte": 5.61,
+   "he": 14.92,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 1,
+   "passed": false,
+   "osc": 0.31,
+   "cte": 6.6,
+   "he": 29.04,
+   "lock": 96.3
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.27,
+   "cte": 4.35,
+   "he": 11.44,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 3,
+   "passed": false,
+   "osc": 0.27,
+   "cte": 5.73,
+   "he": 15.83,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 4,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 6.04,
+   "he": 12.89,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 5,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 5.67,
+   "he": 15.42,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.26,
+   "cte": 9.54,
+   "he": 25.32,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 3.51,
+   "he": 6.44,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 8,
+   "passed": false,
+   "osc": 0.26,
+   "cte": 10.38,
+   "he": 24.13,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 9,
+   "passed": false,
+   "osc": 0.28,
+   "cte": 7.89,
+   "he": 17.99,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.36,
+   "cte": 4.56,
+   "he": 18.93,
+   "lock": 97.5
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.37,
+   "cte": 9.9,
+   "he": 26.86,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.26,
+   "cte": 2.78,
+   "he": 9.94,
+   "lock": 97.4
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 13,
+   "passed": false,
+   "osc": 0.25,
+   "cte": 5.47,
+   "he": 11.64,
+   "lock": 98.2
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 2.2,
+   "he": 3.75,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.27,
+   "cte": 5.0,
+   "he": 18.2,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 16,
+   "passed": false,
+   "osc": 0.27,
+   "cte": 7.43,
+   "he": 18.42,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 17,
+   "passed": false,
+   "osc": 0.25,
+   "cte": 8.86,
+   "he": 19.34,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.33,
+   "cte": 8.66,
+   "he": 25.34,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 2.77,
+   "he": 6.73,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.23,
+   "cte": 2.72,
+   "he": 7.39,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 21,
+   "passed": false,
+   "osc": 0.27,
+   "cte": 5.32,
+   "he": 16.78,
+   "lock": 97.7
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.57,
+   "he": 9.26,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.24,
+   "cte": 4.47,
+   "he": 17.93,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 24,
+   "passed": false,
+   "osc": 0.34,
+   "cte": 9.68,
+   "he": 22.51,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.39,
+   "he": 19.0,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 26,
+   "passed": false,
+   "osc": 0.36,
+   "cte": 7.53,
+   "he": 16.97,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 27,
+   "passed": false,
+   "osc": 0.48,
+   "cte": 9.66,
+   "he": 21.7,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 28,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 6.36,
+   "he": 26.79,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.27,
+   "cte": 6.59,
+   "he": 29.24,
+   "lock": 97.5
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 3.7,
+   "he": 8.54,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 31,
+   "passed": false,
+   "osc": 0.3,
+   "cte": 5.74,
+   "he": 14.09,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 4.73,
+   "he": 17.68,
+   "lock": 99.2
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 33,
+   "passed": false,
+   "osc": 0.21,
+   "cte": 6.66,
+   "he": 16.48,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 34,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 5.79,
+   "he": 13.54,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 35,
+   "passed": false,
+   "osc": 0.38,
+   "cte": 12.17,
+   "he": 28.34,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 4.66,
+   "he": 10.13,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 2.78,
+   "he": 6.93,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 38,
+   "passed": false,
+   "osc": 0.21,
+   "cte": 6.26,
+   "he": 25.31,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:0.8",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.46,
+   "cte": 12.62,
+   "he": 30.81,
+   "lock": 97.7
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.98,
+   "he": 15.6,
+   "lock": 98.2
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 1,
+   "passed": false,
+   "osc": 0.13,
+   "cte": 5.9,
+   "he": 29.35,
+   "lock": 96.4
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.9,
+   "he": 11.78,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 3,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 5.16,
+   "he": 16.68,
+   "lock": 97.6
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 4,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.14,
+   "he": 13.3,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 4.91,
+   "he": 16.48,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 8.24,
+   "he": 26.04,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 2.97,
+   "he": 6.32,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 8,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 8.7,
+   "he": 24.13,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 9,
+   "passed": false,
+   "osc": 0.27,
+   "cte": 6.64,
+   "he": 18.57,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.11,
+   "he": 19.48,
+   "lock": 97.8
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 8.72,
+   "he": 27.89,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.54,
+   "he": 9.9,
+   "lock": 97.0
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 13,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 4.56,
+   "he": 11.64,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 1.95,
+   "he": 3.97,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.7,
+   "he": 19.16,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 16,
+   "passed": false,
+   "osc": 0.21,
+   "cte": 6.59,
+   "he": 19.43,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 17,
+   "passed": false,
+   "osc": 0.21,
+   "cte": 7.65,
+   "he": 20.22,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 7.61,
+   "he": 26.18,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 2.56,
+   "he": 6.83,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 2.54,
+   "he": 7.91,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 4.69,
+   "he": 17.37,
+   "lock": 97.8
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.9,
+   "he": 9.57,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.74,
+   "he": 17.5,
+   "lock": 99.1
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 24,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 8.42,
+   "he": 23.33,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.81,
+   "he": 19.19,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 26,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 6.68,
+   "he": 18.12,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 27,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 8.17,
+   "he": 22.2,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 28,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.36,
+   "he": 26.54,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 5.86,
+   "he": 28.92,
+   "lock": 97.6
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 3.2,
+   "he": 8.68,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 31,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 5.39,
+   "he": 15.4,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 4.32,
+   "he": 18.12,
+   "lock": 99.2
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 33,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.87,
+   "he": 17.16,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 34,
+   "passed": false,
+   "osc": 0.09,
+   "cte": 5.06,
+   "he": 14.1,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 35,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 10.54,
+   "he": 29.37,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.82,
+   "he": 9.91,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.56,
+   "he": 7.57,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 38,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.57,
+   "he": 26.3,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:1.0",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.21,
+   "cte": 10.76,
+   "he": 30.99,
+   "lock": 98.2
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 4.72,
+   "he": 16.69,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 1,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 6.34,
+   "he": 28.69,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 3.55,
+   "he": 12.41,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 4.68,
+   "he": 16.87,
+   "lock": 97.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 4.53,
+   "he": 13.69,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.55,
+   "he": 17.03,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.24,
+   "cte": 7.2,
+   "he": 26.38,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.79,
+   "he": 6.89,
+   "lock": 98.7
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 8,
+   "passed": false,
+   "osc": 0.13,
+   "cte": 7.68,
+   "he": 24.83,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 9,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 5.97,
+   "he": 19.28,
+   "lock": 98.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.22,
+   "cte": 3.6,
+   "he": 19.32,
+   "lock": 97.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 7.85,
+   "he": 28.59,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 2.4,
+   "he": 10.25,
+   "lock": 96.6
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 13,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 4.01,
+   "he": 11.88,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 1.82,
+   "he": 4.24,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 4.14,
+   "he": 18.83,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 16,
+   "passed": false,
+   "osc": 0.13,
+   "cte": 6.0,
+   "he": 20.31,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 17,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 6.68,
+   "he": 20.64,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 6.73,
+   "he": 27.57,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 2.46,
+   "he": 7.3,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 2.34,
+   "he": 7.85,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 4.33,
+   "he": 17.79,
+   "lock": 98.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.07,
+   "cte": 3.48,
+   "he": 9.93,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.35,
+   "he": 17.69,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 24,
+   "passed": false,
+   "osc": 0.2,
+   "cte": 7.43,
+   "he": 23.84,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.5,
+   "he": 19.54,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 26,
+   "passed": false,
+   "osc": 0.14,
+   "cte": 5.77,
+   "he": 18.13,
+   "lock": 98.1
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 27,
+   "passed": false,
+   "osc": 0.2,
+   "cte": 7.19,
+   "he": 22.59,
+   "lock": 98.5
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.29,
+   "cte": 4.83,
+   "he": 26.92,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.31,
+   "cte": 5.33,
+   "he": 29.69,
+   "lock": 97.2
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 2.97,
+   "he": 9.14,
+   "lock": 98.4
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.94,
+   "he": 16.63,
+   "lock": 98.8
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.92,
+   "he": 18.07,
+   "lock": 99.0
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 33,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 5.5,
+   "he": 18.86,
+   "lock": 98.2
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 4.43,
+   "he": 14.35,
+   "lock": 99.1
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 35,
+   "passed": false,
+   "osc": 0.09,
+   "cte": 9.18,
+   "he": 29.68,
+   "lock": 98.9
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 3.53,
+   "he": 10.58,
+   "lock": 98.6
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 2.37,
+   "he": 7.85,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 38,
+   "passed": false,
+   "osc": 0.18,
+   "cte": 5.13,
+   "he": 27.4,
+   "lock": 98.3
+  },
+  {
+   "ck": "stanley:1.2",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.16,
+   "cte": 9.58,
+   "he": 31.95,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 0.71,
+   "cte": 4.11,
+   "he": 17.44,
+   "lock": 98.4
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 1,
+   "passed": false,
+   "osc": 0.41,
+   "cte": 5.84,
+   "he": 29.09,
+   "lock": 97.8
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.6,
+   "cte": 2.94,
+   "he": 12.87,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.51,
+   "cte": 4.0,
+   "he": 17.06,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.75,
+   "cte": 3.72,
+   "he": 14.36,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.63,
+   "cte": 3.67,
+   "he": 16.85,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 6,
+   "passed": false,
+   "osc": 0.67,
+   "cte": 6.11,
+   "he": 26.19,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.39,
+   "cte": 2.1,
+   "he": 6.99,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 8,
+   "passed": false,
+   "osc": 0.5,
+   "cte": 6.5,
+   "he": 25.13,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 0.86,
+   "cte": 4.99,
+   "he": 20.16,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.69,
+   "cte": 3.57,
+   "he": 19.11,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.57,
+   "cte": 6.77,
+   "he": 28.44,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 2.21,
+   "he": 10.1,
+   "lock": 97.7
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 13,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 3.13,
+   "he": 12.1,
+   "lock": 98.4
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.31,
+   "cte": 1.51,
+   "he": 4.76,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.58,
+   "cte": 3.83,
+   "he": 19.29,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 16,
+   "passed": false,
+   "osc": 0.57,
+   "cte": 5.06,
+   "he": 20.99,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 17,
+   "passed": false,
+   "osc": 0.34,
+   "cte": 5.35,
+   "he": 20.53,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 18,
+   "passed": false,
+   "osc": 0.69,
+   "cte": 6.12,
+   "he": 27.3,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.4,
+   "cte": 2.17,
+   "he": 7.99,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.38,
+   "cte": 2.09,
+   "he": 8.43,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.5,
+   "cte": 3.75,
+   "he": 17.8,
+   "lock": 97.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.37,
+   "cte": 2.75,
+   "he": 10.48,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.55,
+   "cte": 3.31,
+   "he": 17.68,
+   "lock": 97.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 24,
+   "passed": false,
+   "osc": 0.69,
+   "cte": 6.29,
+   "he": 23.62,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.46,
+   "cte": 3.43,
+   "he": 19.37,
+   "lock": 99.0
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.69,
+   "cte": 4.8,
+   "he": 18.6,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 27,
+   "passed": false,
+   "osc": 0.58,
+   "cte": 6.23,
+   "he": 23.31,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.46,
+   "cte": 4.91,
+   "he": 26.63,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 29,
+   "passed": false,
+   "osc": 0.5,
+   "cte": 5.51,
+   "he": 28.82,
+   "lock": 97.9
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.27,
+   "cte": 2.33,
+   "he": 9.36,
+   "lock": 98.4
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.48,
+   "cte": 4.02,
+   "he": 16.84,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.32,
+   "cte": 3.43,
+   "he": 18.09,
+   "lock": 99.1
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.46,
+   "cte": 4.53,
+   "he": 18.87,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.4,
+   "cte": 3.42,
+   "he": 14.28,
+   "lock": 99.0
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 35,
+   "passed": false,
+   "osc": 0.4,
+   "cte": 7.84,
+   "he": 29.9,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.39,
+   "cte": 2.8,
+   "he": 11.11,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.42,
+   "cte": 1.98,
+   "he": 8.38,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.47,
+   "cte": 4.92,
+   "he": 26.35,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s1/val_best.pt",
+   "seed": 39,
+   "passed": false,
+   "osc": 0.53,
+   "cte": 8.43,
+   "he": 32.12,
+   "lock": 97.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 1.35,
+   "cte": 3.44,
+   "he": 19.24,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.73,
+   "cte": 4.58,
+   "he": 29.66,
+   "lock": 97.6
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.94,
+   "cte": 2.4,
+   "he": 13.59,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.79,
+   "cte": 3.22,
+   "he": 17.8,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.9,
+   "cte": 2.97,
+   "he": 15.13,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.81,
+   "cte": 2.95,
+   "he": 17.67,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 6,
+   "passed": true,
+   "osc": 1.53,
+   "cte": 4.65,
+   "he": 27.06,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.78,
+   "cte": 1.77,
+   "he": 7.43,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 8,
+   "passed": true,
+   "osc": 1.34,
+   "cte": 4.92,
+   "he": 25.27,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 1.27,
+   "cte": 3.85,
+   "he": 21.09,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 1.15,
+   "cte": 2.59,
+   "he": 19.7,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 11,
+   "passed": false,
+   "osc": 1.14,
+   "cte": 5.27,
+   "he": 29.42,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.5,
+   "cte": 2.0,
+   "he": 10.83,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 13,
+   "passed": true,
+   "osc": 0.71,
+   "cte": 2.4,
+   "he": 12.31,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.44,
+   "cte": 1.32,
+   "he": 5.03,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.97,
+   "cte": 3.11,
+   "he": 20.73,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 1.16,
+   "cte": 3.91,
+   "he": 21.78,
+   "lock": 98.4
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.84,
+   "cte": 4.2,
+   "he": 21.43,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 18,
+   "passed": true,
+   "osc": 1.06,
+   "cte": 4.77,
+   "he": 28.24,
+   "lock": 99.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.61,
+   "cte": 1.97,
+   "he": 8.89,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.72,
+   "cte": 1.84,
+   "he": 8.71,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 1.11,
+   "cte": 2.74,
+   "he": 18.38,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.64,
+   "cte": 2.18,
+   "he": 10.96,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.73,
+   "cte": 2.59,
+   "he": 18.46,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 24,
+   "passed": true,
+   "osc": 1.29,
+   "cte": 4.93,
+   "he": 24.67,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 1.09,
+   "cte": 2.49,
+   "he": 19.85,
+   "lock": 99.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 1.02,
+   "cte": 3.68,
+   "he": 19.3,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 1.46,
+   "cte": 4.61,
+   "he": 23.01,
+   "lock": 97.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.92,
+   "cte": 3.57,
+   "he": 27.15,
+   "lock": 99.1
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 0.87,
+   "cte": 4.14,
+   "he": 28.66,
+   "lock": 96.8
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.4,
+   "cte": 1.84,
+   "he": 9.51,
+   "lock": 98.4
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 1.03,
+   "cte": 3.39,
+   "he": 19.04,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.89,
+   "cte": 2.73,
+   "he": 18.62,
+   "lock": 99.0
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.63,
+   "cte": 3.67,
+   "he": 20.31,
+   "lock": 98.4
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.73,
+   "cte": 2.68,
+   "he": 15.03,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 35,
+   "passed": false,
+   "osc": 1.11,
+   "cte": 5.87,
+   "he": 30.35,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.9,
+   "cte": 2.21,
+   "he": 11.33,
+   "lock": 97.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.8,
+   "cte": 1.67,
+   "he": 8.94,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.91,
+   "cte": 3.82,
+   "he": 27.55,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s2/val_best.pt",
+   "seed": 39,
+   "passed": false,
+   "osc": 2.0,
+   "cte": 6.45,
+   "he": 32.68,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 0,
+   "passed": true,
+   "osc": 1.26,
+   "cte": 3.69,
+   "he": 18.92,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 1,
+   "passed": true,
+   "osc": 0.57,
+   "cte": 4.79,
+   "he": 29.7,
+   "lock": 97.7
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 2,
+   "passed": true,
+   "osc": 0.6,
+   "cte": 2.49,
+   "he": 13.3,
+   "lock": 97.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 3,
+   "passed": true,
+   "osc": 0.59,
+   "cte": 3.57,
+   "he": 18.45,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 4,
+   "passed": true,
+   "osc": 0.85,
+   "cte": 3.22,
+   "he": 14.93,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 5,
+   "passed": true,
+   "osc": 0.46,
+   "cte": 3.15,
+   "he": 18.0,
+   "lock": 99.0
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 6,
+   "passed": true,
+   "osc": 0.61,
+   "cte": 4.97,
+   "he": 27.07,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 7,
+   "passed": true,
+   "osc": 0.49,
+   "cte": 1.84,
+   "he": 7.04,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 8,
+   "passed": false,
+   "osc": 0.89,
+   "cte": 5.25,
+   "he": 25.62,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 9,
+   "passed": true,
+   "osc": 1.22,
+   "cte": 4.32,
+   "he": 21.49,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 10,
+   "passed": true,
+   "osc": 0.88,
+   "cte": 2.63,
+   "he": 19.37,
+   "lock": 97.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 11,
+   "passed": false,
+   "osc": 0.88,
+   "cte": 5.63,
+   "he": 29.6,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 12,
+   "passed": true,
+   "osc": 0.81,
+   "cte": 2.03,
+   "he": 10.69,
+   "lock": 97.7
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 13,
+   "passed": true,
+   "osc": 0.59,
+   "cte": 2.69,
+   "he": 12.75,
+   "lock": 97.8
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 14,
+   "passed": true,
+   "osc": 0.61,
+   "cte": 1.39,
+   "he": 4.7,
+   "lock": 99.0
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 15,
+   "passed": true,
+   "osc": 0.77,
+   "cte": 3.31,
+   "he": 20.38,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 16,
+   "passed": true,
+   "osc": 0.73,
+   "cte": 4.08,
+   "he": 21.65,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 17,
+   "passed": true,
+   "osc": 0.75,
+   "cte": 4.49,
+   "he": 21.13,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 18,
+   "passed": false,
+   "osc": 1.09,
+   "cte": 5.01,
+   "he": 28.19,
+   "lock": 99.1
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 19,
+   "passed": true,
+   "osc": 0.68,
+   "cte": 1.99,
+   "he": 8.46,
+   "lock": 98.3
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 20,
+   "passed": true,
+   "osc": 0.59,
+   "cte": 1.9,
+   "he": 8.62,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 21,
+   "passed": true,
+   "osc": 0.85,
+   "cte": 3.0,
+   "he": 18.69,
+   "lock": 98.0
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 22,
+   "passed": true,
+   "osc": 0.42,
+   "cte": 2.42,
+   "he": 11.2,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 23,
+   "passed": true,
+   "osc": 0.7,
+   "cte": 2.56,
+   "he": 18.38,
+   "lock": 98.5
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 24,
+   "passed": false,
+   "osc": 0.77,
+   "cte": 5.18,
+   "he": 24.47,
+   "lock": 98.8
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 25,
+   "passed": true,
+   "osc": 0.89,
+   "cte": 2.58,
+   "he": 20.0,
+   "lock": 99.0
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 26,
+   "passed": true,
+   "osc": 0.74,
+   "cte": 4.04,
+   "he": 19.08,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 27,
+   "passed": true,
+   "osc": 0.88,
+   "cte": 4.93,
+   "he": 22.95,
+   "lock": 98.2
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 28,
+   "passed": true,
+   "osc": 0.7,
+   "cte": 3.5,
+   "he": 27.11,
+   "lock": 98.9
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 29,
+   "passed": true,
+   "osc": 0.64,
+   "cte": 4.16,
+   "he": 28.87,
+   "lock": 97.4
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 30,
+   "passed": true,
+   "osc": 0.35,
+   "cte": 2.0,
+   "he": 9.78,
+   "lock": 98.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 31,
+   "passed": true,
+   "osc": 0.64,
+   "cte": 3.65,
+   "he": 18.59,
+   "lock": 97.9
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 32,
+   "passed": true,
+   "osc": 0.8,
+   "cte": 2.92,
+   "he": 19.13,
+   "lock": 99.1
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 33,
+   "passed": true,
+   "osc": 0.51,
+   "cte": 4.0,
+   "he": 20.07,
+   "lock": 97.9
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 34,
+   "passed": true,
+   "osc": 0.72,
+   "cte": 2.97,
+   "he": 15.31,
+   "lock": 99.2
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 35,
+   "passed": false,
+   "osc": 0.98,
+   "cte": 6.29,
+   "he": 30.26,
+   "lock": 98.7
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 36,
+   "passed": true,
+   "osc": 0.57,
+   "cte": 2.24,
+   "he": 10.86,
+   "lock": 97.6
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 37,
+   "passed": true,
+   "osc": 0.5,
+   "cte": 1.75,
+   "he": 8.97,
+   "lock": 97.9
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 38,
+   "passed": true,
+   "osc": 0.44,
+   "cte": 3.76,
+   "he": 27.6,
+   "lock": 98.1
+  },
+  {
+   "ck": "runs/car_final_c3_s3/val_best.pt",
+   "seed": 39,
+   "passed": false,
+   "osc": 1.52,
+   "cte": 6.89,
+   "he": 33.01,
+   "lock": 98.4
+  }
+ ]
+}

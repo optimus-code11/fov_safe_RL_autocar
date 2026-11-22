@@ -88,9 +88,19 @@ class CarEnv(FovPathEnv):
         else:
             from car_model import random_car_path
             rmin = c.train_min_radius
-            if dr and c.train_min_radius_range is not None:   # bilangan acak hanya ditarik bila DR ini aktif
+            if dr and c.train_min_radius_mix is not None:     # campuran (preset car_he)
+                u, acc = r.random(), 0.0
+                for p_i, (a_i, b_i) in c.train_min_radius_mix:
+                    acc += p_i
+                    if u < acc:
+                        break
+                rmin = r.uniform(a_i, b_i)
+            elif dr and c.train_min_radius_range is not None:   # bilangan acak hanya ditarik bila DR ini aktif
                 rmin = r.uniform(*c.train_min_radius_range)
-            self.path = random_car_path(r, rmin, c.train_path_len)
+            if c.train_arc_k_frac is None:
+                self.path = random_car_path(r, rmin, c.train_path_len)
+            else:
+                self.path = random_car_path(r, rmin, c.train_path_len, k_lo_frac=c.train_arc_k_frac)
 
         # parameter fisik (DR saat training)
         self.L = veh.L * (1 + r.uniform(-cfg.L_rand, cfg.L_rand) if dr else 1.0)

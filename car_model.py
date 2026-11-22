@@ -325,12 +325,14 @@ class DensePath:
         return np.convolve(k, np.ones(win) / win, mode="same")
 
 
-def random_car_path(rng, min_radius=0.4, length=(3.0, 5.0), lead_in=0.3, ds=0.002, smooth_len=0.15):
+def random_car_path(rng, min_radius=0.4, length=(3.0, 5.0), lead_in=0.3, ds=0.002, smooth_len=0.15, k_lo_frac=None):
     """Path acak untuk training mobil: lurus lead_in, lalu segmen lurus/busur bergantian.
     |kappa| <= 1/min_radius dijamin (kelengkungan dihaluskan dengan rata-rata bergerak, yang tidak menaikkan |kappa|).
-    Belokan per busur dibatasi <= 150 deg. Return DensePath."""
+    Belokan per busur dibatasi <= 150 deg. k_lo_frac (opsional): |kappa| busur ~ U(k_lo_frac * kmax, kmax) agar tikungan
+    seketat R_min benar-benar muncul (default None = U(0.3, kmax), perilaku lama). Return DensePath."""
     L = rng.uniform(*length)
     kmax = 1.0 / min_radius
+    k_lo = 0.3 if k_lo_frac is None else max(0.3, k_lo_frac * kmax)
     ks = []
     n_lead = int(lead_in / ds)
     ks.extend([0.0] * n_lead)
@@ -338,7 +340,7 @@ def random_car_path(rng, min_radius=0.4, length=(3.0, 5.0), lead_in=0.3, ds=0.00
         if rng.random() < 0.3:
             seg, k = rng.uniform(0.15, 0.8), 0.0
         else:
-            k = rng.choice([-1, 1]) * rng.uniform(0.3, kmax)
+            k = rng.choice([-1, 1]) * rng.uniform(k_lo, kmax)
             seg = min(rng.uniform(0.2, 1.2), np.deg2rad(150) / abs(k))
         ks.extend([k] * int(seg / ds))
     k = np.array(ks[: int((L + lead_in) / ds)])

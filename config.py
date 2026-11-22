@@ -97,6 +97,9 @@ class CarConfig:
     train_min_radius: float = 0.4       # [m] R minimum path acak
     train_path_len: tuple = (3.0, 5.0)  # [m] panjang path acak (tanpa lead-in 0.3 m)
     train_min_radius_range: tuple = None  # DR: R_min path acak ~ U(a, b) per episode (None = train_min_radius tetap)
+    train_min_radius_mix: tuple = None    # DR campuran: ((p1, (a1, b1)), (p2, (a2, b2)), ...) -> R_min ~ U(a_i, b_i) dgn peluang p_i
+                                          #   (mengalahkan train_min_radius_range; None = tidak dipakai)
+    train_arc_k_frac: float = None        # |kappa| busur ~ U(frac * 1/R_min, 1/R_min) (None = U(0.3, 1/R_min), perilaku lama)
     # --- kontroler Pi (untuk Stanley "persis seperti di mobil" dan v_ref)
     pi_controller: dict = field(default_factory=lambda: dict(
         k=1.0, k_soft=0.1, heading_gain=1.0, v_max_mps=0.3, v_min_mps=0.12, slow_cte_gain=4.0, slow_he_gain=1.0))
@@ -271,5 +274,17 @@ def car_final_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_FINAL), kw)
 
 
+# --- Final HE: seperti car_final, tetapi tikungan tajam (mirip lintasan nyata R_min 0.50 m) diperbanyak
+# R_min yang DITARIK hanya batas |kappa|; perataan 0.15 m menurunkan puncak. Setelan ini memberi R_min NYATA per path
+# (600 path): 60 % di 0.5-0.8 m, 38 % di 0.8-1.5 m, 3 % >= 1.5 m (lihat results/car/final_he/distribution.md).
+TRAIN_HE = dict(TRAIN_FINAL, train_min_radius_mix=((0.7, (0.5, 0.8)), (0.3, (0.8, 1.5))),
+                train_arc_k_frac=0.8)          # busur |kappa| ~ U(0.8/R_min, 1/R_min)
+
+
+def car_he_config(**kw) -> EnvConfig:
+    """car_final + tikungan tajam diperbanyak: R_min nyata per path 60 % di 0.5-0.8 m, 40 % di 0.8-1.5 m."""
+    return _apply(car_train_config(**TRAIN_HE), kw)
+
+
 PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
-           "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config}
+           "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config, "car_he": car_he_config}
