@@ -86,3 +86,20 @@ python3 analyze_run.py runs/*_F_S* runs/*_F_P* && cp runs/summary.csv runs/summa
 Laporkan per run: RMS CTE, CTE maks, RMS HE, lock %, osilasi > 1 Hz, δ maks, KAK lulus, selesai. Laporkan juga mean ± std per
 pengendali. Run yang dihentikan operator (SPACE) dihitung gagal. Prediksi sim yang akan diuji: CTE PPO-L lebih kecil (~1 cm), HE
 PPO-L lebih besar (~1°), keduanya lulus KAK.
+
+## 5. Pengecekan tambahan: pemilihan ulang checkpoint berbobot HE (tanpa training ulang; `reselect_he.md`)
+
+Skor validasi (path acak, BUKAN lintasan nyata) = RMS_CTE/3 cm + w · RMS_HE/10°, w ∈ {1, 2, 3}, syarat lulus KAK.
+Dievaluasi di lintasan nyata (0.11 m/s, 10 seed noise, mean ± std 3 seed). Varian terbaik menurut validasi untuk ketiga w adalah c3:
+
+| w | RMS CTE [cm] | RMS HE [°] | lock [%] | osc maks [°] | lulus | mendominasi Stanley k = 1.0 (4.28 cm / 12.31° / 98.42 %) |
+|---|---|---|---|---|---|---|
+| 1 | 2.78 ± 0.21 | 14.65 ± 0.16 | 98.52 | 1.57 | 100 % | **tidak** (HE) |
+| 2 | 2.79 ± 0.21 | 14.53 ± 0.07 | 98.50 | 1.57 | 100 % | **tidak** (HE) |
+| 3 | 2.91 ± 0.12 | 13.96 ± 0.39 | 98.49 | 1.47 | 100 % | **tidak** (HE) |
+
+**Tidak ada varian (dari 6) dan tidak ada w yang mendominasi Stanley k = 1.0**: CTE, lock, dan lulus KAK terpenuhi, tetapi
+RMS HE di lintasan nyata 12.95–14.65° (terbaik c6, 12.95°) > 12.31°. Karena itu tidak ada policy baru yang diekspor.
+Sebabnya: di validasi HE antar checkpoint hanya bervariasi ~11.6–12.3° (CTE 2.2–3.0 cm), sehingga skor tetap didorong CTE.
+HE validasi juga tidak terbawa ke lintasan nyata (validasi ~11.6–12.3° → nyata 13–14.7°; lintasan nyata lebih tajam).
+Titik pilihan ulang ditandai di `pareto_cte_he.png`. Semuanya berada di kiri-atas, dengan CTE kecil dan HE besar.

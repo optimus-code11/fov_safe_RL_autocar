@@ -27,7 +27,7 @@ NOISE_SEEDS = tuple(range(10))                      # seed noise di lintasan nya
 METRICS = ("cte_rms_cm", "cte_maks_cm", "he_rms_deg", "max_alpha_deg", "lock_%", "osc_amp_deg_>1Hz",
            "steer_maks_deg", "pass")
 LABELS = {"cte_rms_cm": "RMS CTE [cm]", "cte_maks_cm": "CTE maks [cm]", "he_rms_deg": "RMS HE [deg]",
-          "max_alpha_deg": "max \|alpha\| [deg]", "lock_%": "lock [%]", "osc_amp_deg_>1Hz": "osc >1 Hz [deg]",
+          "max_alpha_deg": "max \\|alpha\\| [deg]", "lock_%": "lock [%]", "osc_amp_deg_>1Hz": "osc >1 Hz [deg]",
           "steer_maks_deg": "delta maks [deg]", "pass": "lulus KAK [%]"}
 PRESET = "car_final"
 OSC_MAX = 1.0
@@ -217,7 +217,7 @@ def report(out, best_prefix, variants):
             b["he_rms_deg"] < min(x["he_rms_deg"] for x in kak))
         row("lock % >= Stanley KAK (min 0.2 % toleransi)", f"{b['lock_%']:.2f} vs maks {max(x['lock_%'] for x in kak):.2f} %",
             b["lock_%"] >= max(x["lock_%"] for x in kak) - 0.2)
-        row("max \|alpha\| <= Stanley KAK", f"{b['max_alpha_deg']:.2f} vs {', '.join(f'{x['max_alpha_deg']:.2f}' for x in kak)} deg",
+        row("max \\|alpha\\| <= Stanley KAK", f"{b['max_alpha_deg']:.2f} vs {', '.join(f'{x['max_alpha_deg']:.2f}' for x in kak)} deg",
             b["max_alpha_deg"] <= max(x["max_alpha_deg"] for x in kak))
         row("osilasi < 1.0 deg (semua episode)", f"maks {b['osc_max']:.2f} deg", b["osc_max"] < OSC_MAX)
         row("lulus KAK 100 % semua seed", f"seed terburuk {b['pass_min_seed']*100:.0f} %", b["pass_min_seed"] >= 1.0)
@@ -268,6 +268,14 @@ def pareto(out, procs=None, seeds=(0, 1, 2, 3, 4)):
     res = {f"{sp[0]}:{sp[1]}": agg([r for r in rows if r["spec"] == list(sp)]) for sp in specs}
     json.dump(dict(points=res, seeds=seeds), open(f"{out}/pareto_diagnostic.json", "w"), indent=1)
     print(f"pareto: {len(rows)} episode, {time.time() - t0:.0f} s")
+    _plot_pareto(out, res)
+
+
+def _plot_pareto(out, res, overlay=None):
+    """overlay: list dict(label, color, marker, seeds=[(cte, he)], mean=(cte, he)) -> titik pemilihan ulang (reselect)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
     sr = json.load(open(f"{out}/stanley_real.json"))["per_k"]
     c_t, h_t = sr["1.2"]["cte_rms_cm"], sr["0.8"]["he_rms_deg"]
     fig, ax = plt.subplots(figsize=(8, 6))
@@ -284,15 +292,25 @@ def pareto(out, procs=None, seeds=(0, 1, 2, 3, 4)):
     ax.axvline(c_t, ls="--", c="k", lw=0.8)
     ax.axhline(h_t, ls="--", c="k", lw=0.8)
     ax.fill_between([0, c_t], 0, h_t, color="green", alpha=0.08, label="target (CTE < k1.2, HE < k0.8)")
+    if overlay:
+        c1, h1 = sr["1.0"]["cte_rms_cm"], sr["1.0"]["he_rms_deg"]
+        ax.plot([0, c1, c1], [h1, h1, 0], ls=":", c="tab:purple", lw=1.2, label="mendominasi Stanley k = 1.0")
+        for o in overlay:
+            ax.scatter(*zip(*o["seeds"]), s=28, marker=o["marker"], facecolors="none", edgecolors=o["color"], lw=1.2)
+            ax.scatter(*o["mean"], s=110, marker=o["marker"], c=o["color"], edgecolors="k", zorder=5, label=o["label"])
     ax.set_xlim(1.5, 6.5)
     ax.set_ylim(9, 16.5)
     ax.set_xlabel("RMS CTE [cm]")
     ax.set_ylabel("RMS HE [deg]")
-    ax.set_title("Lintasan nyata 0.11 m/s (diagnostik, 5 seed noise)")
+    ax.set_title("Lintasan nyata 0.11 m/s (diagnostik, 5 seed noise)" +
+                 ("\n+ pemilihan ulang berbobot HE (10 seed noise; isi = mean 3 seed, kosong = per seed)" if overlay else ""),
+                 fontsize=10)
     ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=7, loc="upper right")
     fig.tight_layout()
     fig.savefig(f"{out}/pareto_cte_he.png", dpi=120)
+    if overlay:
+        return
     hit = [k for k in ok if rl[k]["cte_rms_cm"] < c_t and rl[k]["he_rms_deg"] < h_t]
     print(f"checkpoint lulus & osc<1: {len(ok)} dari {len(rl)}; di daerah target: {len(hit)}")
     for k in sorted(ok, key=lambda k: rl[k]["he_rms_deg"])[:10]:
@@ -302,9 +320,96 @@ def pareto(out, procs=None, seeds=(0, 1, 2, 3, 4)):
         print(f"  stanley {k:4}: CTE {v['cte_rms_cm']:.2f}  HE {v['he_rms_deg']:.2f}  lulus {v['pass']*100:.0f} %")
 
 
+E_REF_CM, PSI_REF_DEG = 3.0, 10.0
+HE_WEIGHTS = (1, 2, 3)
+VARIANTS = tuple(f"car_final_c{i}" for i in range(1, 7))
+
+
+def he_score(s, w):
+    """Skor validasi berbobot HE (lebih kecil lebih baik): RMS_CTE/e_ref + w * RMS_HE/psi_ref."""
+    return s["cte"] / E_REF_CM + w * s["he"] / PSI_REF_DEG
+
+
+def reselect(out, procs=None):
+    """Pilih ulang checkpoint dari run yang ada dengan skor validasi berbobot HE (data validasi tersimpan di
+    val_select_*.json, path acak seed 95000+, BUKAN lintasan nyata): syarat lulus KAK (pass rate tertinggi), lalu
+    he_score terkecil. Lalu evaluasi pilihan di lintasan nyata (0.11 m/s, 10 seed noise)."""
+    picks, vstats = {}, {}
+    for v in VARIANTS:
+        d = json.load(open(f"{out}/val_select_{v}.json"))
+        for s in (1, 2, 3):
+            rows = d[f"s{s}"]["rows"]
+            cks = sorted({r["ck"] for r in rows})
+            sc = {ck: val_score([r for r in rows if r["ck"] == ck]) for ck in cks}
+            for w in HE_WEIGHTS:
+                best = max(cks, key=lambda c: (round(sc[c]["pass_rate"], 6), -he_score(sc[c], w)))
+                picks.setdefault(str(w), {}).setdefault(v, []).append(best.replace("\\", "/"))
+                vstats.setdefault(str(w), {}).setdefault(v, []).append(dict(sc[best], score=he_score(sc[best], w)))
+    uniq = sorted({ck for pw in picks.values() for pv in pw.values() for ck in pv})
+    t0 = time.time()
+    with _pool(procs) as p:
+        rows = p.map(_real_job, [(("rl", ck), s) for ck in uniq for s in NOISE_SEEDS], chunksize=2)
+    per_ck = {ck: agg([r for r in rows if r["spec"][1] == ck]) for ck in uniq}
+    print(f"reselect: {len(uniq)} checkpoint unik, {len(rows)} episode, {time.time() - t0:.0f} s")
+    k1 = json.load(open(f"{out}/stanley_real.json"))["per_k"]["1.0"]
+    res = {}
+    for w in map(str, HE_WEIGHTS):
+        res[w] = {}
+        for v in VARIANTS:
+            ps = [per_ck[c] for c in picks[w][v]]
+            m = {k: float(np.mean([x[k] for x in ps])) for k in METRICS} | \
+                {k + "_std": float(np.std([x[k] for x in ps])) for k in METRICS} | \
+                {"osc_max": float(max(x["osc_max"] for x in ps)), "pass_min_seed": float(min(x["pass"] for x in ps))}
+            vm = {k: float(np.mean([x[k] for x in vstats[w][v]])) for k in ("pass_rate", "score", "cte", "he", "osc_ok")}
+            dom = bool(m["cte_rms_cm"] < k1["cte_rms_cm"] and m["he_rms_deg"] < k1["he_rms_deg"]
+                       and m["lock_%"] >= k1["lock_%"] and m["pass_min_seed"] >= 1.0)
+            res[w][v] = dict(ckpts=picks[w][v], real=m, per_seed=[per_ck[c] for c in picks[w][v]], val=vm, dominates_k1=dom,
+                             val_per_seed=vstats[w][v])
+        res[w]["_val_best"] = max(VARIANTS, key=lambda v: (round(res[w][v]["val"]["pass_rate"], 6), -res[w][v]["val"]["score"]))
+    json.dump(dict(results=res, k1=k1, e_ref_cm=E_REF_CM, psi_ref_deg=PSI_REF_DEG, noise_seeds=NOISE_SEEDS),
+              open(f"{out}/reselect_he.json", "w"), indent=1)
+
+    L = ["# Pemilihan ulang checkpoint berbobot HE (tanpa training ulang)", "",
+         f"Skor validasi = RMS_CTE/{E_REF_CM:g} cm + w * RMS_HE/{PSI_REF_DEG:g} deg (lebih kecil lebih baik), syarat lulus KAK "
+         "(pass rate validasi tertinggi per seed). Data validasi = path acak car_final (seed 95000+, 40 episode per checkpoint), "
+         "BUKAN lintasan nyata. Lalu evaluasi di lintasan nyata 0.11 m/s, 10 seed noise; mean ± std 3 seed training.", "",
+         f"Mendominasi Stanley k = 1.0: RMS CTE < {k1['cte_rms_cm']:.2f} cm DAN RMS HE < {k1['he_rms_deg']:.2f} deg DAN "
+         f"lock >= {k1['lock_%']:.2f} % DAN lulus KAK 100 % semua seed. **Tebal** = varian terbaik menurut skor validasi untuk w itu.", "",
+         "| w | varian | val: lulus / skor / HE | RMS CTE [cm] | RMS HE [deg] | max \\|alpha\\| [deg] | lock [%] | osc mean (maks) [deg] "
+         "| lulus KAK (seed terburuk) | mendominasi k=1.0 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for w in map(str, HE_WEIGHTS):
+        for v in VARIANTS:
+            r, m, vm = res[w][v], res[w][v]["real"], res[w][v]["val"]
+            name = f"**{v}**" if v == res[w]["_val_best"] else v
+            L.append(f"| {w} | {name} | {vm['pass_rate']*100:.0f} % / {vm['score']:.2f} / {vm['he']:.2f} | "
+                     f"{m['cte_rms_cm']:.2f} ± {m['cte_rms_cm_std']:.2f} | {m['he_rms_deg']:.2f} ± {m['he_rms_deg_std']:.2f} | "
+                     f"{m['max_alpha_deg']:.1f} | {m['lock_%']:.2f} | {m['osc_amp_deg_>1Hz']:.2f} ({m['osc_max']:.2f}) | "
+                     f"{m['pass']*100:.0f} % ({m['pass_min_seed']*100:.0f} %) | {'**ya**' if r['dominates_k1'] else 'tidak'} |")
+    L += ["", f"Stanley k = 1.0: RMS CTE {k1['cte_rms_cm']:.2f}, RMS HE {k1['he_rms_deg']:.2f}, max |alpha| {k1['max_alpha_deg']:.1f}, "
+          f"lock {k1['lock_%']:.2f} %, osc {k1['osc_amp_deg_>1Hz']:.2f} ({k1['osc_max']:.2f}), lulus 100 %.", "", "Checkpoint terpilih:", ""]
+    for w in map(str, HE_WEIGHTS):
+        v = res[w]["_val_best"]
+        L.append(f"- w = {w} ({v}): " + ", ".join(f"`{c}` (CTE {x['cte_rms_cm']:.2f} / HE {x['he_rms_deg']:.2f} / osc maks {x['osc_max']:.2f})"
+                                               for c, x in zip(res[w][v]["ckpts"], res[w][v]["per_seed"])))
+    open(f"{out}/reselect_he.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+    cols = {"1": ("tab:orange", "s"), "2": ("tab:green", "D"), "3": ("tab:purple", "^")}
+    overlay = []
+    for w in map(str, HE_WEIGHTS):
+        v = res[w]["_val_best"]
+        m = res[w][v]
+        overlay.append(dict(label=f"pilih ulang w={w} ({v.replace('car_final_', '')}){' - dominasi k=1' if m['dominates_k1'] else ''}",
+                            color=cols[w][0], marker=cols[w][1],
+                            seeds=[(x["cte_rms_cm"], x["he_rms_deg"]) for x in m["per_seed"]],
+                            mean=(m["real"]["cte_rms_cm"], m["real"]["he_rms_deg"])))
+    _plot_pareto(out, json.load(open(f"{out}/pareto_diagnostic.json"))["points"], overlay)
+    print("->", f"{out}/reselect_he.md, reselect_he.json, pareto_cte_he.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["stanley", "costs", "select", "select_refs", "evalrl", "report", "plot", "pareto"])
+    ap.add_argument("what", choices=["stanley", "costs", "select", "select_refs", "evalrl", "report", "plot", "pareto", "reselect"])
     ap.add_argument("--runs", default="car_final_c1")
     ap.add_argument("--variants", default="", help="report: daftar varian dipisah koma")
     ap.add_argument("--ckname", default="val_best.pt")
@@ -327,6 +432,8 @@ def main():
         report(a.out, a.runs, [v for v in a.variants.split(",") if v])
     elif a.what == "pareto":
         pareto(a.out, a.procs)
+    elif a.what == "reselect":
+        reselect(a.out, a.procs)
     else:
         plot_ts(a.out, a.ckpt)
 

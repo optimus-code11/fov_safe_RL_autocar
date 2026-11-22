@@ -435,6 +435,8 @@ Hasil (`final_summary.md`, `final_table.md`). Varian terbaik menurut validasi ad
 Diagnostik Pareto (366 checkpoint) menunjukkan HE detektor ≈ α dan CTE–HE saling berlawanan. PPO-L mendominasi kurva Stanley
 (~1° HE lebih kecil pada CTE sama), tetapi **tidak ada checkpoint yang sekaligus lebih baik dari k 1.2 di CTE dan dari k 0.8 di HE**.
 Policy uji mobil: `deploy/models/policy_car_final_c3_s1.npz`. Perintahnya ada di `final_summary.md`.
+Pemilihan ulang checkpoint dengan skor validasi berbobot HE (`python final.py reselect`, w = 1/2/3, tanpa training ulang)
+tidak menghasilkan policy yang mendominasi Stanley k = 1.0: HE nyata 12.95–14.65° vs 12.31° (`reselect_he.md`).
 
 ### Catatan untuk mobil (belum dieksekusi; ubah di Pi)
 
