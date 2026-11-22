@@ -1,0 +1,3925 @@
+{
+ "stanley": {
+  "0.5|0.11": {
+   "cte_rms_cm": [
+    5.738,
+    0.08231646250902673
+   ],
+   "steer_maks_deg": [
+    17.791999999999998,
+    1.7979477189284454
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.528,
+    0.10979981785048644
+   ],
+   "lock_%": [
+    98.5,
+    0.2097617696340306
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    0.0,
+    0.0
+   ]
+  },
+  "0.5|0.2": {
+   "cte_rms_cm": [
+    5.530000000000001,
+    0.14491376746189452
+   ],
+   "steer_maks_deg": [
+    15.331999999999999,
+    1.5609919922920805
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.558,
+    0.1233531515608742
+   ],
+   "lock_%": [
+    97.84,
+    0.17435595774162388
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    0.0,
+    0.0
+   ]
+  },
+  "0.5|0.3": {
+   "cte_rms_cm": [
+    5.272,
+    0.11513470371699411
+   ],
+   "steer_maks_deg": [
+    15.774000000000001,
+    2.459208002589452
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.46399999999999997,
+    0.07552483035399682
+   ],
+   "lock_%": [
+    96.79999999999998,
+    0.4939635614091417
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    0.0,
+    0.0
+   ]
+  },
+  "0.75|0.11": {
+   "cte_rms_cm": [
+    4.966,
+    0.06183849933496133
+   ],
+   "steer_maks_deg": [
+    14.3,
+    0.8391900857374326
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.326,
+    0.058514955353311165
+   ],
+   "lock_%": [
+    98.4,
+    0.10954451150103219
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    0.6,
+    0.48989794855663565
+   ]
+  },
+  "0.75|0.2": {
+   "cte_rms_cm": [
+    4.708,
+    0.08657944328765355
+   ],
+   "steer_maks_deg": [
+    15.693999999999999,
+    1.9058184593502083
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.382,
+    0.025612496949731386
+   ],
+   "lock_%": [
+    97.74,
+    0.16248076809271872
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "0.75|0.3": {
+   "cte_rms_cm": [
+    4.5840000000000005,
+    0.08708616422830891
+   ],
+   "steer_maks_deg": [
+    13.211999999999998,
+    0.5676759639089893
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.35600000000000004,
+    0.047999999999999994
+   ],
+   "lock_%": [
+    97.14,
+    0.3498571136907191
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.0|0.11": {
+   "cte_rms_cm": [
+    4.308,
+    0.09516301802696259
+   ],
+   "steer_maks_deg": [
+    15.283999999999997,
+    2.392911197683691
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.156,
+    0.017435595774162694
+   ],
+   "lock_%": [
+    98.82000000000001,
+    0.07483314773548065
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.0|0.2": {
+   "cte_rms_cm": [
+    4.196,
+    0.05161395160225582
+   ],
+   "steer_maks_deg": [
+    14.208000000000002,
+    1.272484184577553
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.21800000000000003,
+    0.027856776554368246
+   ],
+   "lock_%": [
+    97.82000000000001,
+    0.21354156504062818
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.0|0.3": {
+   "cte_rms_cm": [
+    4.087999999999999,
+    0.10186265262597474
+   ],
+   "steer_maks_deg": [
+    14.626,
+    1.6333597276778924
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.22200000000000003,
+    0.03709447398198282
+   ],
+   "lock_%": [
+    97.16,
+    0.5003998401278714
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.25|0.11": {
+   "cte_rms_cm": [
+    3.8840000000000003,
+    0.057480431452799706
+   ],
+   "steer_maks_deg": [
+    14.392000000000001,
+    0.0904212364436587
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.18000000000000002,
+    0.03286335345030996
+   ],
+   "lock_%": [
+    98.44,
+    0.08000000000000042
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.25|0.2": {
+   "cte_rms_cm": [
+    3.838,
+    0.05268775948927797
+   ],
+   "steer_maks_deg": [
+    15.518,
+    2.0001839915367787
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.19,
+    0.03741657386773941
+   ],
+   "lock_%": [
+    97.88,
+    0.27856776554368345
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.25|0.3": {
+   "cte_rms_cm": [
+    3.696,
+    0.058172158288995884
+   ],
+   "steer_maks_deg": [
+    14.632,
+    0.07082372483850335
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.196,
+    0.032619012860600184
+   ],
+   "lock_%": [
+    96.74000000000001,
+    0.3773592452822635
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.5|0.11": {
+   "cte_rms_cm": [
+    3.6380000000000003,
+    0.06823488843692792
+   ],
+   "steer_maks_deg": [
+    17.422,
+    1.2404741029138815
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.318,
+    0.02712931993250108
+   ],
+   "lock_%": [
+    98.4,
+    0.1414213562373075
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.5|0.2": {
+   "cte_rms_cm": [
+    3.474,
+    0.07863841300534992
+   ],
+   "steer_maks_deg": [
+    15.77,
+    0.06841052550594848
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.32199999999999995,
+    0.033105890714493685
+   ],
+   "lock_%": [
+    97.67999999999999,
+    0.40693979898751376
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "1.5|0.3": {
+   "cte_rms_cm": [
+    3.3839999999999995,
+    0.08014985963805553
+   ],
+   "steer_maks_deg": [
+    17.178,
+    1.1605240195704698
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.334,
+    0.06529931086925804
+   ],
+   "lock_%": [
+    97.1,
+    0.389871773792359
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "2.0|0.11": {
+   "cte_rms_cm": [
+    3.1739999999999995,
+    0.06151422599691887
+   ],
+   "steer_maks_deg": [
+    20.868000000000002,
+    1.554726985679479
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.582,
+    0.08657944328765343
+   ],
+   "lock_%": [
+    98.62,
+    0.22271057451320198
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "2.0|0.2": {
+   "cte_rms_cm": [
+    3.028,
+    0.06852736679604719
+   ],
+   "steer_maks_deg": [
+    21.356,
+    2.163354802153359
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.682,
+    0.12416118556135003
+   ],
+   "lock_%": [
+    97.73999999999998,
+    0.24979991993593811
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "2.0|0.3": {
+   "cte_rms_cm": [
+    2.91,
+    0.03286335345030997
+   ],
+   "steer_maks_deg": [
+    21.592000000000002,
+    2.294501252995953
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.736,
+    0.11306635220082059
+   ],
+   "lock_%": [
+    97.2,
+    0.4242640687119252
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "2.5|0.11": {
+   "cte_rms_cm": [
+    2.776,
+    0.042237424163885734
+   ],
+   "steer_maks_deg": [
+    25.0,
+    0.0
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.9799999999999999,
+    0.047328638264796934
+   ],
+   "lock_%": [
+    98.44,
+    0.3826225293941807
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "2.5|0.2": {
+   "cte_rms_cm": [
+    2.668,
+    0.05192301994298858
+   ],
+   "steer_maks_deg": [
+    24.068,
+    1.148449389394239
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.028,
+    0.13760813929415658
+   ],
+   "lock_%": [
+    97.56,
+    0.33226495451672106
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "2.5|0.3": {
+   "cte_rms_cm": [
+    2.586,
+    0.03072458299147454
+   ],
+   "steer_maks_deg": [
+    23.206,
+    0.919121319522075
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.142,
+    0.13227244611029162
+   ],
+   "lock_%": [
+    96.96000000000001,
+    0.2939387691339807
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "3.0|0.11": {
+   "cte_rms_cm": [
+    2.4840000000000004,
+    0.024979991993593475
+   ],
+   "steer_maks_deg": [
+    25.0,
+    0.0
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.224,
+    0.20480234373658915
+   ],
+   "lock_%": [
+    98.6,
+    0.16733200530681577
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "3.0|0.2": {
+   "cte_rms_cm": [
+    2.448,
+    0.04308131845707601
+   ],
+   "steer_maks_deg": [
+    24.968,
+    0.06400000000000006
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.3980000000000001,
+    0.06177378084592196
+   ],
+   "lock_%": [
+    97.9,
+    0.17888543819998412
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  },
+  "3.0|0.3": {
+   "cte_rms_cm": [
+    2.394,
+    0.06945502141674142
+   ],
+   "steer_maks_deg": [
+    24.647999999999996,
+    0.3563369192211217
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.228,
+    0.12006664815842903
+   ],
+   "lock_%": [
+    97.11999999999999,
+    0.2638181191654546
+   ],
+   "selesai": [
+    1.0,
+    0.0
+   ],
+   "kak_lulus": [
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "rl": {
+  "car_v2|0.11": {
+   "cte_rms_cm": [
+    3.3540000000000005,
+    0.18344118040033067,
+    3
+   ],
+   "steer_maks_deg": [
+    21.576000000000004,
+    1.7546106880635002,
+    3
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.3766666666666667,
+    0.4246860278161058,
+    3
+   ],
+   "lock_%": [
+    98.48,
+    0.12328828005937806,
+    3
+   ],
+   "selesai": [
+    1.0,
+    0.0,
+    3
+   ]
+  },
+  "car_v2|0.2": {
+   "cte_rms_cm": [
+    3.1933333333333334,
+    0.22128312683578535,
+    3
+   ],
+   "steer_maks_deg": [
+    20.260666666666665,
+    1.3939309723065756,
+    3
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.508,
+    0.9970610145154942,
+    3
+   ],
+   "lock_%": [
+    97.82000000000001,
+    0.05656854249492595,
+    3
+   ],
+   "selesai": [
+    1.0,
+    0.0,
+    3
+   ]
+  },
+  "car_v2|0.3": {
+   "cte_rms_cm": [
+    3.065333333333333,
+    0.13725240333860173,
+    3
+   ],
+   "steer_maks_deg": [
+    20.308,
+    0.6252700749809373,
+    3
+   ],
+   "osc_amp_deg_>1Hz": [
+    1.006,
+    0.4921056797071133,
+    3
+   ],
+   "lock_%": [
+    97.10666666666667,
+    0.07363574011459068,
+    3
+   ],
+   "selesai": [
+    1.0,
+    0.0,
+    3
+   ]
+  },
+  "car_v2abs|0.11": {
+   "cte_rms_cm": [
+    3.478666666666667,
+    0.19611107963487323,
+    3
+   ],
+   "steer_maks_deg": [
+    19.716666666666665,
+    1.3786760154421915,
+    3
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.8099999999999999,
+    0.23903695669637928,
+    3
+   ],
+   "lock_%": [
+    98.45333333333333,
+    0.0837987005998382,
+    3
+   ],
+   "selesai": [
+    1.0,
+    0.0,
+    3
+   ]
+  },
+  "car_v2abs|0.2": {
+   "cte_rms_cm": [
+    3.2413333333333334,
+    0.2048370626186146,
+    3
+   ],
+   "steer_maks_deg": [
+    19.407333333333337,
+    1.1064758871701132,
+    3
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.8573333333333334,
+    0.3099691740946008,
+    3
+   ],
+   "lock_%": [
+    97.65333333333335,
+    0.11115554667022703,
+    3
+   ],
+   "selesai": [
+    1.0,
+    0.0,
+    3
+   ]
+  },
+  "car_v2abs|0.3": {
+   "cte_rms_cm": [
+    3.122666666666667,
+    0.20747583527298377,
+    3
+   ],
+   "steer_maks_deg": [
+    18.68933333333333,
+    0.6182390763738207,
+    3
+   ],
+   "osc_amp_deg_>1Hz": [
+    0.7686666666666667,
+    0.268160814106428,
+    3
+   ],
+   "lock_%": [
+    97.0,
+    1.160311428702309e-14,
+    3
+   ],
+   "selesai": [
+    1.0,
+    0.0,
+    3
+   ]
+  }
+ },
+ "best_k": 3.0,
+ "score": {
+  "0.5": 5.513333333333333,
+  "0.75": 4.752666666666666,
+  "1.0": 4.197333333333333,
+  "1.25": 3.8060000000000005,
+  "1.5": 3.4986666666666664,
+  "2.0": 3.037333333333333,
+  "2.5": 2.6766666666666663,
+  "3.0": 2.442
+ },
+ "rows": [
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 25.0,
+   "fps_rata2": 30.0,
+   "lock_%": 98.7,
+   "cte_rms_cm": 5.86,
+   "cte_maks_cm": 12.75,
+   "cte_mean_cm": 1.33,
+   "he_rms_deg": 10.62,
+   "steer_std_deg": 5.2,
+   "steer_maks_deg": 19.95,
+   "osc_amp_deg_>1Hz": 0.64,
+   "osc_frek_Hz": 1.2,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.328600714470862,
+   "max_alpha_deg": 10.429802807611837
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 24.5,
+   "fps_rata2": 30.0,
+   "lock_%": 98.8,
+   "cte_rms_cm": 5.62,
+   "cte_maks_cm": 15.16,
+   "cte_mean_cm": 1.53,
+   "he_rms_deg": 10.37,
+   "steer_std_deg": 5.2,
+   "steer_maks_deg": 19.73,
+   "osc_amp_deg_>1Hz": 0.59,
+   "osc_frek_Hz": 1.3,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.20462846886066,
+   "max_alpha_deg": 11.030851670174124
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 23.57,
+   "fps_rata2": 30.0,
+   "lock_%": 98.4,
+   "cte_rms_cm": 5.73,
+   "cte_maks_cm": 12.2,
+   "cte_mean_cm": 1.59,
+   "he_rms_deg": 10.31,
+   "steer_std_deg": 5.07,
+   "steer_maks_deg": 16.2,
+   "osc_amp_deg_>1Hz": 0.4,
+   "osc_frek_Hz": 1.27,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.212421383796237,
+   "max_alpha_deg": 10.528172720079901
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 23.8,
+   "fps_rata2": 30.0,
+   "lock_%": 98.3,
+   "cte_rms_cm": 5.69,
+   "cte_maks_cm": 11.74,
+   "cte_mean_cm": 1.59,
+   "he_rms_deg": 10.08,
+   "steer_std_deg": 4.97,
+   "steer_maks_deg": 15.52,
+   "osc_amp_deg_>1Hz": 0.39,
+   "osc_frek_Hz": 1.43,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.285251899992255,
+   "max_alpha_deg": 10.478989630128476
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 25.57,
+   "fps_rata2": 30.0,
+   "lock_%": 98.3,
+   "cte_rms_cm": 5.79,
+   "cte_maks_cm": 17.65,
+   "cte_mean_cm": 1.62,
+   "he_rms_deg": 10.24,
+   "steer_std_deg": 4.95,
+   "steer_maks_deg": 17.56,
+   "osc_amp_deg_>1Hz": 0.62,
+   "osc_frek_Hz": 1.37,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.426318883773531,
+   "max_alpha_deg": 10.612025416864798
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 15.37,
+   "fps_rata2": 30.0,
+   "lock_%": 98.1,
+   "cte_rms_cm": 5.69,
+   "cte_maks_cm": 14.48,
+   "cte_mean_cm": 1.72,
+   "he_rms_deg": 10.22,
+   "steer_std_deg": 5.11,
+   "steer_maks_deg": 15.65,
+   "osc_amp_deg_>1Hz": 0.58,
+   "osc_frek_Hz": 2.21,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.243972199380313,
+   "max_alpha_deg": 10.704361209375492
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 14.77,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 5.48,
+   "cte_maks_cm": 17.58,
+   "cte_mean_cm": 1.32,
+   "he_rms_deg": 9.9,
+   "steer_std_deg": 4.94,
+   "steer_maks_deg": 13.69,
+   "osc_amp_deg_>1Hz": 0.48,
+   "osc_frek_Hz": 2.36,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.109716011350831,
+   "max_alpha_deg": 11.050358606956017
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.6,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 5.42,
+   "cte_maks_cm": 11.4,
+   "cte_mean_cm": 1.36,
+   "he_rms_deg": 9.87,
+   "steer_std_deg": 5.05,
+   "steer_maks_deg": 17.38,
+   "osc_amp_deg_>1Hz": 0.76,
+   "osc_frek_Hz": 2.05,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.066387249829487,
+   "max_alpha_deg": 10.737354580460748
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.67,
+   "fps_rata2": 30.0,
+   "lock_%": 98.0,
+   "cte_rms_cm": 5.71,
+   "cte_maks_cm": 16.17,
+   "cte_mean_cm": 1.64,
+   "he_rms_deg": 10.27,
+   "steer_std_deg": 4.95,
+   "steer_maks_deg": 16.54,
+   "osc_amp_deg_>1Hz": 0.58,
+   "osc_frek_Hz": 2.18,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.230093184168128,
+   "max_alpha_deg": 10.217996873809765
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 14.3,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 5.35,
+   "cte_maks_cm": 12.83,
+   "cte_mean_cm": 1.23,
+   "he_rms_deg": 9.68,
+   "steer_std_deg": 4.88,
+   "steer_maks_deg": 13.4,
+   "osc_amp_deg_>1Hz": 0.39,
+   "osc_frek_Hz": 2.58,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.0586339686909705,
+   "max_alpha_deg": 10.6883561310886
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.8,
+   "fps_rata2": 30.0,
+   "lock_%": 96.6,
+   "cte_rms_cm": 5.17,
+   "cte_maks_cm": 10.89,
+   "cte_mean_cm": 1.19,
+   "he_rms_deg": 9.51,
+   "steer_std_deg": 4.85,
+   "steer_maks_deg": 13.5,
+   "osc_amp_deg_>1Hz": 0.4,
+   "osc_frek_Hz": 3.05,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.8864545088923315,
+   "max_alpha_deg": 10.810083870580527
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 11.03,
+   "fps_rata2": 30.0,
+   "lock_%": 96.1,
+   "cte_rms_cm": 5.1,
+   "cte_maks_cm": 11.85,
+   "cte_mean_cm": 1.47,
+   "he_rms_deg": 9.42,
+   "steer_std_deg": 5.0,
+   "steer_maks_deg": 14.13,
+   "osc_amp_deg_>1Hz": 0.42,
+   "osc_frek_Hz": 2.44,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.9101731231389802,
+   "max_alpha_deg": 11.549993994921662
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.5,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 5.36,
+   "cte_maks_cm": 15.89,
+   "cte_mean_cm": 1.16,
+   "he_rms_deg": 10.02,
+   "steer_std_deg": 4.86,
+   "steer_maks_deg": 19.21,
+   "osc_amp_deg_>1Hz": 0.46,
+   "osc_frek_Hz": 3.23,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.008708260809319,
+   "max_alpha_deg": 11.000293751521138
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.63,
+   "fps_rata2": 30.0,
+   "lock_%": 96.6,
+   "cte_rms_cm": 5.39,
+   "cte_maks_cm": 12.36,
+   "cte_mean_cm": 1.2,
+   "he_rms_deg": 9.87,
+   "steer_std_deg": 5.0,
+   "steer_maks_deg": 18.3,
+   "osc_amp_deg_>1Hz": 0.43,
+   "osc_frek_Hz": 1.22,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 4.007409769394613,
+   "max_alpha_deg": 10.546691316133591
+  },
+  {
+   "name": "Stanley k=0.5",
+   "spec": [
+    "stanley",
+    0.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 10.7,
+   "fps_rata2": 30.0,
+   "lock_%": 97.2,
+   "cte_rms_cm": 5.34,
+   "cte_maks_cm": 12.93,
+   "cte_mean_cm": 1.23,
+   "he_rms_deg": 9.74,
+   "steer_std_deg": 4.9,
+   "steer_maks_deg": 13.73,
+   "osc_amp_deg_>1Hz": 0.61,
+   "osc_frek_Hz": 3.07,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.9787448464845694,
+   "max_alpha_deg": 11.129348511266068
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 24.13,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 4.92,
+   "cte_maks_cm": 12.32,
+   "cte_mean_cm": 1.56,
+   "he_rms_deg": 11.23,
+   "steer_std_deg": 4.71,
+   "steer_maks_deg": 14.95,
+   "osc_amp_deg_>1Hz": 0.26,
+   "osc_frek_Hz": 1.24,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.305682226235027,
+   "max_alpha_deg": 13.515254449996213
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 25.43,
+   "fps_rata2": 30.0,
+   "lock_%": 98.4,
+   "cte_rms_cm": 4.88,
+   "cte_maks_cm": 12.59,
+   "cte_mean_cm": 1.4,
+   "he_rms_deg": 11.36,
+   "steer_std_deg": 4.83,
+   "steer_maks_deg": 14.85,
+   "osc_amp_deg_>1Hz": 0.34,
+   "osc_frek_Hz": 1.34,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.278092851657944,
+   "max_alpha_deg": 13.25498517909953
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 23.83,
+   "fps_rata2": 30.0,
+   "lock_%": 98.5,
+   "cte_rms_cm": 5.04,
+   "cte_maks_cm": 12.93,
+   "cte_mean_cm": 1.29,
+   "he_rms_deg": 11.77,
+   "steer_std_deg": 4.93,
+   "steer_maks_deg": 14.59,
+   "osc_amp_deg_>1Hz": 0.36,
+   "osc_frek_Hz": 1.38,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.3370573035403597,
+   "max_alpha_deg": 13.368321116157574
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 24.2,
+   "fps_rata2": 30.0,
+   "lock_%": 98.5,
+   "cte_rms_cm": 5.03,
+   "cte_maks_cm": 18.38,
+   "cte_mean_cm": 1.46,
+   "he_rms_deg": 11.55,
+   "steer_std_deg": 4.73,
+   "steer_maks_deg": 12.66,
+   "osc_amp_deg_>1Hz": 0.41,
+   "osc_frek_Hz": 1.28,
+   "kak_lulus": false,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.3599498615400734,
+   "max_alpha_deg": 13.480136711786571
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 24.6,
+   "fps_rata2": 30.0,
+   "lock_%": 98.4,
+   "cte_rms_cm": 4.96,
+   "cte_maks_cm": 13.96,
+   "cte_mean_cm": 1.26,
+   "he_rms_deg": 11.47,
+   "steer_std_deg": 4.77,
+   "steer_maks_deg": 14.45,
+   "osc_amp_deg_>1Hz": 0.26,
+   "osc_frek_Hz": 1.22,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.26344257099664,
+   "max_alpha_deg": 13.260955206636808
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 14.57,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 4.59,
+   "cte_maks_cm": 15.67,
+   "cte_mean_cm": 1.13,
+   "he_rms_deg": 11.09,
+   "steer_std_deg": 4.79,
+   "steer_maks_deg": 16.86,
+   "osc_amp_deg_>1Hz": 0.39,
+   "osc_frek_Hz": 2.19,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.0144607992042873,
+   "max_alpha_deg": 13.301253957258321
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 15.03,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 4.84,
+   "cte_maks_cm": 12.22,
+   "cte_mean_cm": 1.12,
+   "he_rms_deg": 11.42,
+   "steer_std_deg": 4.86,
+   "steer_maks_deg": 15.19,
+   "osc_amp_deg_>1Hz": 0.42,
+   "osc_frek_Hz": 1.99,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.169861714098639,
+   "max_alpha_deg": 13.42315425581834
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.77,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 4.73,
+   "cte_maks_cm": 12.34,
+   "cte_mean_cm": 1.21,
+   "he_rms_deg": 11.04,
+   "steer_std_deg": 4.7,
+   "steer_maks_deg": 14.78,
+   "osc_amp_deg_>1Hz": 0.34,
+   "osc_frek_Hz": 1.96,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.087541989934137,
+   "max_alpha_deg": 13.558606446400994
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.47,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 4.74,
+   "cte_maks_cm": 11.84,
+   "cte_mean_cm": 1.24,
+   "he_rms_deg": 11.09,
+   "steer_std_deg": 4.71,
+   "steer_maks_deg": 13.02,
+   "osc_amp_deg_>1Hz": 0.38,
+   "osc_frek_Hz": 2.21,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.111377784869701,
+   "max_alpha_deg": 13.54235452249825
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 14.97,
+   "fps_rata2": 30.0,
+   "lock_%": 98.0,
+   "cte_rms_cm": 4.64,
+   "cte_maks_cm": 15.02,
+   "cte_mean_cm": 1.15,
+   "he_rms_deg": 10.93,
+   "steer_std_deg": 4.67,
+   "steer_maks_deg": 18.62,
+   "osc_amp_deg_>1Hz": 0.38,
+   "osc_frek_Hz": 2.13,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.06991479289378,
+   "max_alpha_deg": 13.600251976086161
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.7,
+   "fps_rata2": 30.0,
+   "lock_%": 96.6,
+   "cte_rms_cm": 4.49,
+   "cte_maks_cm": 14.2,
+   "cte_mean_cm": 1.23,
+   "he_rms_deg": 10.69,
+   "steer_std_deg": 4.77,
+   "steer_maks_deg": 12.91,
+   "osc_amp_deg_>1Hz": 0.27,
+   "osc_frek_Hz": 3.63,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.965741410904436,
+   "max_alpha_deg": 13.755219454783512
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 10.87,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 4.58,
+   "cte_maks_cm": 15.56,
+   "cte_mean_cm": 1.14,
+   "he_rms_deg": 11.13,
+   "steer_std_deg": 4.79,
+   "steer_maks_deg": 14.31,
+   "osc_amp_deg_>1Hz": 0.36,
+   "osc_frek_Hz": 2.66,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.9334996552364725,
+   "max_alpha_deg": 13.85602022859806
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.83,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 4.65,
+   "cte_maks_cm": 13.42,
+   "cte_mean_cm": 1.04,
+   "he_rms_deg": 11.01,
+   "steer_std_deg": 4.77,
+   "steer_maks_deg": 13.19,
+   "osc_amp_deg_>1Hz": 0.41,
+   "osc_frek_Hz": 3.4,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.0618077324794686,
+   "max_alpha_deg": 13.65855762107622
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.63,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 4.71,
+   "cte_maks_cm": 14.78,
+   "cte_mean_cm": 1.01,
+   "he_rms_deg": 11.2,
+   "steer_std_deg": 4.69,
+   "steer_maks_deg": 12.91,
+   "osc_amp_deg_>1Hz": 0.35,
+   "osc_frek_Hz": 1.69,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 3.0012148577206257,
+   "max_alpha_deg": 13.740146736812365
+  },
+  {
+   "name": "Stanley k=0.75",
+   "spec": [
+    "stanley",
+    0.75
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 10.8,
+   "fps_rata2": 30.0,
+   "lock_%": 97.2,
+   "cte_rms_cm": 4.49,
+   "cte_maks_cm": 9.84,
+   "cte_mean_cm": 0.93,
+   "he_rms_deg": 10.66,
+   "steer_std_deg": 4.59,
+   "steer_maks_deg": 12.74,
+   "osc_amp_deg_>1Hz": 0.39,
+   "osc_frek_Hz": 3.32,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.985205721742361,
+   "max_alpha_deg": 13.517745660985346
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 24.23,
+   "fps_rata2": 30.0,
+   "lock_%": 98.8,
+   "cte_rms_cm": 4.46,
+   "cte_maks_cm": 17.19,
+   "cte_mean_cm": 1.48,
+   "he_rms_deg": 12.35,
+   "steer_std_deg": 4.79,
+   "steer_maks_deg": 18.74,
+   "osc_amp_deg_>1Hz": 0.13,
+   "osc_frek_Hz": 1.03,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.5339337816621454,
+   "max_alpha_deg": 16.03341112859248
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 25.43,
+   "fps_rata2": 30.0,
+   "lock_%": 98.8,
+   "cte_rms_cm": 4.3,
+   "cte_maks_cm": 10.55,
+   "cte_mean_cm": 1.14,
+   "he_rms_deg": 12.22,
+   "steer_std_deg": 4.86,
+   "steer_maks_deg": 17.61,
+   "osc_amp_deg_>1Hz": 0.18,
+   "osc_frek_Hz": 3.26,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.492195223426579,
+   "max_alpha_deg": 16.070344653524845
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 25.13,
+   "fps_rata2": 30.0,
+   "lock_%": 98.7,
+   "cte_rms_cm": 4.36,
+   "cte_maks_cm": 10.84,
+   "cte_mean_cm": 0.81,
+   "he_rms_deg": 12.79,
+   "steer_std_deg": 5.09,
+   "steer_maks_deg": 13.51,
+   "osc_amp_deg_>1Hz": 0.15,
+   "osc_frek_Hz": 1.27,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.4775507696445502,
+   "max_alpha_deg": 16.005481961775637
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 24.03,
+   "fps_rata2": 30.0,
+   "lock_%": 98.9,
+   "cte_rms_cm": 4.2,
+   "cte_maks_cm": 12.91,
+   "cte_mean_cm": 1.02,
+   "he_rms_deg": 12.15,
+   "steer_std_deg": 4.92,
+   "steer_maks_deg": 13.06,
+   "osc_amp_deg_>1Hz": 0.15,
+   "osc_frek_Hz": 1.08,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.4508323930322775,
+   "max_alpha_deg": 16.027187007429223
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 24.7,
+   "fps_rata2": 30.0,
+   "lock_%": 98.9,
+   "cte_rms_cm": 4.22,
+   "cte_maks_cm": 11.58,
+   "cte_mean_cm": 0.99,
+   "he_rms_deg": 12.15,
+   "steer_std_deg": 4.87,
+   "steer_maks_deg": 13.5,
+   "osc_amp_deg_>1Hz": 0.17,
+   "osc_frek_Hz": 1.05,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.4633488252149083,
+   "max_alpha_deg": 16.03035290550402
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 14.77,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 4.21,
+   "cte_maks_cm": 10.64,
+   "cte_mean_cm": 0.85,
+   "he_rms_deg": 12.26,
+   "steer_std_deg": 4.86,
+   "steer_maks_deg": 13.21,
+   "osc_amp_deg_>1Hz": 0.2,
+   "osc_frek_Hz": 1.35,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.348860952456229,
+   "max_alpha_deg": 16.105392131321313
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 15.47,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 4.28,
+   "cte_maks_cm": 12.91,
+   "cte_mean_cm": 0.99,
+   "he_rms_deg": 12.33,
+   "steer_std_deg": 4.94,
+   "steer_maks_deg": 13.23,
+   "osc_amp_deg_>1Hz": 0.27,
+   "osc_frek_Hz": 2.0,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.442137278019808,
+   "max_alpha_deg": 16.210424528741644
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.7,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 4.19,
+   "cte_maks_cm": 13.68,
+   "cte_mean_cm": 1.02,
+   "he_rms_deg": 12.34,
+   "steer_std_deg": 4.8,
+   "steer_maks_deg": 16.57,
+   "osc_amp_deg_>1Hz": 0.21,
+   "osc_frek_Hz": 1.9,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.378056290860151,
+   "max_alpha_deg": 16.016886166882756
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.57,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 4.18,
+   "cte_maks_cm": 10.41,
+   "cte_mean_cm": 0.97,
+   "he_rms_deg": 12.18,
+   "steer_std_deg": 4.9,
+   "steer_maks_deg": 14.51,
+   "osc_amp_deg_>1Hz": 0.19,
+   "osc_frek_Hz": 1.58,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.3758516337554223,
+   "max_alpha_deg": 16.14657615253883
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 14.47,
+   "fps_rata2": 30.0,
+   "lock_%": 97.9,
+   "cte_rms_cm": 4.12,
+   "cte_maks_cm": 15.37,
+   "cte_mean_cm": 0.99,
+   "he_rms_deg": 11.69,
+   "steer_std_deg": 4.71,
+   "steer_maks_deg": 13.52,
+   "osc_amp_deg_>1Hz": 0.22,
+   "osc_frek_Hz": 1.66,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.3365994407625648,
+   "max_alpha_deg": 16.26830091631065
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.53,
+   "fps_rata2": 30.0,
+   "lock_%": 96.5,
+   "cte_rms_cm": 3.99,
+   "cte_maks_cm": 11.4,
+   "cte_mean_cm": 1.03,
+   "he_rms_deg": 11.66,
+   "steer_std_deg": 4.97,
+   "steer_maks_deg": 13.43,
+   "osc_amp_deg_>1Hz": 0.22,
+   "osc_frek_Hz": 2.37,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.279386102807056,
+   "max_alpha_deg": 16.31855248305615
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 10.87,
+   "fps_rata2": 30.0,
+   "lock_%": 96.6,
+   "cte_rms_cm": 4.16,
+   "cte_maks_cm": 11.38,
+   "cte_mean_cm": 0.89,
+   "he_rms_deg": 12.13,
+   "steer_std_deg": 4.79,
+   "steer_maks_deg": 13.42,
+   "osc_amp_deg_>1Hz": 0.28,
+   "osc_frek_Hz": 2.66,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.2947933939345657,
+   "max_alpha_deg": 16.218465031982486
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 11.17,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 4.08,
+   "cte_maks_cm": 12.87,
+   "cte_mean_cm": 0.9,
+   "he_rms_deg": 11.84,
+   "steer_std_deg": 4.83,
+   "steer_maks_deg": 13.34,
+   "osc_amp_deg_>1Hz": 0.17,
+   "osc_frek_Hz": 2.95,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.3273314507605147,
+   "max_alpha_deg": 16.267153691751755
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.5,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 4.24,
+   "cte_maks_cm": 15.46,
+   "cte_mean_cm": 0.73,
+   "he_rms_deg": 12.29,
+   "steer_std_deg": 4.84,
+   "steer_maks_deg": 15.47,
+   "osc_amp_deg_>1Hz": 0.2,
+   "osc_frek_Hz": 1.23,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.239893535745494,
+   "max_alpha_deg": 16.338605363590336
+  },
+  {
+   "name": "Stanley k=1.0",
+   "spec": [
+    "stanley",
+    1.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 10.97,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 3.97,
+   "cte_maks_cm": 8.65,
+   "cte_mean_cm": 0.66,
+   "he_rms_deg": 11.74,
+   "steer_std_deg": 4.77,
+   "steer_maks_deg": 17.47,
+   "osc_amp_deg_>1Hz": 0.24,
+   "osc_frek_Hz": 1.09,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.249342466426678,
+   "max_alpha_deg": 16.223690381615214
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 23.93,
+   "fps_rata2": 30.0,
+   "lock_%": 98.5,
+   "cte_rms_cm": 3.94,
+   "cte_maks_cm": 10.78,
+   "cte_mean_cm": 0.93,
+   "he_rms_deg": 13.37,
+   "steer_std_deg": 5.36,
+   "steer_maks_deg": 14.49,
+   "osc_amp_deg_>1Hz": 0.17,
+   "osc_frek_Hz": 3.3,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.9435068923547065,
+   "max_alpha_deg": 18.054943100252014
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 24.37,
+   "fps_rata2": 30.0,
+   "lock_%": 98.5,
+   "cte_rms_cm": 3.8,
+   "cte_maks_cm": 12.51,
+   "cte_mean_cm": 0.85,
+   "he_rms_deg": 13.03,
+   "steer_std_deg": 5.38,
+   "steer_maks_deg": 14.32,
+   "osc_amp_deg_>1Hz": 0.17,
+   "osc_frek_Hz": 1.43,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.9377786043467151,
+   "max_alpha_deg": 18.215062970677963
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 24.47,
+   "fps_rata2": 30.0,
+   "lock_%": 98.4,
+   "cte_rms_cm": 3.93,
+   "cte_maks_cm": 12.07,
+   "cte_mean_cm": 0.82,
+   "he_rms_deg": 13.2,
+   "steer_std_deg": 5.18,
+   "steer_maks_deg": 14.35,
+   "osc_amp_deg_>1Hz": 0.24,
+   "osc_frek_Hz": 1.27,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.9293560566695689,
+   "max_alpha_deg": 18.30991609381873
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 24.5,
+   "fps_rata2": 30.0,
+   "lock_%": 98.5,
+   "cte_rms_cm": 3.83,
+   "cte_maks_cm": 11.33,
+   "cte_mean_cm": 0.85,
+   "he_rms_deg": 12.82,
+   "steer_std_deg": 5.13,
+   "steer_maks_deg": 14.29,
+   "osc_amp_deg_>1Hz": 0.14,
+   "osc_frek_Hz": 1.1,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.9207911917851834,
+   "max_alpha_deg": 18.147964181564184
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 24.87,
+   "fps_rata2": 30.0,
+   "lock_%": 98.3,
+   "cte_rms_cm": 3.92,
+   "cte_maks_cm": 13.56,
+   "cte_mean_cm": 0.86,
+   "he_rms_deg": 13.31,
+   "steer_std_deg": 5.3,
+   "steer_maks_deg": 14.51,
+   "osc_amp_deg_>1Hz": 0.18,
+   "osc_frek_Hz": 3.41,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.9109928274160612,
+   "max_alpha_deg": 18.24397519231175
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 14.63,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 3.92,
+   "cte_maks_cm": 12.15,
+   "cte_mean_cm": 1.01,
+   "he_rms_deg": 13.07,
+   "steer_std_deg": 5.03,
+   "steer_maks_deg": 15.06,
+   "osc_amp_deg_>1Hz": 0.24,
+   "osc_frek_Hz": 1.98,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.8882497235708733,
+   "max_alpha_deg": 18.371314263213403
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 15.3,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 3.83,
+   "cte_maks_cm": 13.99,
+   "cte_mean_cm": 0.76,
+   "he_rms_deg": 12.98,
+   "steer_std_deg": 5.21,
+   "steer_maks_deg": 14.4,
+   "osc_amp_deg_>1Hz": 0.2,
+   "osc_frek_Hz": 1.96,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.8684085972657478,
+   "max_alpha_deg": 18.27412402839186
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.47,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 3.87,
+   "cte_maks_cm": 11.75,
+   "cte_mean_cm": 0.89,
+   "he_rms_deg": 13.13,
+   "steer_std_deg": 5.19,
+   "steer_maks_deg": 14.32,
+   "osc_amp_deg_>1Hz": 0.21,
+   "osc_frek_Hz": 1.03,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.834401953601643,
+   "max_alpha_deg": 18.216970878418724
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.9,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 3.77,
+   "cte_maks_cm": 12.14,
+   "cte_mean_cm": 0.77,
+   "he_rms_deg": 12.96,
+   "steer_std_deg": 5.21,
+   "steer_maks_deg": 19.48,
+   "osc_amp_deg_>1Hz": 0.17,
+   "osc_frek_Hz": 2.01,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.836500358697322,
+   "max_alpha_deg": 18.209880536202917
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 14.63,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 3.8,
+   "cte_maks_cm": 12.31,
+   "cte_mean_cm": 0.91,
+   "he_rms_deg": 12.87,
+   "steer_std_deg": 5.15,
+   "steer_maks_deg": 14.33,
+   "osc_amp_deg_>1Hz": 0.13,
+   "osc_frek_Hz": 1.57,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.865184807486961,
+   "max_alpha_deg": 18.22144664625152
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.53,
+   "fps_rata2": 30.0,
+   "lock_%": 96.2,
+   "cte_rms_cm": 3.68,
+   "cte_maks_cm": 10.72,
+   "cte_mean_cm": 0.97,
+   "he_rms_deg": 12.53,
+   "steer_std_deg": 5.12,
+   "steer_maks_deg": 14.68,
+   "osc_amp_deg_>1Hz": 0.19,
+   "osc_frek_Hz": 13.15,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.750762120260157,
+   "max_alpha_deg": 18.47158157712057
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 10.93,
+   "fps_rata2": 30.0,
+   "lock_%": 96.4,
+   "cte_rms_cm": 3.66,
+   "cte_maks_cm": 10.46,
+   "cte_mean_cm": 0.77,
+   "he_rms_deg": 12.41,
+   "steer_std_deg": 5.06,
+   "steer_maks_deg": 14.57,
+   "osc_amp_deg_>1Hz": 0.26,
+   "osc_frek_Hz": 1.19,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.7746037228608889,
+   "max_alpha_deg": 18.390870331541755
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.93,
+   "fps_rata2": 30.0,
+   "lock_%": 97.0,
+   "cte_rms_cm": 3.8,
+   "cte_maks_cm": 12.51,
+   "cte_mean_cm": 0.82,
+   "he_rms_deg": 12.98,
+   "steer_std_deg": 5.08,
+   "steer_maks_deg": 14.53,
+   "osc_amp_deg_>1Hz": 0.17,
+   "osc_frek_Hz": 3.1,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.7983989387733077,
+   "max_alpha_deg": 18.39598934639198
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.63,
+   "fps_rata2": 30.0,
+   "lock_%": 97.2,
+   "cte_rms_cm": 3.71,
+   "cte_maks_cm": 9.85,
+   "cte_mean_cm": 0.71,
+   "he_rms_deg": 12.61,
+   "steer_std_deg": 5.07,
+   "steer_maks_deg": 14.72,
+   "osc_amp_deg_>1Hz": 0.18,
+   "osc_frek_Hz": 3.56,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.7682353304710983,
+   "max_alpha_deg": 18.317056193376466
+  },
+  {
+   "name": "Stanley k=1.25",
+   "spec": [
+    "stanley",
+    1.25
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 10.7,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 3.63,
+   "cte_maks_cm": 10.14,
+   "cte_mean_cm": 0.75,
+   "he_rms_deg": 12.52,
+   "steer_std_deg": 5.13,
+   "steer_maks_deg": 14.66,
+   "osc_amp_deg_>1Hz": 0.18,
+   "osc_frek_Hz": 1.49,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.7883874140870442,
+   "max_alpha_deg": 18.47134320182998
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 25.03,
+   "fps_rata2": 30.0,
+   "lock_%": 98.4,
+   "cte_rms_cm": 3.75,
+   "cte_maks_cm": 12.9,
+   "cte_mean_cm": 0.94,
+   "he_rms_deg": 14.18,
+   "steer_std_deg": 5.56,
+   "steer_maks_deg": 17.07,
+   "osc_amp_deg_>1Hz": 0.36,
+   "osc_frek_Hz": 1.2,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.5527382800321363,
+   "max_alpha_deg": 19.812011557449033
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 25.27,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 3.62,
+   "cte_maks_cm": 14.95,
+   "cte_mean_cm": 0.61,
+   "he_rms_deg": 13.93,
+   "steer_std_deg": 5.65,
+   "steer_maks_deg": 16.68,
+   "osc_amp_deg_>1Hz": 0.29,
+   "osc_frek_Hz": 1.07,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.437013852815242,
+   "max_alpha_deg": 19.86359000535811
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 24.47,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 3.62,
+   "cte_maks_cm": 14.15,
+   "cte_mean_cm": 0.59,
+   "he_rms_deg": 13.96,
+   "steer_std_deg": 5.68,
+   "steer_maks_deg": 18.95,
+   "osc_amp_deg_>1Hz": 0.3,
+   "osc_frek_Hz": 1.47,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.466093769780839,
+   "max_alpha_deg": 19.723653380702512
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 24.97,
+   "fps_rata2": 30.0,
+   "lock_%": 98.5,
+   "cte_rms_cm": 3.54,
+   "cte_maks_cm": 9.89,
+   "cte_mean_cm": 0.75,
+   "he_rms_deg": 13.53,
+   "steer_std_deg": 5.52,
+   "steer_maks_deg": 18.72,
+   "osc_amp_deg_>1Hz": 0.3,
+   "osc_frek_Hz": 1.28,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.5163888882063665,
+   "max_alpha_deg": 20.083306884986726
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 25.17,
+   "fps_rata2": 30.0,
+   "lock_%": 98.3,
+   "cte_rms_cm": 3.66,
+   "cte_maks_cm": 14.63,
+   "cte_mean_cm": 0.85,
+   "he_rms_deg": 13.97,
+   "steer_std_deg": 5.74,
+   "steer_maks_deg": 15.69,
+   "osc_amp_deg_>1Hz": 0.34,
+   "osc_frek_Hz": 1.15,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.5266564819314714,
+   "max_alpha_deg": 19.985118625071216
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 15.13,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 3.57,
+   "cte_maks_cm": 11.42,
+   "cte_mean_cm": 0.83,
+   "he_rms_deg": 13.68,
+   "steer_std_deg": 5.53,
+   "steer_maks_deg": 15.69,
+   "osc_amp_deg_>1Hz": 0.37,
+   "osc_frek_Hz": 2.04,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4563879040889678,
+   "max_alpha_deg": 19.95429791555842
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 14.97,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 3.43,
+   "cte_maks_cm": 14.88,
+   "cte_mean_cm": 0.65,
+   "he_rms_deg": 13.31,
+   "steer_std_deg": 5.54,
+   "steer_maks_deg": 15.72,
+   "osc_amp_deg_>1Hz": 0.28,
+   "osc_frek_Hz": 2.13,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.446438274908131,
+   "max_alpha_deg": 20.038057057901415
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 15.13,
+   "fps_rata2": 30.0,
+   "lock_%": 98.0,
+   "cte_rms_cm": 3.48,
+   "cte_maks_cm": 8.44,
+   "cte_mean_cm": 0.85,
+   "he_rms_deg": 13.36,
+   "steer_std_deg": 5.68,
+   "steer_maks_deg": 15.89,
+   "osc_amp_deg_>1Hz": 0.3,
+   "osc_frek_Hz": 1.78,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4338653469151303,
+   "max_alpha_deg": 20.05991893772755
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 15.03,
+   "fps_rata2": 30.0,
+   "lock_%": 98.0,
+   "cte_rms_cm": 3.54,
+   "cte_maks_cm": 11.47,
+   "cte_mean_cm": 0.73,
+   "he_rms_deg": 13.58,
+   "steer_std_deg": 5.56,
+   "steer_maks_deg": 15.78,
+   "osc_amp_deg_>1Hz": 0.35,
+   "osc_frek_Hz": 2.32,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4345534364109056,
+   "max_alpha_deg": 19.94605903609484
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 14.7,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 3.35,
+   "cte_maks_cm": 8.16,
+   "cte_mean_cm": 0.79,
+   "he_rms_deg": 12.98,
+   "steer_std_deg": 5.54,
+   "steer_maks_deg": 15.77,
+   "osc_amp_deg_>1Hz": 0.31,
+   "osc_frek_Hz": 2.24,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4570250149746997,
+   "max_alpha_deg": 20.0474959006645
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.93,
+   "fps_rata2": 30.0,
+   "lock_%": 97.0,
+   "cte_rms_cm": 3.54,
+   "cte_maks_cm": 12.03,
+   "cte_mean_cm": 0.7,
+   "he_rms_deg": 13.72,
+   "steer_std_deg": 5.44,
+   "steer_maks_deg": 19.19,
+   "osc_amp_deg_>1Hz": 0.32,
+   "osc_frek_Hz": 3.19,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4205767037725108,
+   "max_alpha_deg": 20.36702064783119
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 10.5,
+   "fps_rata2": 30.0,
+   "lock_%": 96.8,
+   "cte_rms_cm": 3.36,
+   "cte_maks_cm": 9.99,
+   "cte_mean_cm": 0.74,
+   "he_rms_deg": 13.21,
+   "steer_std_deg": 5.53,
+   "steer_maks_deg": 17.25,
+   "osc_amp_deg_>1Hz": 0.25,
+   "osc_frek_Hz": 2.37,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.3830506810932583,
+   "max_alpha_deg": 20.24449188825793
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.63,
+   "fps_rata2": 30.0,
+   "lock_%": 96.6,
+   "cte_rms_cm": 3.35,
+   "cte_maks_cm": 7.7,
+   "cte_mean_cm": 0.63,
+   "he_rms_deg": 13.12,
+   "steer_std_deg": 5.52,
+   "steer_maks_deg": 17.39,
+   "osc_amp_deg_>1Hz": 0.34,
+   "osc_frek_Hz": 1.22,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4203202428556172,
+   "max_alpha_deg": 20.21210085994774
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.63,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 3.36,
+   "cte_maks_cm": 11.31,
+   "cte_mean_cm": 0.72,
+   "he_rms_deg": 13.01,
+   "steer_std_deg": 5.53,
+   "steer_maks_deg": 16.03,
+   "osc_amp_deg_>1Hz": 0.45,
+   "osc_frek_Hz": 3.0,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4118048763845774,
+   "max_alpha_deg": 20.23570256995208
+  },
+  {
+   "name": "Stanley k=1.5",
+   "spec": [
+    "stanley",
+    1.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 10.93,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 3.31,
+   "cte_maks_cm": 8.05,
+   "cte_mean_cm": 0.74,
+   "he_rms_deg": 13.12,
+   "steer_std_deg": 5.58,
+   "steer_maks_deg": 16.03,
+   "osc_amp_deg_>1Hz": 0.31,
+   "osc_frek_Hz": 3.1,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.4225255310551033,
+   "max_alpha_deg": 20.23262316664538
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 26.07,
+   "fps_rata2": 30.0,
+   "lock_%": 99.0,
+   "cte_rms_cm": 3.27,
+   "cte_maks_cm": 11.9,
+   "cte_mean_cm": 0.84,
+   "he_rms_deg": 15.21,
+   "steer_std_deg": 6.34,
+   "steer_maks_deg": 20.87,
+   "osc_amp_deg_>1Hz": 0.45,
+   "osc_frek_Hz": 1.11,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.0126069728044407,
+   "max_alpha_deg": 22.51043323542503
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 25.33,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 3.09,
+   "cte_maks_cm": 12.58,
+   "cte_mean_cm": 0.65,
+   "he_rms_deg": 14.41,
+   "steer_std_deg": 6.48,
+   "steer_maks_deg": 19.46,
+   "osc_amp_deg_>1Hz": 0.7,
+   "osc_frek_Hz": 1.38,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9989105759304158,
+   "max_alpha_deg": 22.349679184096
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 25.13,
+   "fps_rata2": 30.0,
+   "lock_%": 98.3,
+   "cte_rms_cm": 3.2,
+   "cte_maks_cm": 10.11,
+   "cte_mean_cm": 0.71,
+   "he_rms_deg": 14.72,
+   "steer_std_deg": 6.43,
+   "steer_maks_deg": 21.47,
+   "osc_amp_deg_>1Hz": 0.65,
+   "osc_frek_Hz": 1.15,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9658208160205888,
+   "max_alpha_deg": 22.524478705353467
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 25.33,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 3.18,
+   "cte_maks_cm": 11.02,
+   "cte_mean_cm": 0.94,
+   "he_rms_deg": 14.57,
+   "steer_std_deg": 6.64,
+   "steer_maks_deg": 23.44,
+   "osc_amp_deg_>1Hz": 0.55,
+   "osc_frek_Hz": 1.22,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.0027816209471618,
+   "max_alpha_deg": 22.638942620861684
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 26.83,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 3.13,
+   "cte_maks_cm": 9.57,
+   "cte_mean_cm": 0.68,
+   "he_rms_deg": 14.76,
+   "steer_std_deg": 6.41,
+   "steer_maks_deg": 19.1,
+   "osc_amp_deg_>1Hz": 0.56,
+   "osc_frek_Hz": 1.12,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9996863089902889,
+   "max_alpha_deg": 22.376318227614888
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 14.83,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 3.15,
+   "cte_maks_cm": 13.72,
+   "cte_mean_cm": 0.88,
+   "he_rms_deg": 14.57,
+   "steer_std_deg": 6.51,
+   "steer_maks_deg": 21.78,
+   "osc_amp_deg_>1Hz": 0.75,
+   "osc_frek_Hz": 2.35,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9782633135611186,
+   "max_alpha_deg": 22.484654770297315
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 15.03,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 2.95,
+   "cte_maks_cm": 7.64,
+   "cte_mean_cm": 0.61,
+   "he_rms_deg": 14.29,
+   "steer_std_deg": 6.4,
+   "steer_maks_deg": 18.85,
+   "osc_amp_deg_>1Hz": 0.66,
+   "osc_frek_Hz": 2.26,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9593136514157394,
+   "max_alpha_deg": 22.416568745819784
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.73,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 2.98,
+   "cte_maks_cm": 10.95,
+   "cte_mean_cm": 0.73,
+   "he_rms_deg": 14.1,
+   "steer_std_deg": 6.33,
+   "steer_maks_deg": 21.68,
+   "osc_amp_deg_>1Hz": 0.71,
+   "osc_frek_Hz": 2.17,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9969686564316157,
+   "max_alpha_deg": 22.61373102024857
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.9,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 3.02,
+   "cte_maks_cm": 9.31,
+   "cte_mean_cm": 0.58,
+   "he_rms_deg": 14.52,
+   "steer_std_deg": 6.39,
+   "steer_maks_deg": 19.47,
+   "osc_amp_deg_>1Hz": 0.46,
+   "osc_frek_Hz": 2.41,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9737127074899014,
+   "max_alpha_deg": 22.69983907667216
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 15.4,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 3.04,
+   "cte_maks_cm": 10.16,
+   "cte_mean_cm": 0.76,
+   "he_rms_deg": 14.18,
+   "steer_std_deg": 6.38,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.83,
+   "osc_frek_Hz": 2.07,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.00072832590856,
+   "max_alpha_deg": 22.665641924980303
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 11.07,
+   "fps_rata2": 30.0,
+   "lock_%": 96.4,
+   "cte_rms_cm": 2.96,
+   "cte_maks_cm": 12.25,
+   "cte_mean_cm": 0.63,
+   "he_rms_deg": 14.24,
+   "steer_std_deg": 6.37,
+   "steer_maks_deg": 19.06,
+   "osc_amp_deg_>1Hz": 0.76,
+   "osc_frek_Hz": 3.42,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9421852835584011,
+   "max_alpha_deg": 22.94206478819405
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 11.0,
+   "fps_rata2": 30.0,
+   "lock_%": 97.3,
+   "cte_rms_cm": 2.91,
+   "cte_maks_cm": 10.88,
+   "cte_mean_cm": 0.68,
+   "he_rms_deg": 13.93,
+   "steer_std_deg": 6.34,
+   "steer_maks_deg": 23.52,
+   "osc_amp_deg_>1Hz": 0.67,
+   "osc_frek_Hz": 1.63,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.960947861646386,
+   "max_alpha_deg": 22.821056838146344
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.77,
+   "fps_rata2": 30.0,
+   "lock_%": 97.5,
+   "cte_rms_cm": 2.88,
+   "cte_maks_cm": 8.54,
+   "cte_mean_cm": 0.48,
+   "he_rms_deg": 13.85,
+   "steer_std_deg": 6.28,
+   "steer_maks_deg": 19.62,
+   "osc_amp_deg_>1Hz": 0.59,
+   "osc_frek_Hz": 3.52,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9581698390225617,
+   "max_alpha_deg": 22.563432154042218
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.7,
+   "fps_rata2": 30.0,
+   "lock_%": 97.2,
+   "cte_rms_cm": 2.87,
+   "cte_maks_cm": 7.31,
+   "cte_mean_cm": 0.59,
+   "he_rms_deg": 13.48,
+   "steer_std_deg": 6.2,
+   "steer_maks_deg": 20.76,
+   "osc_amp_deg_>1Hz": 0.73,
+   "osc_frek_Hz": 3.63,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.9489251909986387,
+   "max_alpha_deg": 22.500281534028648
+  },
+  {
+   "name": "Stanley k=2.0",
+   "spec": [
+    "stanley",
+    2.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 11.03,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 2.93,
+   "cte_maks_cm": 10.06,
+   "cte_mean_cm": 0.55,
+   "he_rms_deg": 14.07,
+   "steer_std_deg": 6.52,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.93,
+   "osc_frek_Hz": 3.16,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.962771993435811,
+   "max_alpha_deg": 22.75240086059687
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 25.5,
+   "fps_rata2": 30.0,
+   "lock_%": 98.8,
+   "cte_rms_cm": 2.76,
+   "cte_maks_cm": 10.1,
+   "cte_mean_cm": 0.69,
+   "he_rms_deg": 15.27,
+   "steer_std_deg": 7.47,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.91,
+   "osc_frek_Hz": 1.25,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8096399428759855,
+   "max_alpha_deg": 24.21894690566951
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 25.9,
+   "fps_rata2": 30.0,
+   "lock_%": 98.7,
+   "cte_rms_cm": 2.75,
+   "cte_maks_cm": 12.3,
+   "cte_mean_cm": 0.6,
+   "he_rms_deg": 15.37,
+   "steer_std_deg": 7.11,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.97,
+   "osc_frek_Hz": 1.2,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8001879272178594,
+   "max_alpha_deg": 24.16269637173955
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 24.5,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 2.75,
+   "cte_maks_cm": 11.72,
+   "cte_mean_cm": 0.56,
+   "he_rms_deg": 15.41,
+   "steer_std_deg": 7.35,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.01,
+   "osc_frek_Hz": 1.3,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.7860717666720409,
+   "max_alpha_deg": 23.8473603596311
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 25.17,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 2.76,
+   "cte_maks_cm": 11.34,
+   "cte_mean_cm": 0.69,
+   "he_rms_deg": 15.12,
+   "steer_std_deg": 7.25,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.05,
+   "osc_frek_Hz": 1.23,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.7947825834282343,
+   "max_alpha_deg": 24.10144955699904
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 25.67,
+   "fps_rata2": 30.0,
+   "lock_%": 98.7,
+   "cte_rms_cm": 2.86,
+   "cte_maks_cm": 10.0,
+   "cte_mean_cm": 0.63,
+   "he_rms_deg": 15.13,
+   "steer_std_deg": 7.34,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.96,
+   "osc_frek_Hz": 1.09,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8072123330938602,
+   "max_alpha_deg": 24.22988742753485
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 14.77,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 2.76,
+   "cte_maks_cm": 9.89,
+   "cte_mean_cm": 0.56,
+   "he_rms_deg": 15.03,
+   "steer_std_deg": 6.96,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.8,
+   "osc_frek_Hz": 2.09,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.794763888417161,
+   "max_alpha_deg": 24.172053670233332
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 15.2,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 2.65,
+   "cte_maks_cm": 8.73,
+   "cte_mean_cm": 0.55,
+   "he_rms_deg": 14.86,
+   "steer_std_deg": 7.2,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.02,
+   "osc_frek_Hz": 2.43,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.781272190288759,
+   "max_alpha_deg": 24.539538639632937
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.33,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 2.66,
+   "cte_maks_cm": 8.6,
+   "cte_mean_cm": 0.64,
+   "he_rms_deg": 14.83,
+   "steer_std_deg": 6.91,
+   "steer_maks_deg": 22.87,
+   "osc_amp_deg_>1Hz": 1.02,
+   "osc_frek_Hz": 2.3,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.793172179154956,
+   "max_alpha_deg": 24.34848793008581
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.73,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 2.67,
+   "cte_maks_cm": 8.95,
+   "cte_mean_cm": 0.52,
+   "he_rms_deg": 14.74,
+   "steer_std_deg": 7.33,
+   "steer_maks_deg": 22.47,
+   "osc_amp_deg_>1Hz": 1.07,
+   "osc_frek_Hz": 2.44,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8068476165245423,
+   "max_alpha_deg": 24.747807849041248
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 15.33,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 2.6,
+   "cte_maks_cm": 8.71,
+   "cte_mean_cm": 0.6,
+   "he_rms_deg": 14.21,
+   "steer_std_deg": 6.95,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.23,
+   "osc_frek_Hz": 2.15,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.796131141004388,
+   "max_alpha_deg": 24.523364126083816
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.87,
+   "fps_rata2": 30.0,
+   "lock_%": 96.6,
+   "cte_rms_cm": 2.6,
+   "cte_maks_cm": 8.63,
+   "cte_mean_cm": 0.58,
+   "he_rms_deg": 14.39,
+   "steer_std_deg": 7.14,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.33,
+   "osc_frek_Hz": 3.39,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8486644981684505,
+   "max_alpha_deg": 24.48547550990208
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 10.87,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 2.6,
+   "cte_maks_cm": 9.95,
+   "cte_mean_cm": 0.48,
+   "he_rms_deg": 14.49,
+   "steer_std_deg": 6.84,
+   "steer_maks_deg": 22.59,
+   "osc_amp_deg_>1Hz": 1.0,
+   "osc_frek_Hz": 3.12,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8106371898474298,
+   "max_alpha_deg": 24.809668902998773
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.9,
+   "fps_rata2": 30.0,
+   "lock_%": 97.3,
+   "cte_rms_cm": 2.58,
+   "cte_maks_cm": 8.46,
+   "cte_mean_cm": 0.52,
+   "he_rms_deg": 14.38,
+   "steer_std_deg": 7.18,
+   "steer_maks_deg": 23.06,
+   "osc_amp_deg_>1Hz": 1.27,
+   "osc_frek_Hz": 3.38,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8508239589129295,
+   "max_alpha_deg": 24.90593154634781
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 11.03,
+   "fps_rata2": 30.0,
+   "lock_%": 96.7,
+   "cte_rms_cm": 2.62,
+   "cte_maks_cm": 8.68,
+   "cte_mean_cm": 0.47,
+   "he_rms_deg": 14.54,
+   "steer_std_deg": 7.12,
+   "steer_maks_deg": 22.5,
+   "osc_amp_deg_>1Hz": 1.07,
+   "osc_frek_Hz": 3.25,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8268757510189103,
+   "max_alpha_deg": 24.64928868319027
+  },
+  {
+   "name": "Stanley k=2.5",
+   "spec": [
+    "stanley",
+    2.5
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 11.13,
+   "fps_rata2": 30.0,
+   "lock_%": 97.3,
+   "cte_rms_cm": 2.53,
+   "cte_maks_cm": 7.35,
+   "cte_mean_cm": 0.49,
+   "he_rms_deg": 14.35,
+   "steer_std_deg": 7.06,
+   "steer_maks_deg": 22.88,
+   "osc_amp_deg_>1Hz": 1.04,
+   "osc_frek_Hz": 3.31,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.808015844906054,
+   "max_alpha_deg": 24.847427606278668
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 25.33,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 2.51,
+   "cte_maks_cm": 8.81,
+   "cte_mean_cm": 0.72,
+   "he_rms_deg": 15.52,
+   "steer_std_deg": 7.94,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.59,
+   "osc_frek_Hz": 1.18,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8369416258934481,
+   "max_alpha_deg": 26.417042004716333
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 26.53,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 2.51,
+   "cte_maks_cm": 8.87,
+   "cte_mean_cm": 0.6,
+   "he_rms_deg": 15.58,
+   "steer_std_deg": 7.87,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.2,
+   "osc_frek_Hz": 1.17,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8346606281412178,
+   "max_alpha_deg": 25.983086535246265
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 24.87,
+   "fps_rata2": 30.0,
+   "lock_%": 98.3,
+   "cte_rms_cm": 2.45,
+   "cte_maks_cm": 9.84,
+   "cte_mean_cm": 0.47,
+   "he_rms_deg": 15.62,
+   "steer_std_deg": 7.75,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.22,
+   "osc_frek_Hz": 1.33,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8396718153495719,
+   "max_alpha_deg": 26.08783199753316
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 25.23,
+   "fps_rata2": 30.0,
+   "lock_%": 98.7,
+   "cte_rms_cm": 2.49,
+   "cte_maks_cm": 11.86,
+   "cte_mean_cm": 0.71,
+   "he_rms_deg": 15.61,
+   "steer_std_deg": 8.0,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.15,
+   "osc_frek_Hz": 1.23,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.7866397816955498,
+   "max_alpha_deg": 25.624541352091942
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.11,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 25.83,
+   "fps_rata2": 30.0,
+   "lock_%": 98.8,
+   "cte_rms_cm": 2.46,
+   "cte_maks_cm": 10.93,
+   "cte_mean_cm": 0.35,
+   "he_rms_deg": 15.59,
+   "steer_std_deg": 7.77,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 0.96,
+   "osc_frek_Hz": 1.04,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8475704092905032,
+   "max_alpha_deg": 25.52120466164915
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 14.67,
+   "fps_rata2": 30.0,
+   "lock_%": 97.7,
+   "cte_rms_cm": 2.51,
+   "cte_maks_cm": 11.4,
+   "cte_mean_cm": 0.62,
+   "he_rms_deg": 15.37,
+   "steer_std_deg": 7.72,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.36,
+   "osc_frek_Hz": 2.11,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8512540392818697,
+   "max_alpha_deg": 26.53984996232703
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 14.97,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 2.43,
+   "cte_maks_cm": 9.85,
+   "cte_mean_cm": 0.54,
+   "he_rms_deg": 15.22,
+   "steer_std_deg": 7.76,
+   "steer_maks_deg": 24.84,
+   "osc_amp_deg_>1Hz": 1.42,
+   "osc_frek_Hz": 2.33,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8754149867502812,
+   "max_alpha_deg": 26.177249096742663
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 14.83,
+   "fps_rata2": 30.0,
+   "lock_%": 98.0,
+   "cte_rms_cm": 2.38,
+   "cte_maks_cm": 8.53,
+   "cte_mean_cm": 0.58,
+   "he_rms_deg": 15.36,
+   "steer_std_deg": 7.91,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.35,
+   "osc_frek_Hz": 2.29,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8709103207688647,
+   "max_alpha_deg": 26.130016630038607
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 14.6,
+   "fps_rata2": 30.0,
+   "lock_%": 98.2,
+   "cte_rms_cm": 2.45,
+   "cte_maks_cm": 10.02,
+   "cte_mean_cm": 0.49,
+   "he_rms_deg": 15.34,
+   "steer_std_deg": 7.53,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.35,
+   "osc_frek_Hz": 2.19,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8761937671671012,
+   "max_alpha_deg": 27.42047450289356
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.2,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 14.83,
+   "fps_rata2": 30.0,
+   "lock_%": 97.8,
+   "cte_rms_cm": 2.47,
+   "cte_maks_cm": 9.01,
+   "cte_mean_cm": 0.49,
+   "he_rms_deg": 15.2,
+   "steer_std_deg": 7.41,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.51,
+   "osc_frek_Hz": 2.22,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8318465475812555,
+   "max_alpha_deg": 25.873533758328264
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 0,
+   "durasi_s": 10.93,
+   "fps_rata2": 30.0,
+   "lock_%": 97.0,
+   "cte_rms_cm": 2.44,
+   "cte_maks_cm": 10.2,
+   "cte_mean_cm": 0.6,
+   "he_rms_deg": 15.14,
+   "steer_std_deg": 7.6,
+   "steer_maks_deg": 24.52,
+   "osc_amp_deg_>1Hz": 1.38,
+   "osc_frek_Hz": 3.47,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8492627053715011,
+   "max_alpha_deg": 26.837721444209222
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 1,
+   "durasi_s": 10.83,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 2.41,
+   "cte_maks_cm": 9.93,
+   "cte_mean_cm": 0.48,
+   "he_rms_deg": 14.76,
+   "steer_std_deg": 7.75,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.33,
+   "osc_frek_Hz": 3.87,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8890652229250728,
+   "max_alpha_deg": 26.539180211016415
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 2,
+   "durasi_s": 10.77,
+   "fps_rata2": 30.0,
+   "lock_%": 96.9,
+   "cte_rms_cm": 2.49,
+   "cte_maks_cm": 10.62,
+   "cte_mean_cm": 0.52,
+   "he_rms_deg": 15.68,
+   "steer_std_deg": 7.76,
+   "steer_maks_deg": 25.0,
+   "osc_amp_deg_>1Hz": 1.25,
+   "osc_frek_Hz": 3.33,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8861433048752905,
+   "max_alpha_deg": 27.424046815922953
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 3,
+   "durasi_s": 10.87,
+   "fps_rata2": 30.0,
+   "lock_%": 97.6,
+   "cte_rms_cm": 2.32,
+   "cte_maks_cm": 10.43,
+   "cte_mean_cm": 0.47,
+   "he_rms_deg": 14.6,
+   "steer_std_deg": 7.4,
+   "steer_maks_deg": 24.68,
+   "osc_amp_deg_>1Hz": 1.09,
+   "osc_frek_Hz": 3.39,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8657254289430479,
+   "max_alpha_deg": 26.674341483467487
+  },
+  {
+   "name": "Stanley k=3.0",
+   "spec": [
+    "stanley",
+    3.0
+   ],
+   "v": 0.3,
+   "noise": true,
+   "seed": 4,
+   "durasi_s": 10.77,
+   "fps_rata2": 30.0,
+   "lock_%": 97.2,
+   "cte_rms_cm": 2.31,
+   "cte_maks_cm": 8.57,
+   "cte_mean_cm": 0.37,
+   "he_rms_deg": 14.94,
+   "steer_std_deg": 7.52,
+   "steer_maks_deg": 24.04,
+   "osc_amp_deg_>1Hz": 1.09,
+   "osc_frek_Hz": 3.33,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 0.8633410804175108,
+   "max_alpha_deg": 27.157842693149345
+  }
+ ]
+}

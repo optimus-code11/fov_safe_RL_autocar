@@ -1,0 +1,15 @@
+ke    0.250: return    63.67  pelanggaran FOV/episode  26.82
+ke    0.500: return    74.94  pelanggaran FOV/episode  22.82
+ke    0.750: return    84.36  pelanggaran FOV/episode  19.05
+ke    1.000: return    93.97  pelanggaran FOV/episode  15.45
+ke    1.500: return   105.48  pelanggaran FOV/episode  11.65
+ke    2.000: return   112.91  pelanggaran FOV/episode   9.10
+ke    3.000: return   121.65  pelanggaran FOV/episode   6.80
+ke    4.000: return   126.32  pelanggaran FOV/episode   5.67
+ke    6.000: return   130.56  pelanggaran FOV/episode   4.67
+ke    8.000: return   131.78  pelanggaran FOV/episode   4.35
+ke   12.000: return   132.29  pelanggaran FOV/episode   3.73
+ke   16.000: return   128.80  pelanggaran FOV/episode   3.90
+ke   22.683: return    59.89  pelanggaran FOV/episode  17.30
+
+ke_best = 12.0  |  ke_safe = 12.0 (pelanggaran 3.73/episode)

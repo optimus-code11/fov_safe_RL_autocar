@@ -1,0 +1,59 @@
+# Deploy PPO-Lagrangian ke Raspberry Pi (`--controller rl`)
+
+Isi folder ini (kode Pi asli di `data/real/pi_code/` **tidak diubah**):
+
+| File | Isi |
+|---|---|
+| `rl_steer.py` | `RLSteer`: forward MLP numpy (tanpa torch), observasi dari `lane_obs.py`, keluaran δ [rad] |
+| `lane_obs.py` | Salinan **identik** `../lane_obs.py` (pembentuk observasi yang sama dengan simulator). Disalin ulang otomatis oleh `tools/export_policy_npz.py` |
+| `models/policy_car.npz` | Bobot policy (dari `tools/export_policy_npz.py`) |
+| `stanley_field.py` | `stanley_field.py` Pi + opsi `--controller rl` (default tetap Stanley) |
+| `stanley_field_rl.patch` | Patch yang sama untuk diterapkan ke `stanley_field.py` di Pi |
+
+## Pasang di Pi
+
+```bash
+# di laptop (folder fov_safe_rl): ekspor policy terpilih
+python tools/export_policy_npz.py --ckpt runs/<run terpilih>/best.pt --out deploy/models/policy_car.npz
+python tests/test_deploy.py --ckpt runs/<run terpilih>/best.pt      # wajib lolos: |δ deploy − δ sim| < 1e-6
+scp deploy/rl_steer.py deploy/lane_obs.py pi@<ip>:~/stanley_field/
+scp deploy/models/policy_car.npz pi@<ip>:~/stanley_field/models/
+# di Pi (folder stanley_field): terapkan patch ATAU pakai deploy/stanley_field.py sebagai file terpisah
+cd ~/stanley_field && patch -p1 --dry-run < stanley_field_rl.patch && patch -p1 < stanley_field_rl.patch
+```
+
+Tidak perlu torch di Pi. Yang dibutuhkan hanya numpy (sudah ada).
+
+## Menjalankan
+
+```bash
+python3 stanley_field.py --controller rl --dry-run                 # cek arah setir di layar dulu (motor mati)
+python3 stanley_field.py --controller rl --rl-v 0.11               # jalan: tekan g, SPACE berhenti, q keluar
+python3 stanley_field.py --controller rl --rl-model models/policy_car.npz --rl-v 0.11 --headless --auto-start 5 --max-time 30
+```
+
+- `--rl-v`: kecepatan **nyata** [m/s] untuk observasi v. Selama `rpm_min: 75` semua perintah terpotong ke 75 RPM
+  (~0.11 m/s), jadi pakai 0.11. Kalau kecepatan nyata diubah, isi nilai hasil ukur. Policy dilatih untuk 0.08–0.30 m/s.
+- Pengaman tidak berubah: mobil berhenti bila garis hilang 8 frame (`lane.lost_frames_stop`), SPACE, `q`, dan Ctrl+C.
+  Saat lock hilang, setir ditahan di state RateLimiter seperti Stanley. Policy tidak dipanggil saat lock hilang.
+- `vehicle.max_steer_deg` harus 25 (sama dengan training). `RLSteer` menolak dijalankan bila berbeda.
+
+## Alur per frame (identik dengan simulator `car_env.CarEnv`)
+
+1. `res = lane.detect(...)` (kode Pi), lalu `lost` diperbarui.
+2. Bila `res.has_lock`: `delta_cmd = rl.act(res, last_delta_sent)`. Observasi v3:
+   `[he/(π/4), α/30°, cte/0.10, δ_terkirim_sebelumnya/25°, a_prev, v/0.20]`,
+   dengan α = asin(clip(lookahead_lat/ρ)), ρ = 0.40 m.
+   Bila lock hilang: `delta_cmd = steer_rl.y` (tahan).
+3. `delta_rl = steer_rl(delta_cmd, dt)`, lalu `car.command(...)` (saturasi 25° di `steer_to_us`).
+4. `rl.commit(delta_cmd)` (a_prev frame berikutnya), `last_delta_sent = delta_sent`.
+
+Tanda: δ + = belok kiri, cte + = garis di kiri mobil, sama dengan `stanley_steer`. Policy simetris kiri-kanan
+(μ(Mo) = −μ(o)), sehingga **tidak bisa mengompensasi trim servo**. `servo_center_us` harus dikalibrasi dulu
+(roda lurus pada δ = 0) dengan `test_actuators.py`.
+
+## Uji
+
+`python tests/test_deploy.py --ckpt <ckpt>` menjalankan episode simulator (lintasan nyata, dengan noise, v 0.11/0.20/0.30).
+Untuk urutan pengukuran yang sama, uji ini memeriksa bahwa observasi dan δ dari `RLSteer` (numpy) identik dengan
+simulator/torch (< 1e-6), termasuk logika "tahan saat lock hilang" + `commit`.

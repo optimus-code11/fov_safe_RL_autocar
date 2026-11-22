@@ -1,0 +1,54 @@
+--- a/stanley_field.py
++++ b/stanley_field.py
+@@ -8,6 +8,7 @@
+   python3 stanley_field.py                          # mode normal (lewat VNC)
+   python3 stanley_field.py --headless --auto-start 5 --max-time 30
+   python3 stanley_field.py --k 1.5 --vmax 0.25      # override gain untuk eksperimen
++  python3 stanley_field.py --controller rl --rl-model models/policy_car.npz --rl-v 0.11   # PPO-L (deploy/README.md)
+ 
+ Tombol (jendela OpenCV aktif):  g = jalan   SPACE = berhenti   q = keluar
+ Ctrl+C di terminal selalu menghentikan mobil.
+@@ -45,7 +46,10 @@
+     ap.add_argument("--headless", action="store_true")
+     ap.add_argument("--auto-start", type=float, default=None, help="mulai jalan otomatis setelah N detik")
+     ap.add_argument("--max-time", type=float, default=None, help="berhenti otomatis setelah N detik berjalan")
+-    ap.add_argument("--controller", choices=["stanley", "blf"])
++    ap.add_argument("--controller", choices=["stanley", "blf", "rl"])
++    ap.add_argument("--rl-model", default="models/policy_car.npz", help="bobot PPO-L (.npz, tools/export_policy_npz.py)")
++    ap.add_argument("--rl-v", type=float, default=0.11,
++                    help="kecepatan nominal [m/s] untuk observasi PPO-L (kecepatan NYATA, bukan v_cmd; ~0.11 selama rpm_min 75)")
+     ap.add_argument("--k", type=float)
+     ap.add_argument("--vmax", type=float)
+     ap.add_argument("--udp", action="store_true", help="Stanley dihitung di Simulink via UDP (arsitektur KAK)")
+@@ -73,6 +77,12 @@
+     cam = Camera(cfg["camera"], source=args.source)
+     car = CarBridge(cfg, dry_run=args.dry_run)
+     steer_rl = RateLimiter(math.radians(c["steer_rate_deg_s"]))
++    rl = None
++    if c["type"] == "rl":
++        from rl_steer import RLSteer
++        rl = RLSteer(path(args.rl_model), v_obs=args.rl_v, max_steer_deg=veh["max_steer_deg"])
++        print(f"PPO-L: {args.rl_model}, v_obs = {args.rl_v} m/s")
++    last_delta_sent = 0.0           # sudut terkirim frame sebelumnya (observasi PPO-L)
+ 
+     link = None
+     if c.get("source") == "udp":
+@@ -150,6 +160,8 @@
+                 v_ref = speed_profile(res.cte, res.he, c)
+                 if c["type"] == "stanley":
+                     delta_cmd = stanley_steer(res.cte, res.he, v_ref, c["k"], c["k_soft"], c["heading_gain"])
++                elif c["type"] == "rl":
++                    delta_cmd = rl.act(res, last_delta_sent)
+                 else:
+                     b = c["blf"]
+                     delta_cmd = blf_steer(res.lookahead_lat, res.he, v_ref, veh["wheelbase_m"], b["rho_m"], b["alpha_bar_deg"], b["kb"])
+@@ -167,6 +179,9 @@
+                 car.stop()
+                 out_a, out_b, delta_sent = car.last[0], 0, delta_rl
+                 v_cmd = 0.0
++            if rl is not None:
++                rl.commit(delta_cmd)        # a_prev = perintah akhir (setelah "tahan setir" saat lock hilang)
++            last_delta_sent = delta_sent
+             # odometri (model sepeda kinematik), origin = posisi saat program mulai
+             oth += v_cmd / veh["wheelbase_m"] * math.tan(delta_sent) * dt
+             ox += v_cmd * math.cos(oth) * dt

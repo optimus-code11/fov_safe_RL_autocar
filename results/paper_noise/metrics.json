@@ -1,0 +1,291 @@
+{
+ "v": 10.0,
+ "nominal": {
+  "Stanley": {
+   "rms_ct": 0.3521386408519013,
+   "max_abs_ct": 1.3248946855702406,
+   "rms_psi_deg": 7.939541430176061,
+   "max_alpha_deg": 55.04939014688363,
+   "fov_violation_steps": 20,
+   "rms_ddelta_deg": 4.4015933041925015,
+   "time_s": 10.65,
+   "reached": true
+  },
+  "PPO-Lagrangian": {
+   "rms_ct": 0.4858452445216055,
+   "max_abs_ct": 1.7662863751998485,
+   "rms_psi_deg": 7.079462938346459,
+   "max_alpha_deg": 7.613086833989162,
+   "fov_violation_steps": 0,
+   "rms_ddelta_deg": 4.77820193706923,
+   "time_s": 9.950000000000001,
+   "reached": true
+  }
+ },
+ "sweep": {
+  "Stanley": {
+   "5.0": {
+    "rms_ct": 0.2259574203391932,
+    "max_abs_ct": 0.9645359542205519,
+    "rms_psi_deg": 6.908095660492178,
+    "max_alpha_deg": 51.51857323445938,
+    "fov_violation_steps": 32,
+    "rms_ddelta_deg": 5.08298131059148,
+    "time_s": 21.05,
+    "reached": true
+   },
+   "6.25": {
+    "rms_ct": 0.2539995591478476,
+    "max_abs_ct": 1.0528161358950863,
+    "rms_psi_deg": 7.056256617992291,
+    "max_alpha_deg": 53.028822164987545,
+    "fov_violation_steps": 27,
+    "rms_ddelta_deg": 4.542504315109354,
+    "time_s": 16.900000000000002,
+    "reached": true
+   },
+   "7.5": {
+    "rms_ct": 0.31315342997375,
+    "max_abs_ct": 1.2795273983564994,
+    "rms_psi_deg": 8.051769439837535,
+    "max_alpha_deg": 56.215114509301884,
+    "fov_violation_steps": 24,
+    "rms_ddelta_deg": 4.627689181668854,
+    "time_s": 14.15,
+    "reached": true
+   },
+   "8.75": {
+    "rms_ct": 0.34937872910878176,
+    "max_abs_ct": 1.3869646692561508,
+    "rms_psi_deg": 8.301599014205406,
+    "max_alpha_deg": 56.46077713643606,
+    "fov_violation_steps": 23,
+    "rms_ddelta_deg": 4.482026782552438,
+    "time_s": 12.15,
+    "reached": true
+   },
+   "10.0": {
+    "rms_ct": 0.3521386408519013,
+    "max_abs_ct": 1.3248946855702406,
+    "rms_psi_deg": 7.939541430176061,
+    "max_alpha_deg": 55.04939014688363,
+    "fov_violation_steps": 20,
+    "rms_ddelta_deg": 4.4015933041925015,
+    "time_s": 10.65,
+    "reached": true
+   },
+   "11.25": {
+    "rms_ct": 0.3792039742928463,
+    "max_abs_ct": 1.3220219904415413,
+    "rms_psi_deg": 7.925660612280389,
+    "max_alpha_deg": 54.49817051898645,
+    "fov_violation_steps": 19,
+    "rms_ddelta_deg": 4.391288795006543,
+    "time_s": 9.5,
+    "reached": true
+   },
+   "12.5": {
+    "rms_ct": 0.41433844552127364,
+    "max_abs_ct": 1.4436294862754322,
+    "rms_psi_deg": 8.461869091890325,
+    "max_alpha_deg": 55.358223282904255,
+    "fov_violation_steps": 18,
+    "rms_ddelta_deg": 4.70405828671259,
+    "time_s": 8.6,
+    "reached": true
+   },
+   "13.75": {
+    "rms_ct": 0.4778654200304568,
+    "max_abs_ct": 1.7442040177885811,
+    "rms_psi_deg": 9.17592989140942,
+    "max_alpha_deg": 60.66432443570367,
+    "fov_violation_steps": 16,
+    "rms_ddelta_deg": 4.782177513377805,
+    "time_s": 7.8500000000000005,
+    "reached": true
+   },
+   "15.0": {
+    "rms_ct": 0.48004126816276327,
+    "max_abs_ct": 1.687810591185184,
+    "rms_psi_deg": 8.880644073323895,
+    "max_alpha_deg": 58.67165784311748,
+    "fov_violation_steps": 15,
+    "rms_ddelta_deg": 4.843209084956618,
+    "time_s": 7.2,
+    "reached": true
+   },
+   "16.25": {
+    "rms_ct": 0.5292767724998307,
+    "max_abs_ct": 1.9062800216335865,
+    "rms_psi_deg": 9.458977639573261,
+    "max_alpha_deg": 62.44254741922585,
+    "fov_violation_steps": 15,
+    "rms_ddelta_deg": 5.197569037897211,
+    "time_s": 6.65,
+    "reached": true
+   },
+   "17.5": {
+    "rms_ct": 0.5678376780441481,
+    "max_abs_ct": 2.054962299177629,
+    "rms_psi_deg": 9.970298612515913,
+    "max_alpha_deg": 63.83555583259777,
+    "fov_violation_steps": 13,
+    "rms_ddelta_deg": 5.391605231532225,
+    "time_s": 6.2,
+    "reached": true
+   },
+   "18.75": {
+    "rms_ct": 0.5567841006577363,
+    "max_abs_ct": 1.8910059504442742,
+    "rms_psi_deg": 9.322473140473239,
+    "max_alpha_deg": 60.86060177064171,
+    "fov_violation_steps": 13,
+    "rms_ddelta_deg": 5.381130264062748,
+    "time_s": 5.800000000000001,
+    "reached": true
+   },
+   "20.0": {
+    "rms_ct": 0.5878908547188586,
+    "max_abs_ct": 2.0220659629417184,
+    "rms_psi_deg": 9.472535541862385,
+    "max_alpha_deg": 62.27731798359671,
+    "fov_violation_steps": 12,
+    "rms_ddelta_deg": 5.581019688196573,
+    "time_s": 5.45,
+    "reached": true
+   }
+  },
+  "PPO-Lagrangian": {
+   "5.0": {
+    "rms_ct": 0.49732977401486717,
+    "max_abs_ct": 1.8269145573999264,
+    "rms_psi_deg": 7.4202217520261105,
+    "max_alpha_deg": 6.810028842888354,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 2.417204798202686,
+    "time_s": 19.8,
+    "reached": true
+   },
+   "6.25": {
+    "rms_ct": 0.49421230426613627,
+    "max_abs_ct": 1.8281384377212402,
+    "rms_psi_deg": 7.370720448996414,
+    "max_alpha_deg": 6.7173246980434484,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 2.9118557094690667,
+    "time_s": 15.850000000000001,
+    "reached": true
+   },
+   "7.5": {
+    "rms_ct": 0.48997929480583213,
+    "max_abs_ct": 1.803044899733971,
+    "rms_psi_deg": 7.2997478855812306,
+    "max_alpha_deg": 7.019508918706346,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 3.343614905868642,
+    "time_s": 13.200000000000001,
+    "reached": true
+   },
+   "8.75": {
+    "rms_ct": 0.4864603334121961,
+    "max_abs_ct": 1.7493848674397499,
+    "rms_psi_deg": 7.225356147688399,
+    "max_alpha_deg": 7.260013780314156,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 4.111322258426229,
+    "time_s": 11.350000000000001,
+    "reached": true
+   },
+   "10.0": {
+    "rms_ct": 0.4858452445216055,
+    "max_abs_ct": 1.7662863751998485,
+    "rms_psi_deg": 7.079462938346459,
+    "max_alpha_deg": 7.613086833989162,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 4.77820193706923,
+    "time_s": 9.950000000000001,
+    "reached": true
+   },
+   "11.25": {
+    "rms_ct": 0.49196765313975926,
+    "max_abs_ct": 1.7668713636772784,
+    "rms_psi_deg": 7.080082235781419,
+    "max_alpha_deg": 7.202186614688516,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 7.329423231298745,
+    "time_s": 8.85,
+    "reached": true
+   },
+   "12.5": {
+    "rms_ct": 0.49025885910671096,
+    "max_abs_ct": 1.6532495872727149,
+    "rms_psi_deg": 7.00711619592068,
+    "max_alpha_deg": 8.18767660525302,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 10.756824552192692,
+    "time_s": 8.0,
+    "reached": true
+   },
+   "13.75": {
+    "rms_ct": 0.5021267731198708,
+    "max_abs_ct": 1.7363532801418557,
+    "rms_psi_deg": 6.802998183535255,
+    "max_alpha_deg": 8.188376528930549,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 12.19539656709233,
+    "time_s": 7.25,
+    "reached": true
+   },
+   "15.0": {
+    "rms_ct": 0.5038696253057587,
+    "max_abs_ct": 1.676331135362265,
+    "rms_psi_deg": 6.677358749695741,
+    "max_alpha_deg": 9.266232303628527,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 12.03981939884314,
+    "time_s": 6.7,
+    "reached": true
+   },
+   "16.25": {
+    "rms_ct": 0.526098284963804,
+    "max_abs_ct": 1.7110061246109203,
+    "rms_psi_deg": 6.791519153907639,
+    "max_alpha_deg": 9.652998741473901,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 15.533028848255192,
+    "time_s": 6.15,
+    "reached": true
+   },
+   "17.5": {
+    "rms_ct": 0.5367760122718053,
+    "max_abs_ct": 1.6430329125813168,
+    "rms_psi_deg": 6.725762657106558,
+    "max_alpha_deg": 11.03666321546268,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 12.345810236830491,
+    "time_s": 5.75,
+    "reached": true
+   },
+   "18.75": {
+    "rms_ct": 0.5173712212540524,
+    "max_abs_ct": 1.3158457264043244,
+    "rms_psi_deg": 6.195245006403619,
+    "max_alpha_deg": 14.725871506177562,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 13.854515912952571,
+    "time_s": 5.4,
+    "reached": true
+   },
+   "20.0": {
+    "rms_ct": 0.5626379811231581,
+    "max_abs_ct": 1.405160589190696,
+    "rms_psi_deg": 6.543881236300764,
+    "max_alpha_deg": 12.097509889136722,
+    "fov_violation_steps": 0,
+    "rms_ddelta_deg": 14.084439100828638,
+    "time_s": 5.050000000000001,
+    "reached": true
+   }
+  }
+ }
+}

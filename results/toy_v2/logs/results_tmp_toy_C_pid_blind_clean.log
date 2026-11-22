@@ -1,0 +1,30 @@
+
+Path paper, v = 0.6 m/s, alpha_bar = 31.0 deg, blind = True, noise = False, R_sharp = 0.340 m
+Metrik                         Stanley  PPO-Lagrangian
+rms_ct                           0.091           0.062
+max_abs_ct                       0.353            0.18
+rms_psi_deg                     12.505            8.66
+max_alpha_deg                   89.919          17.791
+fov_violation_steps                 46               0
+rms_ddelta_deg                   0.335           0.597
+time_s                           6.467            16.4
+reached                          False            True
+rms_ct_sharp                     0.143           0.121
+rms_ct_other                     0.063           0.047
+frac_time_sharp                  0.267           0.138
+ct_exceed_steps                     37             200
+
+Speed sweep (langkah pelanggaran FOV):
+  v=  0.30: Stanley=110 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  19.4)
+  v=  0.38: Stanley= 77 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  19.1)
+  v=  0.45: Stanley= 63 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  18.7)
+  v=  0.53: Stanley= 54 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  18.3)
+  v=  0.60: Stanley= 46 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  17.8)
+  v=  0.68: Stanley= 41 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  17.3)
+  v=  0.75: Stanley= 37 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  16.8)
+  v=  0.82: Stanley= 33 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  16.1)
+  v=  0.90: Stanley= 31 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  15.5)
+  v=  0.97: Stanley= 28 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  14.9)
+  v=  1.05: Stanley= 26 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  14.1)
+  v=  1.12: Stanley= 25 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  13.4)
+  v=  1.20: Stanley= 23 (max|a|  89.9)  PPO-Lagrangian=  0 (max|a|  13.6)

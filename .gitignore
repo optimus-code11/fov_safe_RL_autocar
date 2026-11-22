@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# media besar (dibuat ulang dengan animate*.py / tidak perlu di repo)
+*.mp4
+*.gif
+*.webm
+*.avi
+# MATLAB autosave
+*.asv
