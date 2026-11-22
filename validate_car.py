@@ -43,24 +43,43 @@ def uniform_waypoints(wp, period=PERIOD):
     return np.vstack([wp[:1], wp[0] + np.cumsum(u * period, axis=0)])
 
 
+PERIOD_36 = 0.0855                 # [m] stiker 5.8 cm + celah 2.75 cm (data pengguna, 22 Nov 2026)
+N_HIDDEN = 4                       # stiker tertutup mobil di foto (sebelum stiker pertama CSV)
+
+
+def prepend_hidden(wp, n=N_HIDDEN, period=PERIOD_36):
+    """Tambah n stiker lurus sebelum stiker pertama, searah segmen awal (lintasan 36 stiker, ~3.07 m)."""
+    u = (wp[1] - wp[0]) / np.linalg.norm(wp[1] - wp[0])
+    pre = np.array([wp[0] - u * period * i for i in range(n, 0, -1)])
+    return np.vstack([pre, wp])
+
+
 def build_track(mode="photo", smooth_m=0.007):
+    """mode: "photo" (32 stiker CSV), "uniform" (32, jarak disamakan), "photo36" (36 stiker: 4 tertutup + CSV).
+    dash_s0 = panjang busur stiker PERTAMA lintasan; pose(s_off, ...) selalu diukur dari stiker pertama CSV (wp0)
+    supaya s_off hasil validasi tetap bermakna sama."""
     wp = load_waypoints()
     if mode == "uniform":
         wp = uniform_waypoints(wp)
+    n_pre = 0
+    if mode == "photo36":
+        wp = prepend_hidden(wp)
+        n_pre = N_HIDDEN
     xy, s_wp, resid = smooth_track(wp, smooth_m=smooth_m, lead_in=LEAD_IN)
     path = DensePath(xy)
     dash_s0 = float(s_wp[0])
+    s_ref = float(s_wp[n_pre])
 
     def pose(s_off, lat, dpsi):
-        """Pose titik poros depan: s_off [m] di depan stiker pertama sepanjang path, lat [m] (+ kiri garis),
+        """Pose titik poros depan: s_off [m] di depan stiker pertama CSV (wp0) sepanjang path, lat [m] (+ kiri garis),
         dpsi [rad] (+ = mobil menghadap ke kiri garis)."""
-        s = dash_s0 + s_off
+        s = s_ref + s_off
         i = int(np.clip(np.searchsorted(path.s, s), 0, path.n - 1))
         h = path.heading[i]
         p = path.xy[i] + lat * np.array([-math.sin(h), math.cos(h)])
         return (p[0], p[1], h + dpsi)
 
-    return dict(path=path, dash_s0=dash_s0, pose=pose, resid=resid, wp=wp, s_wp=s_wp, mode=mode)
+    return dict(path=path, dash_s0=dash_s0, pose=pose, resid=resid, wp=wp, s_wp=s_wp, mode=mode, s_ref=s_ref)
 
 
 # hasil validasi terpilih (results/car/validation/fit.json, model M4_servo_ratio, d = 2)
@@ -220,7 +239,7 @@ _TRACKS = {}
 
 
 def _track(mode):
-    """mode = "photo" | "uniform", opsional "@<smooth_m>" (default 0.007 -> residu spline ~1 cm)."""
+    """mode = "photo" | "uniform" | "photo36", opsional "@<smooth_m>" (default 0.007 -> residu spline ~1 cm)."""
     if mode not in _TRACKS:
         base, _, sm = mode.partition("@")
         _TRACKS[mode] = build_track(base, smooth_m=float(sm) if sm else 0.007)
