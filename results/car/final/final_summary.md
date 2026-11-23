@@ -130,3 +130,39 @@ Titik pilihan ulang ditandai di `pareto_cte_he.png`. Semuanya berada di kiri-ata
   (variasi antar path ±0.20), jadi praktis seri, tetapi gagal kriteria ketat "lock ≥". Selisih CTE dan HE juga kecil
   (0.16–0.20 cm, 0.4–0.6°). Di path setajam ini, Stanley k = 1 dan kedua seed itu sama-sama hanya lulus KAK 42.5 %. Rata-rata
   3 seed tidak mendominasi karena s3 (fallback, tidak memenuhi aturan) ber-HE besar. Policy uji mobil tetap c3_s1 (bagian 3–4).
+
+## 7. Visualisasi (`results/car/final/figs/`, `python final_figs.py figs | anim_real | anim_test`)
+
+| File | Isi |
+|---|---|
+| `fig1_cte_vs_s.png` | CTE detektor (KAK) dan error lateral geometris terhadap posisi s, mean ± std 10 seed noise (Stanley k = 1, c3_s1) + c3 mean 3 seed, pita ±5 cm, tikungan T1/T2 diarsir |
+| `fig2_zoom_tikungan_x10.png` | Dua tikungan: (a) skala asli; (b) lintasan diluruskan, deviasi ×10 dengan skala. Versi melengkung ×10 tidak dipakai karena deviasi Stanley di sisi dalam T2 (~5.7 cm) ×10 = 57 cm melebihi radius tikungan (~0.5 m), sehingga gambarnya terlipat |
+| `fig3_batang_metrik.png` | % waktu \|CTE\| > 3 / > 5 cm, CTE maks, RMS CTE, RMS HE, lock, osilasi |
+| `fig4_cdf_cte.png` | CDF \|CTE detektor\| |
+| `fig5_set_uji_baru.png` | Set uji baru 40 path: % lulus KAK dan RMS CTE, Stanley k 0.8/1.0/1.2 vs c3 (mean ± std 3 seed) dan c3_s1 |
+| `anim_real_aligned_s.mp4` | Animasi lintasan nyata yang disejajarkan posisi s (kedua mobil di titik lintasan yang sama), zoom skala asli, CTE vs s, waktu tiba tiap mobil |
+| `anim_testpath_1_aligned_s.mp4` | Contoh ilustratif set uji: path #1 = median selisih RMS CTE (+1.51 cm) di antara 18 path tempat Stanley k = 1 gagal KAK dan c3_s1 lulus; tidak ada path sebaliknya (`anim_test_pick.json`) |
+
+File .mp4 tidak masuk git (`.gitignore`). Buat ulang dengan `python final_figs.py anim_real` / `anim_test`.
+
+## 8. "Stanley sampai lebih dulu": memotong tikungan, jalur lebih pendek (`figs/jalur.json`)
+
+Lintasan nyata (sim), 0.11 m/s, 10 seed noise yang sama untuk kedua kontroler. L = panjang jalur titik poros depan dari start
+sampai selesai. "Ke dalam" = rata-rata error lateral ke sisi DALAM tikungan (|κ| > 1/m); + berarti memotong tikungan.
+
+| | panjang jalur L [m] | waktu tempuh [s] | v rata-rata [m/s] | ke dalam tikungan [cm] |
+|---|---|---|---|---|
+| Stanley k = 1.0 | **2.418 ± 0.008** | 24.65 ± 0.87 | 0.0981 | **+3.50** |
+| PPO-L c3_s1 | 2.439 ± 0.006 | 24.75 ± 0.56 | 0.0984 | +1.63 |
+| PPO-L c3_s2 | 2.458 ± 0.005 | 24.84 ± 0.72 | 0.0989 | +0.30 |
+| PPO-L c3_s3 | 2.450 ± 0.006 | 25.30 ± 0.45 | 0.0968 | +0.61 |
+
+- Stanley k = 1 **memotong tikungan**. Rata-rata ia 3.5 cm ke sisi dalam (PPO-L 0.3–1.6 cm), terutama di T2, dengan deviasi sisi
+  dalam sampai ~5.7 cm (`fig1`, `fig2`). Karena itu jalurnya lebih pendek: **2.02 ± 0.96 cm lebih pendek dari c3_s1** (berpasangan per
+  seed noise; lebih pendek di 10/10 seed), dan 3–4 cm lebih pendek dari c3_s2/s3.
+- Pada ~0.098 m/s, 2 cm ≈ **0.21 s** lebih cepat sampai. Yang teramati: Stanley sampai rata-rata **0.10 ± 1.01 s** lebih dulu
+  dari c3_s1, dan lebih dulu di 7 dari 10 seed. Efeknya ada tetapi kecil. Dalam satu run, variasi waktu karena fluktuasi
+  kecepatan (proses OU, std ~0.5–0.9 s) lebih besar dari selisih jalur. Jadi Stanley tidak selalu sampai lebih dulu.
+- Artinya, Stanley sampai lebih dulu (bila terjadi) karena **jalurnya lebih pendek, bukan karena lebih cepat**. Kecepatan fisik kedua
+  kontroler sama (rata-rata 0.098 m/s). Jalur yang lebih pendek itu didapat dengan mengorbankan tracking: CTE di T2 melewati pita
+  KAK ±5 cm.
