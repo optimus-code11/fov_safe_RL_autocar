@@ -14,6 +14,7 @@ busur |kappa| >= 0.8/R_min); lainnya = car_final.
 Lintasan nyata TIDAK dipakai untuk training maupun pemilihan checkpoint.
 """
 import argparse
+import functools
 import glob
 import json
 import os
@@ -212,9 +213,142 @@ def diag(procs=None, seeds=(0, 1, 2, 3, 4)):
               f"val lulus {vv.get('pass_rate', float('nan'))*100:.0f} % HE {vv.get('he', float('nan')):.2f} CTE {vv.get('cte', float('nan')):.2f}")
 
 
+# ----------------------------------------------------------------------------- aturan alternatif + set uji baru
+OSC_VAL_MAX = 2.0           # osilasi maks per episode validasi [deg]
+TEST_PATH_SEED0, TEST_NOISE_SEED0, N_TEST = 600_000, 700_000, 40     # seed BARU (tidak dipakai di training/validasi/diagnostik)
+TEST_R = (0.55, 0.9)        # R_min NYATA per path [m]
+TEST_LEN = (2.5, 3.5)       # panjang path [m] (tanpa lead-in 0.3 m)
+
+
+def alt_select():
+    """Aturan alternatif (dirumuskan SETELAH diagnostik diag.md; hanya memakai data validasi tersimpan):
+    syarat lulus_val >= lulus_val(Stanley k=1) DAN osc maks validasi <= 2 deg, lalu HE_val < HE_val(Stanley k=1), lalu CTE_val
+    terkecil. Varian dipilih dari validasi: jumlah seed yang memenuhi semua syarat, lalu rata-rata CTE_val terkecil.
+    Checkpoint pilihan disalin ke runs/<run>/val_alt.pt (val_best.pt tidak diubah)."""
+    refs = json.load(open(f"{OUT}/val_refs.json"))["scores"]["stanley:1.0"]
+    pk1, hk1 = refs["pass_rate"], refs["he"]
+    rep = dict(rule=f"lulus_val >= {pk1:.3f} & osc_max_val <= {OSC_VAL_MAX} -> HE_val < {hk1:.2f} -> CTE_val", variants={})
+    for v in VARIANTS:
+        sel = json.load(open(f"{OUT}/val_select_{v}.json"))
+        seeds = []
+        for s in (1, 2, 3):
+            rows = sel[f"s{s}"]["rows"]
+            cands = {}
+            for ck in sorted({r["ck"] for r in rows}):
+                rr = [r for r in rows if r["ck"] == ck]
+                sc = F.val_score(rr)
+                sc["osc_max"] = float(np.nanmax([r["osc"] for r in rr]))
+                sc["gate"] = bool(sc["pass_rate"] >= pk1 and sc["osc_max"] <= OSC_VAL_MAX)
+                sc["he_ok"] = bool(sc["he"] < hk1)
+                cands[ck.replace("\\", "/")] = sc
+            best = max(cands, key=lambda c: (cands[c]["gate"], cands[c]["he_ok"], -cands[c]["cte"]))
+            b = cands[best]
+            seeds.append(dict(ckpt=best, ok=bool(b["gate"] and b["he_ok"]), **b))
+        n_ok = sum(x["ok"] for x in seeds)
+        rep["variants"][v] = dict(seeds=seeds, n_ok=n_ok, cte_val_mean=float(np.mean([x["cte"] for x in seeds])))
+        print(f"{v}: {n_ok}/3 seed memenuhi semua syarat | " + " | ".join(
+            f"s{i + 1} {os.path.basename(x['ckpt'])} lulus {x['pass_rate']*100:.0f} % osc_max {x['osc_max']:.2f} HE {x['he']:.2f} "
+            f"CTE {x['cte']:.2f}{'' if x['ok'] else ' (TIDAK MEMENUHI)'}" for i, x in enumerate(seeds)))
+    best_v = max(VARIANTS, key=lambda v: (rep["variants"][v]["n_ok"], -rep["variants"][v]["cte_val_mean"]))
+    rep["chosen_variant"] = best_v
+    for i, x in enumerate(rep["variants"][best_v]["seeds"]):
+        shutil.copyfile(x["ckpt"], f"runs/{best_v}_s{i + 1}/val_alt.pt")
+    json.dump(rep, open(f"{OUT}/alt_select.json", "w"), indent=1)
+    print(f"varian terpilih (validasi): {best_v} -> runs/{best_v}_s*/val_alt.pt")
+
+
+@functools.lru_cache(maxsize=1)
+def test_paths():
+    """40 path uji baru: R_min NYATA (1/max|kappa| setelah perataan) di TEST_R, panjang TEST_LEN, stiker berfase acak."""
+    from car_model import random_car_path
+    out = []
+    for i in range(N_TEST):
+        rng = np.random.default_rng(TEST_PATH_SEED0 + i)
+        while True:
+            p = random_car_path(rng, rng.uniform(*TEST_R), TEST_LEN, k_lo_frac=0.8)
+            r = 1.0 / np.max(np.abs(np.gradient(np.unwrap(p.heading), p.s)))
+            if TEST_R[0] <= r <= TEST_R[1]:
+                break
+        out.append((p, float(rng.uniform(0, 0.0855)), r))
+    return out
+
+
+def _test_job(args):
+    spec, i = args
+    from car_env import CarEnv, PiStanley, run_car_episode
+    from config import PRESETS
+    from controllers import RLPolicy
+    from evaluate_car import kak
+    p, s0, _ = test_paths()[i]
+    if spec[0] == "stanley":
+        cfg, ctl = PRESETS["car"](dash_period=0.0855), PiStanley(k=float(spec[1]))
+    else:
+        cfg, ctl = PRESETS["car_train"](dash_period=0.0855), RLPolicy(spec[1])
+    env = CarEnv(cfg, eval_mode=True, track=p, dash_s0=s0, v_override=F.V_REAL)      # parameter nominal, noise nominal
+    m = kak(run_car_episode(env, ctl, seed=TEST_NOISE_SEED0 + i))
+    m["pass"] = bool(m["kak_lulus"] and m["selesai"])
+    return dict(spec=list(spec), path=i, **m)
+
+
+def testset(procs=None):
+    alt = json.load(open(f"{OUT}/alt_select.json"))
+    v = alt["chosen_variant"]
+    new = [f"runs/{v}_s{s}/val_alt.pt" for s in (1, 2, 3)]
+    c3 = [f"runs/{C3}_s{s}/val_best.pt" for s in (1, 2, 3)]
+    specs = [("stanley", k) for k in F.KAK_KS] + [("rl", c) for c in c3 + new]
+    paths = test_paths()
+    rr = [x[2] for x in paths]
+    print(f"set uji: {N_TEST} path, R_min nyata {min(rr):.2f}-{max(rr):.2f} m (median {np.median(rr):.2f}), "
+          f"panjang {min(x[0].s[-1] for x in paths):.2f}-{max(x[0].s[-1] for x in paths):.2f} m (termasuk lead-in 0.3)")
+    t0 = time.time()
+    with F._pool(procs) as p:
+        rows = p.map(_test_job, [(sp, i) for sp in specs for i in range(N_TEST)], chunksize=2)
+    print(f"testset: {len(rows)} episode, {time.time() - t0:.0f} s")
+    per = {f"{sp[0]}:{sp[1]}": F.agg([r for r in rows if r["spec"] == list(sp)]) for sp in specs}
+
+    def mean3(cks):
+        ps = [per[f"rl:{c}"] for c in cks]
+        return {k: float(np.mean([x[k] for x in ps])) for k in F.METRICS} | \
+               {k + "_std": float(np.std([x[k] for x in ps])) for k in F.METRICS} | \
+               {"osc_max": float(max(x["osc_max"] for x in ps)), "pass_min_seed": float(min(x["pass"] for x in ps))}
+    k1 = per["stanley:1.0"]
+    dom = lambda x: bool(x["cte_rms_cm"] < k1["cte_rms_cm"] and x["he_rms_deg"] < k1["he_rms_deg"]
+                         and x["pass"] >= k1["pass"] and x["lock_%"] >= k1["lock_%"])
+    res = dict(paths=dict(seed0=TEST_PATH_SEED0, noise_seed0=TEST_NOISE_SEED0, n=N_TEST, r_min=rr), variant=v,
+               per_spec=per, new_mean=mean3(new), c3_mean=mean3(c3), rows=rows,
+               dominates_k1=dict(new_mean=dom(mean3(new)), new_per_seed=[dom(per[f"rl:{c}"]) for c in new],
+                                 c3_mean=dom(mean3(c3)), c3_per_seed=[dom(per[f"rl:{c}"]) for c in c3]))
+    json.dump(res, open(f"{OUT}/testset.json", "w"), indent=1)
+
+    def line(name, r, std=False, extra=""):
+        f = lambda m, d=2: (f"{r[m]:.{d}f} ± {r[m + '_std']:.{d}f}" if std else f"{r[m]:.{d}f}")
+        return (f"| {name} | {f('cte_rms_cm')} | {f('cte_maks_cm', 1)} | {f('he_rms_deg')} | {f('max_alpha_deg', 1)} | {f('lock_%')} | "
+                f"{r['osc_amp_deg_>1Hz']:.2f} ({r['osc_max']:.2f}) | {r['steer_maks_deg']:.1f} | {r['pass']*100:.0f} % | {extra} |")
+    L = ["# Set uji baru: konfirmasi pilihan aturan alternatif (data yang belum pernah dipakai)", "",
+         f"{N_TEST} path acak, seed path {TEST_PATH_SEED0}+ dan seed noise {TEST_NOISE_SEED0}+ (tidak dipakai di training, validasi, "
+         f"maupun diagnostik). R_min nyata per path {min(rr):.2f}–{max(rr):.2f} m (median {np.median(rr):.2f}), panjang "
+         f"{TEST_LEN[0]}–{TEST_LEN[1]} m + lead-in 0.3 m, v_real {F.V_REAL} m/s, parameter & noise nominal (sama dengan evaluasi lintasan "
+         "nyata), tanpa ROI. Nilai = rata-rata 40 episode; PPO-L mean ± std 3 seed training.", "",
+         f"Aturan pilihan (validasi saja, dirumuskan setelah diagnostik): {alt['rule']}. Varian terpilih: **{v}**.", "",
+         f"Mendominasi Stanley k = 1.0 = RMS CTE < {k1['cte_rms_cm']:.2f} DAN RMS HE < {k1['he_rms_deg']:.2f} DAN lulus ≥ "
+         f"{k1['pass']*100:.0f} % DAN lock ≥ {k1['lock_%']:.2f} %.", "",
+         "| Kontroler | RMS CTE [cm] | CTE maks [cm] | RMS HE [°] | max \\|α\\| [°] | lock [%] | osc mean (maks) [°] | δ maks [°] | lulus | mendominasi k=1 |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for k in F.KAK_KS:
+        L.append(line(f"Stanley k = {k}", per[f"stanley:{k}"], extra="–"))
+    L.append(line("PPO-L c3 (mean 3 seed)", mean3(c3), True, "**ya**" if res["dominates_k1"]["c3_mean"] else "tidak"))
+    for c, d in zip(c3, res["dominates_k1"]["c3_per_seed"]):
+        L.append(line(f"&nbsp;&nbsp;{c}", per[f"rl:{c}"], extra="ya" if d else "tidak"))
+    L.append(line(f"**PPO-L {v} (mean 3 seed)**", mean3(new), True, "**ya**" if res["dominates_k1"]["new_mean"] else "**tidak**"))
+    for c, d in zip(new, res["dominates_k1"]["new_per_seed"]):
+        L.append(line(f"&nbsp;&nbsp;{c}", per[f"rl:{c}"], extra="ya" if d else "tidak"))
+    open(f"{OUT}/testset.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["costs", "val_refs", "select", "evalrl", "report", "diag"])
+    ap.add_argument("what", choices=["costs", "val_refs", "select", "evalrl", "report", "diag", "alt_select", "testset"])
     ap.add_argument("--runs", default="car_he_a1")
     ap.add_argument("--procs", type=int, default=None)
     a = ap.parse_args()
@@ -229,6 +363,10 @@ def main():
         F.evalrl(OUT, a.runs, a.procs)
     elif a.what == "diag":
         diag(a.procs)
+    elif a.what == "alt_select":
+        alt_select()
+    elif a.what == "testset":
+        testset(a.procs)
     else:
         report()
 

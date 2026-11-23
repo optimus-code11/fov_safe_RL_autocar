@@ -103,3 +103,30 @@ RMS HE di lintasan nyata 12.95–14.65° (terbaik c6, 12.95°) > 12.31°. Karena
 Sebabnya: di validasi HE antar checkpoint hanya bervariasi ~11.6–12.3° (CTE 2.2–3.0 cm), sehingga skor tetap didorong CTE.
 HE validasi juga tidak terbawa ke lintasan nyata (validasi ~11.6–12.3° → nyata 13–14.7°; lintasan nyata lebih tajam).
 Titik pilihan ulang ditandai di `pareto_cte_he.png`. Semuanya berada di kiri-atas, dengan CTE kecil dan HE besar.
+
+## 6. Training ulang car_he + konfirmasi di set uji baru (`results/car/final_he/`)
+
+- Preset `car_he` (tikungan tajam diperbanyak, R_min nyata 60 % di 0.5–0.8 m). 6 kombinasi (w_psi, w_alpha, w_e) × 3 seed,
+  basis c3. Dengan aturan pemilihan semula, **tidak ada varian yang mendominasi Stanley k = 1.0** di lintasan nyata. Terdekat
+  a2: CTE 3.16 / HE 12.92° vs 4.28 / 12.31° (`final_he_table.md`).
+- Diagnostik (`diag.md`, bukan pemilihan): 26 dari 378 checkpoint mendominasi k = 1 di lintasan nyata. Hambatannya adalah aturan
+  pemilihan: "% lulus validasi tertinggi" didahulukan, dan path validasi lebih tajam dari lintasan nyata.
+- Aturan alternatif (dirumuskan **setelah** diagnostik, hanya data validasi): lulus_val ≥ Stanley k = 1, osc maks validasi ≤ 2°,
+  lalu HE_val < Stanley k = 1, lalu CTE_val. Varian terpilih a2. Hanya 2 dari 3 seed memenuhi semua syarat; s3 = fallback
+  (`alt_select.json`).
+- **Konfirmasi di set uji baru** (40 path acak, seed yang belum pernah dipakai, R_min nyata 0.57–0.90 m, 0.11 m/s, noise;
+  `testset.md`): **dominasi TIDAK terkonfirmasi**, sehingga tidak ada ekspor.
+
+| | RMS CTE [cm] | RMS HE [°] | lulus | lock [%] | osc maks [°] |
+|---|---|---|---|---|---|
+| Stanley k = 1.0 | 5.34 | 17.41 | 42.5 % | 98.713 | 0.20 |
+| PPO-L a2 mean 3 seed | 4.68 ± 0.69 | 17.51 ± 0.84 ✗ | 61 % | 98.68 ✗ | 3.99 |
+| a2_s1 | 5.18 ✓ | 17.03 ✓ | 42.5 % ✓ (=) | 98.703 ✗ (−0.01) | 0.31 |
+| a2_s2 | 5.14 ✓ | 16.80 ✓ | 42.5 % ✓ (=) | 98.705 ✗ (−0.01) | 0.89 |
+| a2_s3 (fallback) | 3.70 ✓ | 18.69 ✗ | 97.5 % ✓ | 98.630 ✗ | 3.99 |
+| PPO-L c3 mean 3 seed | 3.59 | 18.81 | 96 % | 98.67 | 1.32 |
+
+  Seed s1 dan s2 lebih baik dari Stanley k = 1 di CTE dan HE, dan sama di lulus. Lock-nya 0.01 poin persen lebih rendah
+  (variasi antar path ±0.20), jadi praktis seri, tetapi gagal kriteria ketat "lock ≥". Selisih CTE dan HE juga kecil
+  (0.16–0.20 cm, 0.4–0.6°). Di path setajam ini, Stanley k = 1 dan kedua seed itu sama-sama hanya lulus KAK 42.5 %. Rata-rata
+  3 seed tidak mendominasi karena s3 (fallback, tidak memenuhi aturan) ber-HE besar. Policy uji mobil tetap c3_s1 (bagian 3–4).

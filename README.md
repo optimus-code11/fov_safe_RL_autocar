@@ -437,6 +437,10 @@ Diagnostik Pareto (366 checkpoint) menunjukkan HE detektor ≈ α dan CTE–HE s
 Policy uji mobil: `deploy/models/policy_car_final_c3_s1.npz`. Perintahnya ada di `final_summary.md`.
 Pemilihan ulang checkpoint dengan skor validasi berbobot HE (`python final.py reselect`, w = 1/2/3, tanpa training ulang)
 tidak menghasilkan policy yang mendominasi Stanley k = 1.0: HE nyata 12.95–14.65° vs 12.31° (`reselect_he.md`).
+Training ulang `car_he` (`final_he.py`, tikungan tajam diperbanyak, 6 kombinasi bobot heading × 3 seed) + aturan pemilihan
+alternatif juga **tidak mendominasi Stanley k = 1.0 di set uji baru** (40 path, seed baru). Dua seed lebih baik di CTE dan HE,
+tetapi lock-nya 0.01 poin persen lebih rendah, dan mean 3 seed gagal di HE. Detail: `results/car/final/final_summary.md` bagian 6,
+`results/car/final_he/`.
 
 ### Catatan untuk mobil (belum dieksekusi; ubah di Pi)
 
