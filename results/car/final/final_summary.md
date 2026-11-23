@@ -142,8 +142,17 @@ Titik pilihan ulang ditandai di `pareto_cte_he.png`. Semuanya berada di kiri-ata
 | `fig5_set_uji_baru.png` | Set uji baru 40 path: % lulus KAK dan RMS CTE, Stanley k 0.8/1.0/1.2 vs c3 (mean ± std 3 seed) dan c3_s1 |
 | `anim_real_aligned_s.mp4` | Animasi lintasan nyata yang disejajarkan posisi s (kedua mobil di titik lintasan yang sama), zoom skala asli, CTE vs s, waktu tiba tiap mobil |
 | `anim_testpath_1_aligned_s.mp4` | Contoh ilustratif set uji: path #1 = median selisih RMS CTE (+1.51 cm) di antara 18 path tempat Stanley k = 1 gagal KAK dan c3_s1 lulus; tidak ada path sebaliknya (`anim_test_pick.json`) |
+| `anim_real_aligned_s_fov.mp4` | Seperti `anim_real_aligned_s.mp4`, ditambah FOV/kamera per mobil: area pandang sebenarnya (visible(X, Y) dari bev.yaml + K, D, crop BEV 0–0.9 m × ±0.4 m), zona buta (X < 0.17 m pada Y = 0, dari kalibrasi), stiker abu-abu/terlihat/dipakai (p1, p2 tebal), garis fit detektor, titik look-ahead pada X = ρ = 0.40 m, sinar α, area berkedip merah + "LOCK HILANG". Panel pandangan kamera per kontroler (frame kendaraan). Grafik α (batas +30.1°/−32.6°), margin FOV, lock vs s |
+| `anim_testpath_1_aligned_s_fov.mp4` | Versi FOV untuk path set uji #1 (Stanley k = 1 gagal KAK atau kehilangan garis, c3_s1 lulus; median selisih CTE di antara 18 path; `anim_test_fov_pick.json`). Di 40 path, semua 23 kegagalan Stanley karena KAK, tidak ada yang karena garis hilang |
 
-File .mp4 tidak masuk git (`.gitignore`). Buat ulang dengan `python final_figs.py anim_real` / `anim_test`.
+File .mp4 tidak masuk git (`.gitignore`). Buat ulang dengan `python final_figs.py anim_real` / `anim_test` dan
+`python final_fov.py real` / `test`. Data detektor per frame direkam dengan membungkus `LaneFinish.__call__` di proses
+animasi saja. Episodenya identik dengan evaluasi (RMS CTE seed 0: 4.30 / 3.14 cm), dan lock per frame dicek sama dengan log.
+
+Catatan α: panel α memakai α **detektor** (asin(lookahead_lat/ρ), observasi PPO-L). Nilai ini bisa melonjak sesaat karena noise
+arah stiker. Contohnya, di path set uji #1 |α detektor| maks PPO-L 40.6° (satu frame, s ≈ 1.73 m) melewati batas setengah sudut
+pandang 30.1°, padahal margin FOV stiker yang dipakai tetap ≥ 7.5 cm dan lock tidak hilang: ekstrapolasi garis ke X = ρ yang
+meleset, bukan garis keluar pandangan. Max |α| di tabel utama adalah α **geometris** (Stanley 14.7°, c3 21.4°).
 
 ## 8. "Stanley sampai lebih dulu": memotong tikungan, jalur lebih pendek (`figs/jalur.json`)
 
