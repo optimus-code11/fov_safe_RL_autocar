@@ -1,0 +1,3 @@
+runs/car_opt2_t05s05_s3: 21 kandidat, 232 s -> ckpt_0150.pt (syarat True, both 45 %, lulus 67 %, osc maks 0.33, CTE 4.51, HE 13.92)
+runs/car_opt2_t05s05_s4: 21 kandidat, 198 s -> ckpt_0450.pt (syarat True, both 20 %, lulus 68 %, osc maks 0.31, CTE 4.34, HE 14.25)
+runs/car_opt2_t05s05_s5: 21 kandidat, 261 s -> ckpt_0425.pt (syarat True, both 48 %, lulus 68 %, osc maks 0.25, CTE 4.38, HE 13.96)
