@@ -7,3 +7,5 @@ __pycache__/
 *.avi
 # MATLAB autosave
 *.asv
+# arsip zip lokal (tidak di-commit; file-nya tetap disimpan)
+*.zip
