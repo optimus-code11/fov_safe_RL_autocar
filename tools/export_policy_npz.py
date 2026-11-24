@@ -32,6 +32,8 @@ def export(ckpt, out):
                 mirror=mirror.astype(np.float32), obs_version=np.array(3), delta_max=np.array(cfg.vehicle.delta_max),
                 rho=np.array(cfg.vehicle.rho), alpha_bar=np.array(np.deg2rad(cfg.car.alpha_bar_cost_deg)),
                 source=np.array(os.path.abspath(ckpt)))
+    if pol.act_filter_beta:                     # hanya bila dipakai saat training -> ekspor lama tidak berubah
+        data["act_filter_beta"] = np.array(pol.act_filter_beta)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     np.savez(out, **data)
     dst = os.path.join(ROOT, "deploy", "lane_obs.py")

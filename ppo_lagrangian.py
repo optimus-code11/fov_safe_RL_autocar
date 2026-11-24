@@ -194,6 +194,13 @@ def main():
     p.add_argument("--kp-he", type=float, default=None, help="PID lambda_he (default = --kp)")
     p.add_argument("--ki-he", type=float, default=None)
     p.add_argument("--kd-he", type=float, default=None)
+    # opt2: kehalusan (default MATI)
+    p.add_argument("--caps-t", type=float, default=0.0,
+                   help="CAPS temporal: bobot ||mu(o_t) - mu(o_{t+1})||^2 (pasangan berurutan rollout)")
+    p.add_argument("--caps-s", type=float, default=0.0, help="CAPS spasial: bobot ||mu(o) - mu(o + eps)||^2")
+    p.add_argument("--caps-sigma", type=float, default=0.05, help="std eps per komponen observasi (satuan observasi ternormalisasi)")
+    p.add_argument("--act-filter-beta", type=float, default=None,
+                   help="(preset car) filter orde-1 perintah setir: d = d_prev + beta (a d_max - d_prev); ikut di deploy")
     p.add_argument("--save-every", type=int, default=0, help="simpan ckpt_<iter>.pt tiap N iterasi (0 = tidak)")
     p.add_argument("--out", default="runs/paper")
     a = p.parse_args()
@@ -210,7 +217,8 @@ def main():
                 w_psi=a.w_psi, err_norm=a.err_norm, e_ref=a.e_ref, psi_ref_deg=a.psi_ref_deg,
                 err_shape=a.err_shape, obs_version=a.obs_version, rho=a.rho,
                 err_source=a.err_source, err_mix=a.err_mix, cte_cost_source=a.cte_cost_source,
-                he_cost_mode=a.he_cost_mode, he_cost_ref_deg=a.he_cost_ref_deg, he_cost_max_deg=a.he_cost_max_deg)
+                he_cost_mode=a.he_cost_mode, he_cost_ref_deg=a.he_cost_ref_deg, he_cost_max_deg=a.he_cost_max_deg,
+                act_filter_beta=a.act_filter_beta)
     over = {k: v for k, v in over.items() if v is not None}
     cfg = PRESETS[a.preset](**over)
     use_e = a.e_max is not None
@@ -235,6 +243,8 @@ def main():
     buf = {k: torch.zeros(T, E) for k in ["rew", "cost", "cost_e", "done", "logp", "vr", "vc", "ve"]}
     if use_he:
         buf.update(cost_he=torch.zeros(T, E), vh=torch.zeros(T, E))
+    use_caps_t, use_caps_s = a.caps_t > 0, a.caps_s > 0
+    buf_next = torch.zeros(T, E, obs_dim) if use_caps_t else None     # o_{t+1} (sebelum reset) untuk CAPS temporal
     buf_obs = torch.zeros(T, E, obs_dim)
     buf_u = torch.zeros(T, E, act_dim)
     ep_ret = np.zeros(E); ep_cost = np.zeros(E); ep_cost_e = np.zeros(E); ep_len = np.zeros(E); ep_cost_he = np.zeros(E)
@@ -258,6 +268,8 @@ def main():
             act = u.clamp(-1, 1).numpy()
             for i, e in enumerate(envs):
                 ob, r, term, trunc, info = e.step(act[i])
+                if use_caps_t:
+                    buf_next[t, i] = torch.as_tensor(ob, dtype=torch.float32)
                 c, ce = info["cost"], info["cost_e"]
                 ch = info.get("cost_he", 0.0)
                 ep_ret[i] += r; ep_cost[i] += c; ep_cost_e[i] += ce; ep_len[i] += 1; ep_cost_he[i] += ch
@@ -320,6 +332,8 @@ def main():
         b_obs, b_u, b_logp = f(buf_obs), f(buf_u), f(buf["logp"])
         b_adv, b_rr, b_rc, b_re = f(adv), f(ret_r), f(ret_c), f(ret_e)
         b_rh = f(ret_h) if use_he else None
+        b_next = f(buf_next) if use_caps_t else None
+        caps_log = []
 
         # ------------------------------------------------ 5. PPO epochs (Bagian 5.4-5.5, 6.3)
         stop = False
@@ -346,6 +360,16 @@ def main():
                     vloss = vloss + ((agent.value_he(b_obs[mb]) - b_rh[mb]) ** 2).mean()
                 ent = d.entropy().sum(-1).mean()
                 loss = pg + a.vf_coef * vloss - a.ent_coef * ent
+                if use_caps_t or use_caps_s:        # CAPS (Mysore dkk., 2021) pada mean policy
+                    mu = agent.actor_mean(b_obs[mb])
+                    lt = ls = torch.zeros(())
+                    if use_caps_t:
+                        lt = ((mu - agent.actor_mean(b_next[mb])) ** 2).sum(-1).mean()
+                    if use_caps_s:
+                        eps = torch.randn_like(b_obs[mb]) * a.caps_sigma
+                        ls = ((mu - agent.actor_mean(b_obs[mb] + eps)) ** 2).sum(-1).mean()
+                    loss = loss + a.caps_t * lt + a.caps_s * ls
+                    caps_log.append((float(lt), float(ls)))
                 opt.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(agent.parameters(), 0.5)
@@ -363,6 +387,8 @@ def main():
             row.update(ep_cost_e=Je, lam_e=lam_e)
         if use_he:
             row.update(ep_cost_he=Jh, lam_he=lam_h)
+        if caps_log:
+            row.update(caps_t_loss=float(np.mean([x[0] for x in caps_log])), caps_s_loss=float(np.mean([x[1] for x in caps_log])))
         history.append(row)
         ck = dict(model=agent.state_dict(), obs_dim=obs_dim, act_dim=act_dim, preset=a.preset, args=vars(a),
                   symmetric=a.symmetric, cfg_overrides=over, cost_e=use_e, obs_version=cfg.obs_version)

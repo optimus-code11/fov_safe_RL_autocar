@@ -126,6 +126,10 @@ class CarConfig:
     g_right: float = 1.662              # [FIT] = 3 x g_left (rasio servo_us_per_deg kanan/kiri = 6.0/2.0 di config Pi)
     wheel_offset_deg: float = 0.0       # offset sudut roda [deg]
     hold_on_lost: bool = True           # saat lock hilang perintah = state RateLimiter (seperti stanley_field.py)
+    # filter orde-1 pada perintah setir PPO-L (HANYA aksi RL, bukan Stanley; ikut di deploy/rl_steer.py lewat .npz):
+    #   delta_cmd = delta_prev + beta * (a * delta_max - delta_prev), delta_prev = perintah akhir langkah sebelumnya
+    #   (setelah "tahan saat lock hilang", = a_prev * delta_max). 0 = MATI (perilaku lama)
+    act_filter_beta: float = 0.0
     # --- pengukuran
     obs_mode: str = "detector"          # "detector": tiruan LaneDetector dari stiker | "geometric": FovPathEnv lama
     dash_length: float = 0.058          # [m]

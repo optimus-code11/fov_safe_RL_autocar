@@ -38,6 +38,8 @@ class RLSteer:
             raise ValueError(f"vehicle.max_steer_deg {max_steer_deg} != delta_max policy {math.degrees(self.delta_max):.1f}")
         self.obsb = ObsBuilder(float(z["rho"]), float(z["alpha_bar"]), self.delta_max, self.obs_version)
         self.v_obs = float(v_obs)
+        # filter orde-1 perintah (ikut training; .npz lama tanpa kunci ini -> 0 = mati, perilaku lama)
+        self.beta = float(z["act_filter_beta"]) if "act_filter_beta" in z.files else 0.0
         self.a_prev = 0.0
         self.last_obs = None
 
@@ -63,8 +65,16 @@ class RLSteer:
         return self.last_obs
 
     def act(self, res, last_delta_sent):
-        """observe + aksi -> delta [rad]."""
-        return self.action(self.observe(res, last_delta_sent)) * self.delta_max
+        """observe + aksi -> delta [rad]. Bila beta > 0: delta = prev + beta (a delta_max - prev), prev = perintah akhir
+        frame sebelumnya (commit) -- sama dengan car_env.CarEnv.rl_command."""
+        return self.filtered(self.action(self.observe(res, last_delta_sent)))
+
+    def filtered(self, a):
+        cmd = a * self.delta_max
+        if self.beta:
+            prev = self.a_prev * self.delta_max
+            cmd = prev + self.beta * (cmd - prev)
+        return cmd
 
     def commit(self, delta_cmd):
         """Catat perintah akhir frame ini (setelah 'tahan saat lock hilang') sebagai a_prev frame berikutnya."""

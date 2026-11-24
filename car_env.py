@@ -290,6 +290,19 @@ class CarEnv(FovPathEnv):
         return tuple((1 - w) * g + w * d for g, d in zip((m["ct"], m["psi"], m["alpha"]), self.det0))
 
     # ------------------------------------------------------------------ langkah
+    def rl_command(self, a, beta=None):
+        """Aksi RL in [-1, 1] -> perintah setir [rad], dengan filter orde-1 opsional (beta None = cfg.car.act_filter_beta).
+        Sama dengan deploy/rl_steer.RLSteer.act."""
+        cmd = float(np.clip(a, -1, 1)) * self.delta_max_nom
+        b = self.cfg.car.act_filter_beta if beta is None else beta
+        if b:
+            prev = self.a_prev * self.delta_max_nom
+            cmd = prev + b * (cmd - prev)
+        return cmd
+
+    def step(self, action):
+        return self.step_delta(self.rl_command(np.asarray(action).reshape(-1)[0]))
+
     def step_delta(self, delta_feed):
         cfg, c = self.cfg, self.cfg.car
         if c.hold_on_lost and not self.lane.has_lock:
@@ -400,7 +413,7 @@ def run_car_episode(env, controller, seed=0, max_steps=None):
     done, n = False, 0
     while not done:
         if hasattr(controller, "act"):
-            cmd = float(np.clip(controller.act(obs)[0], -1, 1)) * env.delta_max_nom
+            cmd = env.rl_command(controller.act(obs)[0], getattr(controller, "act_filter_beta", None))
         else:
             cmd = float(controller(env))
         obs, r, term, trunc, info = env.step_delta(cmd)

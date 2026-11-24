@@ -29,6 +29,8 @@ class RLPolicy:
         self.obs_version = ck.get("obs_version", 1)
         self.preset = ck.get("preset", "paper")
         self.cfg_overrides = ck.get("cfg_overrides", {})   # dipakai env evaluasi (obs_version, err_norm, rho, ...)
+        # filter orde-1 perintah setir yang dipakai saat training (bagian dari policy; 0 = tidak ada)
+        self.act_filter_beta = float(self.cfg_overrides.get("act_filter_beta", 0.0))
 
     def act(self, obs):
         if np.shape(obs)[-1] != self.obs_dim:
