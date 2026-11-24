@@ -175,3 +175,59 @@ sampai selesai. "Ke dalam" = rata-rata error lateral ke sisi DALAM tikungan (|κ
 - Artinya, Stanley sampai lebih dulu (bila terjadi) karena **jalurnya lebih pendek, bukan karena lebih cepat**. Kecepatan fisik kedua
   kontroler sama (rata-rata 0.098 m/s). Jalur yang lebih pendek itu didapat dengan mengorbankan tracking: CTE di T2 melewati pita
   KAK ±5 cm.
+
+## 9. Protokol uji mobil 3 kontroler: Stanley k = 1.0, PPO-L c3_s1, PPO-L opt_a_s2 (`results/car/opt/`)
+
+Policy baru: `deploy/models/policy_car_opt_a_s2.npz` (dari `runs/car_opt_a_s2/val_best.pt`; reward dari keluaran detektor
+bersih, preset `car_opt`). `policy_car_final_c3_s1.npz` tidak diubah.
+
+**Cara a_s2 dipilih.** Checkpoint `val_best.pt` tiap seed dipilih oleh aturan validasi yang ditetapkan **sebelum** melihat
+lintasan nyata (`final_opt.py select`). Aturannya: set validasi car_opt (60 path, seed 98000+, berpasangan dengan Stanley k = 1),
+syarat lulus ≥ Stanley dan osc maks ≤ 2°, lalu % path CTE<Stanley DAN HE<Stanley, lalu RMS CTE. a_s2 adalah satu-satunya
+seed varian a yang checkpoint-nya lulus syarat itu. **Dua seed lain varian a (s1, s3) berosilasi** di lintasan nyata (sim): osc maks
+5.1–5.4°, lulus KAK 90 %. Jadi varian a sebagai metode belum stabil. a_s2 adalah policy terbaik dari satu seed, bukan hasil yang
+terbukti berulang. Di set uji 40 path, HE a_s2 kalah tipis dari Stanley k = 1 (17.47° vs 17.41°).
+
+Prediksi sim (lintasan nyata, 0.11 m/s, 10 seed noise):
+
+| | RMS CTE [cm] | CTE maks [cm] | RMS HE [°] | lock [%] | osc mean (maks) [°] | δ maks [°] | lulus |
+|---|---|---|---|---|---|---|---|
+| Stanley k = 1.0 | 4.28 | 11.8 | 12.31 | 98.42 | 0.17 (0.22) | 12.8 | 100 % |
+| PPO-L c3_s1 | 3.21 | 11.8 | 13.39 | 98.58 | 0.62 (0.76) | 20.1 | 100 % |
+| PPO-L opt_a_s2 | 3.49 | 12.6 | 12.17 | 98.44 | 0.74 (0.88) | 15.9 | 100 % |
+
+Cek: `python tests/test_deploy.py --ckpt runs/car_opt_a_s2/val_best.pt` → max |δ deploy − δ sim| = 3.5e-8 rad (1542 langkah,
+31 tanpa lock). Dry-run kode Pi versi `deploy/` pada video mentah 21 Nov (`python tools/pi_dryrun.py --work <folder> -- <argumen>`,
+1051 frame, jam palsu 1/30 s) berjalan sampai selesai tanpa error untuk ketiga kontroler.
+
+Laptop:
+
+```bash
+python tests/test_deploy.py --ckpt runs/car_opt_a_s2/val_best.pt
+scp deploy/rl_steer.py deploy/lane_obs.py deploy/stanley_field_rl.patch pi@<ip>:~/stanley_field/
+scp deploy/models/policy_car_final_c3_s1.npz deploy/models/policy_car_opt_a_s2.npz pi@<ip>:~/stanley_field/models/
+```
+
+Pi (patch sekali seperti bagian 4; cek arah setir kedua policy dulu dengan motor mati):
+
+```bash
+python3 stanley_field.py --dry-run --controller rl --rl-model models/policy_car_opt_a_s2.npz --rl-v 0.11
+```
+
+Run bergantian S → C → A, 3 putaran (9 run), start dari pose yang sama (titik awal lintasan, mobil lurus searah garis), baterai
+dicek tiap putaran:
+
+```bash
+for i in 1 2 3; do
+  python3 stanley_field.py --controller stanley --k 1.0 --headless --auto-start 5 --max-time 40 --tag O_S$i
+  python3 stanley_field.py --controller rl --rl-model models/policy_car_final_c3_s1.npz --rl-v 0.11 --headless --auto-start 5 --max-time 40 --tag O_C$i
+  python3 stanley_field.py --controller rl --rl-model models/policy_car_opt_a_s2.npz --rl-v 0.11 --headless --auto-start 5 --max-time 40 --tag O_A$i
+done
+python3 analyze_run.py runs/*_O_S* runs/*_O_C* runs/*_O_A* && cp runs/summary.csv runs/summary_opt.csv
+```
+
+Laporkan per run dan mean ± std per kontroler: RMS CTE, CTE maks, RMS HE, lock %, osilasi > 1 Hz, δ maks, KAK lulus, selesai.
+Run yang dihentikan operator (SPACE) dihitung gagal. Hipotesis dari sim:
+- c3_s1: CTE ~1 cm lebih kecil dari Stanley, HE ~1° lebih besar.
+- opt_a_s2: CTE ~0.8 cm lebih kecil, HE setara (selisih sim 0.14°, di bawah variasi antar run).
+- Simulator meremehkan error (~15 %), jadi angka mutlak di mobil diperkirakan lebih besar.
