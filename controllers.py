@@ -21,7 +21,7 @@ class RLPolicy:
         from ppo_lagrangian import Agent
         ck = torch.load(path, map_location="cpu", weights_only=False)
         self.agent = Agent(ck["obs_dim"], ck["act_dim"], symmetric=ck.get("symmetric", False),
-                           cost_e=ck.get("cost_e", False))
+                           cost_e=ck.get("cost_e", False), cost_he=ck.get("cost_he", False))
         self.agent.load_state_dict(ck["model"])
         self.agent.eval()
         self.args = ck.get("args", {})

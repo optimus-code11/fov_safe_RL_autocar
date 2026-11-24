@@ -9,6 +9,10 @@ Opsi tambahan (default = perilaku lama):
   --no-fov-terminate --blind           episode lanjut saat garis keluar FOV, pengukuran ditahan (mode buta)
   --c-term X --fail-penalty Y          cost terminal / penalti gagal
   --lambda-mode pid --kp --ki --kd     PID-Lagrangian (Stooke dkk., 2020) untuk lambda dan lambda_e
+  --err-source det_clean               (preset car) reward dari detektor bersih, bukan error geometris
+  --he-cost-mode quad --cost-limit-he  cost ketiga c_he = (he_det0/ref)^2 (atau ind: 1[|he_det0| >= he_max]) dengan
+                                       critic, GAE, lambda_he (PID sendiri: --kp-he/--ki-he/--kd-he) sendiri;
+                                       advantage (A_R - sum_i lam_i A_i) / (1 + sum_i lam_i)
 """
 import argparse
 import json
@@ -51,7 +55,7 @@ class SymmetricMean(nn.Module):
 
 
 class Agent(nn.Module):
-    def __init__(self, obs_dim, act_dim, symmetric=False, cost_e=False):
+    def __init__(self, obs_dim, act_dim, symmetric=False, cost_e=False, cost_he=False):
         super().__init__()
         net = mlp(obs_dim, act_dim)
         net[-1].weight.data.mul_(0.01 / 1.0)               # aksi awal ~0
@@ -63,6 +67,12 @@ class Agent(nn.Module):
         self.has_cost_e = cost_e
         if cost_e:                                          # hanya dibuat bila aktif -> checkpoint lama tetap bisa di-load
             self.critic_e = mlp(obs_dim, 1)                 # V^E  (cost CTE)
+        self.has_cost_he = cost_he
+        if cost_he:                                         # dibuat SETELAH critic lain -> inisialisasi lama tidak berubah
+            self.critic_h = mlp(obs_dim, 1)                 # V^H  (cost HE)
+
+    def value_he(self, obs):
+        return self.critic_h(obs).squeeze(-1)
 
     def dist(self, obs):
         return torch.distributions.Normal(self.actor_mean(obs), self.log_std.exp())
@@ -166,6 +176,24 @@ def main():
     p.add_argument("--kp", type=float, default=0.05)
     p.add_argument("--ki", type=float, default=0.02)
     p.add_argument("--kd", type=float, default=0.0)
+    # opt: sumber error reward/cost (hanya preset car) + cost HE ketiga (default MATI = perilaku lama)
+    p.add_argument("--err-source", default=None, choices=["geo", "det_clean", "mix"],
+                   help="error untuk reward: geometris (default) / detektor bersih / campuran")
+    p.add_argument("--err-mix", type=float, default=None, help="bobot det_clean untuk err_source=mix (default 0.5)")
+    p.add_argument("--cte-cost-source", default=None, choices=["geo", "det_clean"], help="sumber |ct| untuk cost_e")
+    p.add_argument("--he-cost-mode", default=None, choices=["quad", "ind"],
+                   help="cost HE: quad = (he_det0/ref)^2, ind = 1[|he_det0| >= he_max] (None = nonaktif)")
+    p.add_argument("--he-cost-ref-deg", type=float, default=None)
+    p.add_argument("--he-cost-max-deg", type=float, default=None)
+    p.add_argument("--cost-limit-he", type=float, default=1.0,
+                   help="d_he: batas J_he (lihat --he-j: rata-rata per langkah per episode, atau jumlah per episode)")
+    p.add_argument("--he-j", default="mean", choices=["mean", "sum"],
+                   help="J_he per episode = rata-rata c_he per langkah (default) atau jumlah")
+    p.add_argument("--lambda-he-init", type=float, default=0.0)
+    p.add_argument("--lambda-lr-he", type=float, default=None)
+    p.add_argument("--kp-he", type=float, default=None, help="PID lambda_he (default = --kp)")
+    p.add_argument("--ki-he", type=float, default=None)
+    p.add_argument("--kd-he", type=float, default=None)
     p.add_argument("--save-every", type=int, default=0, help="simpan ckpt_<iter>.pt tiap N iterasi (0 = tidak)")
     p.add_argument("--out", default="runs/paper")
     a = p.parse_args()
@@ -180,32 +208,41 @@ def main():
                 terminate_on_fov_loss=False if a.no_fov_terminate else None,
                 blind_when_out_of_fov=True if a.blind else None,
                 w_psi=a.w_psi, err_norm=a.err_norm, e_ref=a.e_ref, psi_ref_deg=a.psi_ref_deg,
-                err_shape=a.err_shape, obs_version=a.obs_version, rho=a.rho)
+                err_shape=a.err_shape, obs_version=a.obs_version, rho=a.rho,
+                err_source=a.err_source, err_mix=a.err_mix, cte_cost_source=a.cte_cost_source,
+                he_cost_mode=a.he_cost_mode, he_cost_ref_deg=a.he_cost_ref_deg, he_cost_max_deg=a.he_cost_max_deg)
     over = {k: v for k, v in over.items() if v is not None}
     cfg = PRESETS[a.preset](**over)
     use_e = a.e_max is not None
+    use_he = a.he_cost_mode is not None
     envs = [make_env(cfg) for _ in range(a.num_envs)]           # preset lama -> FovPathEnv (sama seperti dulu)
     obs = np.stack([e.reset(seed=int(rng.integers(1 << 30)))[0] for e in envs])
     obs_dim, act_dim = obs.shape[1], 1
-    agent = Agent(obs_dim, act_dim, symmetric=a.symmetric, cost_e=use_e)
+    agent = Agent(obs_dim, act_dim, symmetric=a.symmetric, cost_e=use_e, cost_he=use_he)
     opt = torch.optim.Adam(agent.parameters(), lr=a.lr, eps=1e-5)
     mult_c = Multiplier(a.lambda_mode, a.cost_limit, a.lambda_init, a.lambda_lr, a.kp, a.ki, a.kd)
     mult_e = Multiplier(a.lambda_mode, a.cost_limit_e, a.lambda_e_init,
                         a.lambda_lr if a.lambda_lr_e is None else a.lambda_lr_e, a.kp, a.ki, a.kd)
+    pick = lambda x, d: d if x is None else x
+    mult_h = Multiplier(a.lambda_mode, a.cost_limit_he, a.lambda_he_init, pick(a.lambda_lr_he, a.lambda_lr),
+                        pick(a.kp_he, a.kp), pick(a.ki_he, a.ki), pick(a.kd_he, a.kd))
     lam, lam_e = mult_c.lam, (mult_e.lam if use_e else 0.0)
+    lam_h = mult_h.lam if use_he else 0.0
 
     T, E = a.rollout, a.num_envs
     B = T * E
     n_iter = a.total_steps // B
     buf = {k: torch.zeros(T, E) for k in ["rew", "cost", "cost_e", "done", "logp", "vr", "vc", "ve"]}
+    if use_he:
+        buf.update(cost_he=torch.zeros(T, E), vh=torch.zeros(T, E))
     buf_obs = torch.zeros(T, E, obs_dim)
     buf_u = torch.zeros(T, E, act_dim)
-    ep_ret = np.zeros(E); ep_cost = np.zeros(E); ep_cost_e = np.zeros(E); ep_len = np.zeros(E)
+    ep_ret = np.zeros(E); ep_cost = np.zeros(E); ep_cost_e = np.zeros(E); ep_len = np.zeros(E); ep_cost_he = np.zeros(E)
     history, best = [], -np.inf
     t0 = time.time()
 
     for it in range(1, n_iter + 1):
-        done_ret, done_cost, done_cost_e, done_len, done_reach = [], [], [], [], []
+        done_ret, done_cost, done_cost_e, done_len, done_reach, done_cost_he = [], [], [], [], [], []
         # ------------------------------------------------ 1. rollout
         for t in range(T):
             o = torch.as_tensor(obs, dtype=torch.float32)
@@ -214,23 +251,32 @@ def main():
                 u = d.sample()                      # sampel SEBELUM clip
                 logp = d.log_prob(u).sum(-1)
                 vr, vc, ve = agent.values(o)
+                if use_he:
+                    buf["vh"][t] = agent.value_he(o)
             buf_obs[t], buf_u[t], buf["logp"][t] = o, u, logp
             buf["vr"][t], buf["vc"][t], buf["ve"][t] = vr, vc, ve
             act = u.clamp(-1, 1).numpy()
             for i, e in enumerate(envs):
                 ob, r, term, trunc, info = e.step(act[i])
                 c, ce = info["cost"], info["cost_e"]
-                ep_ret[i] += r; ep_cost[i] += c; ep_cost_e[i] += ce; ep_len[i] += 1
+                ch = info.get("cost_he", 0.0)
+                ep_ret[i] += r; ep_cost[i] += c; ep_cost_e[i] += ce; ep_len[i] += 1; ep_cost_he[i] += ch
                 if trunc and not term:              # bootstrap pada time-limit
                     with torch.no_grad():
-                        vr_f, vc_f, ve_f = agent.values(torch.as_tensor(ob, dtype=torch.float32).unsqueeze(0))
+                        o_f = torch.as_tensor(ob, dtype=torch.float32).unsqueeze(0)
+                        vr_f, vc_f, ve_f = agent.values(o_f)
+                        if use_he:
+                            ch += a.gamma_c * agent.value_he(o_f).item()
                     r += a.gamma * vr_f.item(); c += a.gamma_c * vc_f.item(); ce += a.gamma_c * ve_f.item()
                 buf["rew"][t, i], buf["cost"][t, i], buf["cost_e"][t, i] = r, c, ce
+                if use_he:
+                    buf["cost_he"][t, i] = ch
                 buf["done"][t, i] = float(term or trunc)
                 if term or trunc:
                     done_ret.append(ep_ret[i]); done_cost.append(ep_cost[i]); done_len.append(ep_len[i])
                     done_cost_e.append(ep_cost_e[i]); done_reach.append(info["reached"])
-                    ep_ret[i] = ep_cost[i] = ep_cost_e[i] = ep_len[i] = 0
+                    done_cost_he.append(ep_cost_he[i] / ep_len[i] if a.he_j == "mean" else ep_cost_he[i])
+                    ep_ret[i] = ep_cost[i] = ep_cost_e[i] = ep_len[i] = ep_cost_he[i] = 0
                     ob, _ = e.reset(seed=int(rng.integers(1 << 30)))
                 obs[i] = ob
 
@@ -240,10 +286,14 @@ def main():
         lam = mult_c.update(Jc)
         if use_e:
             lam_e = mult_e.update(Je)
+        Jh = float(np.mean(done_cost_he)) if done_cost_he else None
+        if use_he:
+            lam_h = mult_h.update(Jh)
 
         # ------------------------------------------------ 3. GAE untuk reward & cost
         with torch.no_grad():
             nvr, nvc, nve = agent.values(torch.as_tensor(obs, dtype=torch.float32))
+            nvh = agent.value_he(torch.as_tensor(obs, dtype=torch.float32)) if use_he else None
         adv_r, ret_r = gae(buf["rew"], buf["vr"], nvr, buf["done"], a.gamma, a.gae_lambda)
         adv_c, ret_c = gae(buf["cost"], buf["vc"], nvc, buf["done"], a.gamma_c, a.gae_lambda)
 
@@ -257,10 +307,19 @@ def main():
         else:
             ret_e = torch.zeros_like(ret_c)
             adv = (adv_r - lam * adv_c) / (1.0 + lam)
+        if use_he:      # advantage gabungan umum: (A_R - sum_i lam_i A_i) / (1 + sum_i lam_i)
+            adv_h, ret_h = gae(buf["cost_he"], buf["vh"], nvh, buf["done"], a.gamma_c, a.gae_lambda)
+            adv_h = adv_h - adv_h.mean()
+            num = adv_r - lam * adv_c - lam_h * adv_h
+            den = 1.0 + lam + lam_h
+            if use_e:
+                num, den = num - lam_e * adv_e, den + lam_e
+            adv = num / den
 
         f = lambda x: x.reshape(B, *x.shape[2:])
         b_obs, b_u, b_logp = f(buf_obs), f(buf_u), f(buf["logp"])
         b_adv, b_rr, b_rc, b_re = f(adv), f(ret_r), f(ret_c), f(ret_e)
+        b_rh = f(ret_h) if use_he else None
 
         # ------------------------------------------------ 5. PPO epochs (Bagian 5.4-5.5, 6.3)
         stop = False
@@ -283,6 +342,8 @@ def main():
                 vloss = ((vr - b_rr[mb]) ** 2).mean() + ((vc - b_rc[mb]) ** 2).mean()
                 if use_e:
                     vloss = vloss + ((ve - b_re[mb]) ** 2).mean()
+                if use_he:
+                    vloss = vloss + ((agent.value_he(b_obs[mb]) - b_rh[mb]) ** 2).mean()
                 ent = d.entropy().sum(-1).mean()
                 loss = pg + a.vf_coef * vloss - a.ent_coef * ent
                 opt.zero_grad()
@@ -300,18 +361,26 @@ def main():
                    std=float(agent.log_std.detach().exp().mean()), kl=kl, time=time.time() - t0)
         if use_e:
             row.update(ep_cost_e=Je, lam_e=lam_e)
+        if use_he:
+            row.update(ep_cost_he=Jh, lam_he=lam_h)
         history.append(row)
         ck = dict(model=agent.state_dict(), obs_dim=obs_dim, act_dim=act_dim, preset=a.preset, args=vars(a),
                   symmetric=a.symmetric, cfg_overrides=over, cost_e=use_e, obs_version=cfg.obs_version)
+        if use_he:
+            ck["cost_he"] = True
         torch.save(ck, f"{a.out}/last.pt")
         if a.save_every and it % a.save_every == 0:
             torch.save(ck, f"{a.out}/ckpt_{it:04d}.pt")
         feasible = Jc is not None and Jc <= a.cost_limit and (not use_e or (Je is not None and Je <= a.cost_limit_e))
+        if use_he:
+            feasible = feasible and Jh is not None and Jh <= a.cost_limit_he
         if feasible and R > best and it > n_iter // 5:
             best = R
             torch.save(ck, f"{a.out}/best.pt")
         if it % 5 == 0 or it == 1:
             extra = f"| Je {Je if Je is None else round(Je,1)} | lam_e {lam_e:6.3f} " if use_e else ""
+            if use_he:
+                extra += f"| Jh {Jh if Jh is None else round(Jh, 3)} | lam_h {lam_h:6.3f} "
             print(f"it {it:4d} | steps {it*B:8d} | ret {R:8.2f} | Jc {Jc if Jc is None else round(Jc,2)} "
                   f"| lam {lam:6.3f} {extra}| reach {row['reach_rate']} | std {row['std']:.3f} | {row['time']:.0f}s", flush=True)
     if not os.path.exists(f"{a.out}/best.pt"):
