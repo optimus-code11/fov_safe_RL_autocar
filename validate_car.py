@@ -473,9 +473,41 @@ def stage_c(fit, out, n_seeds=20, procs=None):
     return fit
 
 
+# ----------------------------------------------------------------------------- audit gain servo (tanpa training ulang)
+SERVO_HYP = {"A": "M4_servo_ratio", "B": "M1_sym_g", "C": "M2_asym_g"}   # A: gR = 3 gL ; B: gL = gR ; C: bebas
+
+
+def stage_servo(out_dir="results/car/audit_servo", delays=(1, 2, 3), mode=SELECTED_TRACK, procs=None):
+    """Fit ulang log run 21 Nov dengan hipotesis gain servo A/B/C (Nelder-Mead, sama dengan tahap A) di lintasan terpilih.
+    Hasil -> <out_dir>/fit_servo.json (fit.json tidak diubah)."""
+    from multiprocessing import Pool
+    jobs = []
+    for h, name in SERVO_HYP.items():
+        free, fixed, starts = MODELS[name]
+        for d in delays:
+            jobs.append(dict(name=name, hyp=h, d=d, mode=mode, free=free, fixed=fixed, starts=starts, maxfev=300))
+    t0 = time.time()
+    with Pool(procs or len(jobs)) as pool:
+        res = pool.map(fit_one, jobs, chunksize=1)
+    real = kak_metrics_real(real_data())
+    for r, j in zip(res, jobs):
+        r["hyp"] = j["hyp"]
+        r["wheel_at_25"] = dict(left_deg=25 * r["params"]["gL"], right_deg=25 * r["params"]["gR"])
+    os.makedirs(out_dir, exist_ok=True)
+    json.dump(dict(results=res, real=real, mode=mode), open(os.path.join(out_dir, "fit_servo.json"), "w"), indent=1)
+    print(f"audit servo: {len(jobs)} fit, {time.time() - t0:.0f} s. Log nyata: RMS CTE {real['cte_rms_cm']:.2f} cm, "
+          f"RMS HE {real['he_rms_deg']:.2f} deg, delta maks {real['steer_max_deg']:.1f} deg")
+    for r in sorted(res, key=lambda r: (r["hyp"], r["d"])):
+        p, t, s = r["params"], r["terms"], r["sim"]
+        print(f"  {r['hyp']} d={r['d']} J={r['J']:.2f} [delta {t['delta']:.2f} cte {t['cte']:.2f} he {t['he']:.2f} end {t['end']:.2f}] "
+              f"gL={p['gL']:.3f} gR={p['gR']:.3f} s_off={p.get('s_off', 0):+.3f} cv={p.get('cv', 1):.3f} | sim CTE {s['cte_rms_cm']:.2f} "
+              f"HE {s['he_rms_deg']:.2f} | roda pada +/-25: {r['wheel_at_25']['left_deg']:.1f} / {r['wheel_at_25']['right_deg']:.1f} deg")
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", default="all", choices=["a", "b", "c", "all", "report"])
+    ap.add_argument("--stage", default="all", choices=["a", "b", "c", "all", "report", "servo"])
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--procs", type=int, default=None)
     ap.add_argument("--models", default=",".join(MODELS), help="model tahap A (dipisah koma)")
@@ -484,6 +516,9 @@ def main():
     ap.add_argument("--select", default=None,
                     help="pilih model akhir 'NAMA:MODE:D' (default: J terkecil). Disimpan sebagai best_a")
     a = ap.parse_args()
+    if a.stage == "servo":
+        stage_servo(procs=a.procs)
+        return
     os.makedirs(a.out, exist_ok=True)
     fp = os.path.join(a.out, "fit.json")
     fit = json.load(open(fp)) if os.path.exists(fp) else {}

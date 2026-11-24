@@ -1,0 +1,134 @@
+{
+ "A|nominal": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.074800000000001,
+  "caps_he": 12.323600000000003,
+  "st_cte": 4.278,
+  "st_he": 12.294
+ },
+ "A|bias": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.34,
+  "caps_he": 12.735800000000001,
+  "st_cte": 4.693,
+  "st_he": 12.642
+ },
+ "A|off+2": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.070399999999999,
+  "caps_he": 11.779599999999999,
+  "st_cte": 4.249,
+  "st_he": 11.615
+ },
+ "A|off-2": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.287999999999999,
+  "caps_he": 12.876,
+  "st_cte": 4.572,
+  "st_he": 12.928
+ },
+ "B|nominal": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 3.8975999999999997,
+  "caps_he": 11.9446,
+  "st_cte": 4.0,
+  "st_he": 11.876999999999999
+ },
+ "B|bias": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 3.9904,
+  "caps_he": 12.3076,
+  "st_cte": 4.165,
+  "st_he": 12.126
+ },
+ "B|off+2": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 3.8928,
+  "caps_he": 11.801599999999999,
+  "st_cte": 4.029,
+  "st_he": 11.698000000000002
+ },
+ "B|off-2": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 3.9952000000000005,
+  "caps_he": 11.982400000000002,
+  "st_cte": 4.112,
+  "st_he": 11.814000000000002
+ },
+ "C|nominal": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.2056,
+  "caps_he": 12.354800000000001,
+  "st_cte": 4.423,
+  "st_he": 12.362000000000002
+ },
+ "C|bias": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.443599999999999,
+  "caps_he": 12.6668,
+  "st_cte": 4.846,
+  "st_he": 12.601
+ },
+ "C|off+2": {
+  "cte": true,
+  "he": false,
+  "pass_": true,
+  "osc": true,
+  "all": false,
+  "caps_cte": 4.2022,
+  "caps_he": 11.743800000000002,
+  "st_cte": 4.39,
+  "st_he": 11.492
+ },
+ "C|off-2": {
+  "cte": true,
+  "he": true,
+  "pass_": true,
+  "osc": true,
+  "all": true,
+  "caps_cte": 4.366,
+  "caps_he": 12.879,
+  "st_cte": 4.7219999999999995,
+  "st_he": 13.071000000000002
+ }
+}
