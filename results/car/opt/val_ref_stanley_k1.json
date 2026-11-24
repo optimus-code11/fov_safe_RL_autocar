@@ -1,0 +1,611 @@
+{
+ "rows": [
+  {
+   "ck": "stanley:1.0",
+   "i": 0,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 2.79,
+   "he": 11.37,
+   "lock": 98.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 1,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.63,
+   "he": 12.41,
+   "lock": 98.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 2,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 2.71,
+   "he": 7.81,
+   "lock": 98.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 3,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 7.81,
+   "he": 22.2,
+   "lock": 99.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 4,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.92,
+   "he": 10.38,
+   "lock": 98.5,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 5,
+   "passed": true,
+   "osc": 0.2,
+   "cte": 4.27,
+   "he": 20.26,
+   "lock": 98.3,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 6,
+   "passed": false,
+   "osc": 0.2,
+   "cte": 5.87,
+   "he": 18.51,
+   "lock": 97.7,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 7,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 8.38,
+   "he": 22.83,
+   "lock": 99.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 8,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.96,
+   "he": 7.83,
+   "lock": 99.2,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 9,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.63,
+   "he": 9.14,
+   "lock": 99.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 10,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 2.97,
+   "he": 10.85,
+   "lock": 98.9,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 11,
+   "passed": false,
+   "osc": 0.22,
+   "cte": 7.6,
+   "he": 19.97,
+   "lock": 98.2,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 12,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 3.94,
+   "he": 11.23,
+   "lock": 99.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 13,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 3.95,
+   "he": 9.09,
+   "lock": 99.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 14,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 5.57,
+   "he": 17.78,
+   "lock": 98.0,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 15,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 1.95,
+   "he": 6.64,
+   "lock": 98.6,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 16,
+   "passed": false,
+   "osc": 0.14,
+   "cte": 5.39,
+   "he": 15.28,
+   "lock": 98.3,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 17,
+   "passed": true,
+   "osc": 0.18,
+   "cte": 4.75,
+   "he": 12.95,
+   "lock": 97.9,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 18,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 5.12,
+   "he": 12.53,
+   "lock": 98.5,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 19,
+   "passed": false,
+   "osc": 0.26,
+   "cte": 6.3,
+   "he": 18.15,
+   "lock": 98.2,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 20,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.59,
+   "he": 14.98,
+   "lock": 97.9,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 21,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 3.95,
+   "he": 10.0,
+   "lock": 97.5,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 22,
+   "passed": true,
+   "osc": 0.26,
+   "cte": 3.03,
+   "he": 10.63,
+   "lock": 98.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 23,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 4.82,
+   "he": 11.48,
+   "lock": 99.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 24,
+   "passed": false,
+   "osc": 0.19,
+   "cte": 6.38,
+   "he": 19.29,
+   "lock": 98.1,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 25,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 3.37,
+   "he": 14.75,
+   "lock": 98.8,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 26,
+   "passed": true,
+   "osc": 0.17,
+   "cte": 4.63,
+   "he": 17.53,
+   "lock": 98.5,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 27,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 3.71,
+   "he": 8.23,
+   "lock": 99.3,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 28,
+   "passed": true,
+   "osc": 0.11,
+   "cte": 3.07,
+   "he": 12.16,
+   "lock": 98.3,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 29,
+   "passed": false,
+   "osc": 0.2,
+   "cte": 5.41,
+   "he": 16.58,
+   "lock": 98.4,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 30,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 4.24,
+   "he": 16.85,
+   "lock": 99.0,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 31,
+   "passed": true,
+   "osc": 0.12,
+   "cte": 4.37,
+   "he": 12.81,
+   "lock": 98.8,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 32,
+   "passed": false,
+   "osc": 0.15,
+   "cte": 5.86,
+   "he": 17.15,
+   "lock": 99.1,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 33,
+   "passed": false,
+   "osc": 0.17,
+   "cte": 5.65,
+   "he": 16.56,
+   "lock": 98.1,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 34,
+   "passed": false,
+   "osc": 0.14,
+   "cte": 6.33,
+   "he": 18.16,
+   "lock": 99.0,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 35,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 4.87,
+   "he": 17.91,
+   "lock": 98.1,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 36,
+   "passed": true,
+   "osc": 0.08,
+   "cte": 2.8,
+   "he": 10.39,
+   "lock": 98.8,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 37,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.94,
+   "he": 19.85,
+   "lock": 98.3,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 38,
+   "passed": false,
+   "osc": 0.13,
+   "cte": 6.36,
+   "he": 16.02,
+   "lock": 98.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 39,
+   "passed": false,
+   "osc": 0.21,
+   "cte": 5.39,
+   "he": 19.26,
+   "lock": 98.7,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 40,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.86,
+   "he": 10.11,
+   "lock": 98.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 41,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.33,
+   "he": 8.98,
+   "lock": 99.3,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 42,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 4.93,
+   "he": 14.22,
+   "lock": 99.1,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 43,
+   "passed": true,
+   "osc": 0.15,
+   "cte": 2.71,
+   "he": 7.09,
+   "lock": 98.3,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 44,
+   "passed": false,
+   "osc": 0.23,
+   "cte": 6.36,
+   "he": 19.44,
+   "lock": 98.2,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 45,
+   "passed": true,
+   "osc": 0.28,
+   "cte": 4.7,
+   "he": 15.9,
+   "lock": 98.5,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 46,
+   "passed": true,
+   "osc": 0.09,
+   "cte": 4.56,
+   "he": 10.55,
+   "lock": 98.9,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 47,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.85,
+   "he": 7.2,
+   "lock": 99.3,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 48,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 3.34,
+   "he": 9.62,
+   "lock": 99.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 49,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 3.76,
+   "he": 11.42,
+   "lock": 98.7,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 50,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 6.08,
+   "he": 22.17,
+   "lock": 98.8,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 51,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.07,
+   "he": 6.1,
+   "lock": 99.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 52,
+   "passed": true,
+   "osc": 0.14,
+   "cte": 2.97,
+   "he": 7.04,
+   "lock": 98.7,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 53,
+   "passed": false,
+   "osc": 0.11,
+   "cte": 5.81,
+   "he": 17.53,
+   "lock": 99.0,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 54,
+   "passed": true,
+   "osc": 0.19,
+   "cte": 4.76,
+   "he": 19.68,
+   "lock": 97.5,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 55,
+   "passed": false,
+   "osc": 0.12,
+   "cte": 6.52,
+   "he": 21.34,
+   "lock": 99.2,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 56,
+   "passed": true,
+   "osc": 0.1,
+   "cte": 2.31,
+   "he": 6.11,
+   "lock": 98.1,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 57,
+   "passed": false,
+   "osc": 0.2,
+   "cte": 7.84,
+   "he": 22.84,
+   "lock": 98.9,
+   "kind": "scurve"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 58,
+   "passed": true,
+   "osc": 0.13,
+   "cte": 3.71,
+   "he": 8.68,
+   "lock": 98.0,
+   "kind": "random"
+  },
+  {
+   "ck": "stanley:1.0",
+   "i": 59,
+   "passed": true,
+   "osc": 0.16,
+   "cte": 4.39,
+   "he": 16.48,
+   "lock": 98.2,
+   "kind": "scurve"
+  }
+ ],
+ "score": {
+  "pass_rate": 0.6666666666666666,
+  "osc_max": 0.28,
+  "cte": 4.5523333333333325,
+  "he": 14.005,
+  "lock": 98.53999999999999
+ }
+}
