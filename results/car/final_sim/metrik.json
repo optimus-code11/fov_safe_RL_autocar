@@ -1,0 +1,91 @@
+{
+ "Stanley k=1.0": {
+  "cte_rms_cm": 4.284,
+  "he_rms_deg": 12.308,
+  "lock_%": 98.42,
+  "osc_amp_deg_>1Hz": 0.16799999999999998,
+  "steer_maks_deg": 12.828999999999999,
+  "max_alpha_deg": 14.683345294702496,
+  "osc_max": 0.22,
+  "pass": 1.0
+ },
+ "PPO-L CAPS s5": {
+  "cte_rms_cm": 4.024,
+  "he_rms_deg": 12.268,
+  "lock_%": 98.51,
+  "osc_amp_deg_>1Hz": 0.16599999999999998,
+  "steer_maks_deg": 14.713000000000003,
+  "max_alpha_deg": 14.278289152452214,
+  "osc_max": 0.22,
+  "pass": 1.0
+ },
+ "PPO-L opt_a_s2": {
+  "cte_rms_cm": 3.4940000000000007,
+  "he_rms_deg": 12.172,
+  "lock_%": 98.44000000000001,
+  "osc_amp_deg_>1Hz": 0.742,
+  "steer_maks_deg": 15.873,
+  "max_alpha_deg": 16.183236306279515,
+  "osc_max": 0.88,
+  "pass": 1.0
+ },
+ "seed0_episode": {
+  "Stanley k=1.0": {
+   "durasi_s": 24.2,
+   "fps_rata2": 30.0,
+   "lock_%": 98.6,
+   "cte_rms_cm": 4.3,
+   "cte_maks_cm": 9.7,
+   "cte_mean_cm": 1.2,
+   "he_rms_deg": 12.23,
+   "steer_std_deg": 4.73,
+   "steer_maks_deg": 12.87,
+   "osc_amp_deg_>1Hz": 0.14,
+   "osc_frek_Hz": 1.16,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.4997411938447804,
+   "max_alpha_deg": 14.615439602908149,
+   "pass": true
+  },
+  "PPO-L CAPS s5": {
+   "durasi_s": 25.32,
+   "fps_rata2": 30.0,
+   "lock_%": 98.8,
+   "cte_rms_cm": 3.82,
+   "cte_maks_cm": 10.11,
+   "cte_mean_cm": 0.59,
+   "he_rms_deg": 11.76,
+   "steer_std_deg": 4.96,
+   "steer_maks_deg": 13.43,
+   "osc_amp_deg_>1Hz": 0.12,
+   "osc_frek_Hz": 1.7,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 2.1360172420008485,
+   "max_alpha_deg": 14.293413597345866,
+   "pass": true
+  },
+  "PPO-L opt_a_s2": {
+   "durasi_s": 23.83,
+   "fps_rata2": 30.0,
+   "lock_%": 98.9,
+   "cte_rms_cm": 3.44,
+   "cte_maks_cm": 9.09,
+   "cte_mean_cm": 0.4,
+   "he_rms_deg": 11.97,
+   "steer_std_deg": 7.07,
+   "steer_maks_deg": 16.71,
+   "osc_amp_deg_>1Hz": 0.75,
+   "osc_frek_Hz": 1.05,
+   "kak_lulus": true,
+   "selesai": true,
+   "gagal": false,
+   "true_ct_rms_cm": 1.8362090230813786,
+   "max_alpha_deg": 15.275356909964941,
+   "pass": true
+  }
+ }
+}

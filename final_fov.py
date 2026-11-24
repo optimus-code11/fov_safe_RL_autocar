@@ -29,6 +29,8 @@ _ORIG_CALL = lane_obs.LaneFinish.__call__
 
 def _rec_call(self, dashes, rho=0.4):
     r = _ORIG_CALL(self, dashes, rho)
+    if getattr(self, "is_clean", False):       # detektor bersih CarEnv (sinyal reward), bukan detektor yang diamati
+        return r
     ds = sorted(dashes, key=lambda t: t[0][0])
     p1 = p2 = direction = None
     if ds and (ds[0][1] is not None or len(ds) >= 2):          # salinan logika LaneFinish (hanya untuk digambar)

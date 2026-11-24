@@ -176,6 +176,7 @@ class CarEnv(FovPathEnv):
         # detektor BERSIH: instance LaneFinish terpisah (state max_jump sendiri), stiker terlihat TANPA noise/spike.
         # Tidak menarik bilangan acak -> aliran RNG (dan semua hasil lama) tidak berubah.
         self.finish0 = LaneFinish(c.lane_offset_m, c.max_jump_m)
+        self.finish0.is_clean = True         # penanda (mis. perekam final_fov.py hanya merekam detektor utama)
         self.det0 = (0.0, 0.0, 0.0)          # (cte, he, alpha) bersih valid terakhir
         self.obsb = ObsBuilder(self.rho, self.alpha_max, self.delta_max_nom, cfg.obs_version, self.kappa_max)
         self.lost = 0

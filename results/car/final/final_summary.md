@@ -250,6 +250,9 @@ Laporkan per run dan mean ± std per kontroler: RMS CTE, CTE maks, RMS HE, lock 
 Run yang dihentikan operator (SPACE) dihitung gagal. Hipotesis dari sim:
 - **CAPS s5:** CTE ~0.25 cm lebih kecil dari Stanley, HE setara, setir sehalus Stanley (osc ~0.2°). Selisih CTE sekecil ini
   kemungkinan tidak terbedakan dengan 3 run.
-- **opt_a_s2:** CTE ~0.8 cm lebih kecil, HE setara (selisih sim 0.14°, di bawah variasi antar run), setir sedikit lebih aktif
-  (osc ~0.7–0.9°).
+- **opt_a_s2:** CTE ~0.8 cm lebih kecil, HE setara (selisih sim 0.14°, di bawah variasi antar run), setir lebih aktif
+  (osc > 1 Hz ~0.7–0.9°).
+  - **Sim memperlihatkan ayunan setir lambat di bagian lurus:** ±10°, ~0.35 Hz, RMS δ lurus 5.6° vs Stanley 1.6°
+    (`results/car/final_sim/`). Metrik osilasi KAK (> 1 Hz) tidak menangkapnya.
+  - Di mobil, catat secara visual apakah ayunan ini muncul. Hitung juga RMS δ di bagian lurus dari `log.csv`.
 - Simulator meremehkan error (~15 %), jadi angka mutlak di mobil diperkirakan lebih besar.
