@@ -112,6 +112,8 @@ class CarConfig:
     train_min_radius_range: tuple = None  # DR: R_min path acak ~ U(a, b) per episode (None = train_min_radius tetap)
     train_min_radius_mix: tuple = None    # DR campuran: ((p1, (a1, b1)), (p2, (a2, b2)), ...) -> R_min ~ U(a_i, b_i) dgn peluang p_i
                                           #   (mengalahkan train_min_radius_range; None = tidak dipakai)
+    train_scurve_prob: float = 0.0        # peluang path S-curve (car_model.s_curve_path) per episode training;
+                                          #   0 = tidak ada bilangan acak tambahan (perilaku lama)
     train_arc_k_frac: float = None        # |kappa| busur ~ U(frac * 1/R_min, 1/R_min) (None = U(0.3, 1/R_min), perilaku lama)
     # --- kontroler Pi (untuk Stanley "persis seperti di mobil" dan v_ref)
     pi_controller: dict = field(default_factory=lambda: dict(
@@ -299,5 +301,16 @@ def car_he_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_HE), kw)
 
 
+# --- Opt: distribusi "mirip lintasan nyata" = campuran S-curve (lurus 0.2-0.5 -> R 0.8-1.2 -> R 0.5-0.8 berlawanan ->
+# lurus 0.5-0.9, panjang 2.5-3.5 m) 50 % + path acak car_final 50 %; DR lain = car_final
+TRAIN_OPT = dict(TRAIN_FINAL, train_scurve_prob=0.5)
+
+
+def car_opt_config(**kw) -> EnvConfig:
+    """Optimasi CTE+HE: car_final + 50 % path S-curve mirip lintasan nyata (lintasan nyata sendiri TIDAK dipakai)."""
+    return _apply(car_train_config(**TRAIN_OPT), kw)
+
+
 PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
-           "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config, "car_he": car_he_config}
+           "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config, "car_he": car_he_config,
+           "car_opt": car_opt_config}

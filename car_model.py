@@ -353,6 +353,38 @@ def random_car_path(rng, min_radius=0.4, length=(3.0, 5.0), lead_in=0.3, ds=0.00
     return DensePath(xy)
 
 
+def s_curve_path(rng, straight1=(0.2, 0.5), r1=(0.8, 1.2), r2=(0.5, 0.8), straight2=(0.5, 0.9), length=(2.5, 3.5),
+                 lead_in=0.3, ds=0.002, smooth_len=0.15, max_turn_deg=150.0):
+    """Path S-curve "mirip lintasan nyata": lead-in lurus, lurus straight1 -> busur R ~ r1 -> busur BERLAWANAN R ~ r2 ->
+    lurus straight2, arah belokan pertama acak, panjang total (tanpa lead-in) ~ length. Panjang kedua busur = sisa panjang
+    dibagi acak (35-65 %); sudut belok tiap busur dibatasi max_turn_deg (kelebihan panjang menjadi lurus di akhir).
+    Kelengkungan dihaluskan seperti random_car_path. Return DensePath."""
+    L = rng.uniform(*length)
+    s1, s2 = rng.uniform(*straight1), rng.uniform(*straight2)
+    R1, R2 = rng.uniform(*r1), rng.uniform(*r2)
+    sign = rng.choice([-1, 1])
+    f = rng.uniform(0.35, 0.65)
+    rest = max(L - s1 - s2, 0.2)
+    cap = np.deg2rad(max_turn_deg)
+    a1, a2 = min(f * rest, cap * R1), min((1 - f) * rest, cap * R2)
+    s2 += rest - a1 - a2
+    segs = [(lead_in, 0.0), (s1, 0.0), (a1, sign / R1), (a2, -sign / R2), (s2, 0.0)]
+    k = np.concatenate([np.full(int(round(sl / ds)), kk) for sl, kk in segs])
+    n_lead = int(lead_in / ds)
+    w = max(1, int(smooth_len / ds))
+    k = np.convolve(np.pad(k, (w // 2, w - 1 - w // 2), mode="edge"), np.ones(w) / w, mode="valid")
+    k[:n_lead // 2] = 0.0
+    hd = np.concatenate([[0.0], np.cumsum(k[:-1] * ds)])
+    xy = np.stack([np.cumsum(np.cos(hd) * ds), np.cumsum(np.sin(hd) * ds)], axis=1)
+    xy = np.vstack([[0.0, 0.0], xy[:-1]])
+    return DensePath(xy)
+
+
+def path_min_radius(path):
+    """R_min NYATA path = 1 / max |d heading / ds|."""
+    return float(1.0 / np.max(np.abs(np.gradient(np.unwrap(path.heading), path.s))))
+
+
 def dash_centers_on_path(path, period, s0, s_end=None):
     """Pusat stiker (posisi, arah) setiap `period` meter mulai dari panjang busur s0."""
     s_end = path.s[-1] if s_end is None else s_end

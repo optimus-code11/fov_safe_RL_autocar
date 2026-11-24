@@ -74,6 +74,7 @@ class CarEnv(FovPathEnv):
         if uses_det0 and c.obs_mode != "detector":
             raise ValueError("sinyal det_clean / cost HE butuh obs_mode='detector'")
         self.track, self.dash_s0, self.init_pose = track, dash_s0, init_pose
+        self.path_kind = "fixed"          # "scurve" / "random" untuk path acak training
         self.v_profile, self.dt_seq, self.init_rl = v_profile, dt_seq, init_rl
         self.cam = camera() if c.visibility == "camera" else None
         pi = pi_controllers()
@@ -92,7 +93,12 @@ class CarEnv(FovPathEnv):
                 self.path.reset_search(0)
         elif self.eval_mode and self.fixed_waypoints is not None:
             self.path = RefPath(self.fixed_waypoints, num_samples=4000)
+        elif dr and c.train_scurve_prob > 0 and r.random() < c.train_scurve_prob:   # S-curve (preset car_opt)
+            from car_model import s_curve_path
+            self.path = s_curve_path(r)
+            self.path_kind = "scurve"
         else:
+            self.path_kind = "random"
             from car_model import random_car_path
             rmin = c.train_min_radius
             if dr and c.train_min_radius_mix is not None:     # campuran (preset car_he)
