@@ -55,6 +55,19 @@ class EnvConfig:
     terminate_on_fov_loss: bool = True  # training: True; evaluasi: False (seperti simulasi paper)
     # cost kedua (CTE): c_e = 1[|ct| >= e_max] -> info["cost_e"]. None = nonaktif (cost_e selalu 0)
     e_max: float = None
+    # --- sumber error untuk reward/cost (HANYA car_env.CarEnv; default "geo" = perilaku lama)
+    #   "geo"      : error geometris sebenarnya (m["ct"], m["psi"], m["alpha"])
+    #   "det_clean": keluaran detektor BERSIH (LaneFinish kedua pada stiker terlihat tanpa noise/spike):
+    #                cte_det0, he_det0, alpha_det0 = asin(clip(lookahead_lat/rho)); ditahan saat lock bersih hilang
+    #   "mix"      : (1 - err_mix) * geo + err_mix * det_clean
+    err_source: str = "geo"
+    err_mix: float = 0.5
+    cte_cost_source: str = "geo"        # sumber |ct| untuk cost_e: "geo" | "det_clean"
+    # cost HE (batasan ketiga, info["cost_he"]); None = nonaktif (cost_he selalu 0)
+    #   "quad": c_he = (he_det0 / he_cost_ref)^2 per langkah ; "ind": c_he = 1[|he_det0| >= he_cost_max]
+    he_cost_mode: str = None
+    he_cost_ref_deg: float = 10.0
+    he_cost_max_deg: float = 15.0
     # mode "buta": bila |alpha_sebenarnya| >= alpha_bar, pengukuran (psi, alpha, ct, psi_la) ditahan di
     # nilai valid terakhir, untuk observasi RL maupun measured() Stanley. False = perilaku lama
     blind_when_out_of_fov: bool = False

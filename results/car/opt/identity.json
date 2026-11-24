@@ -1,0 +1,29 @@
+{
+ "c3_s1": {
+  "n_rows": 10,
+  "n_field_diff": 0,
+  "max_abs_diff": 0.0,
+  "old": {
+   "cte": 3.215,
+   "he": 13.393
+  },
+  "new": {
+   "cte": 3.215,
+   "he": 13.393
+  }
+ },
+ "stanley_k1": {
+  "n_rows": 10,
+  "n_field_diff": 0,
+  "max_abs_diff": 0.0,
+  "old": {
+   "cte": 4.284,
+   "he": 12.308
+  },
+  "new": {
+   "cte": 4.284,
+   "he": 12.308
+  }
+ },
+ "identical": true
+}

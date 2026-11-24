@@ -22,7 +22,7 @@ from collections import deque
 import numpy as np
 
 from fov_env import FovPathEnv
-from lane_obs import LaneFinish, LaneMeas, ObsBuilder
+from lane_obs import LaneFinish, LaneMeas, ObsBuilder, lookahead_alpha
 from path_utils import RefPath, wrap_to_pi
 
 _CAMERA = None
@@ -66,6 +66,13 @@ class CarEnv(FovPathEnv):
         c = cfg.car
         if c.obs_mode not in ("detector", "geometric") or c.kinematics not in ("front_axle", "front_point"):
             raise ValueError(f"obs_mode/kinematics tidak dikenal: {c.obs_mode}/{c.kinematics}")
+        if cfg.err_source not in ("geo", "det_clean", "mix") or cfg.cte_cost_source not in ("geo", "det_clean") \
+                or cfg.he_cost_mode not in (None, "quad", "ind"):
+            raise ValueError(f"err_source/cte_cost_source/he_cost_mode tidak dikenal: "
+                             f"{cfg.err_source}/{cfg.cte_cost_source}/{cfg.he_cost_mode}")
+        uses_det0 = cfg.err_source != "geo" or cfg.cte_cost_source != "geo" or cfg.he_cost_mode is not None
+        if uses_det0 and c.obs_mode != "detector":
+            raise ValueError("sinyal det_clean / cost HE butuh obs_mode='detector'")
         self.track, self.dash_s0, self.init_pose = track, dash_s0, init_pose
         self.v_profile, self.dt_seq, self.init_rl = v_profile, dt_seq, init_rl
         self.cam = camera() if c.visibility == "camera" else None
@@ -160,6 +167,10 @@ class CarEnv(FovPathEnv):
         self.delta_phys = 0.0
         self.cmd_queue = deque([self.delta] * self.delay)
         self.finish = LaneFinish(c.lane_offset_m, c.max_jump_m)
+        # detektor BERSIH: instance LaneFinish terpisah (state max_jump sendiri), stiker terlihat TANPA noise/spike.
+        # Tidak menarik bilangan acak -> aliran RNG (dan semua hasil lama) tidak berubah.
+        self.finish0 = LaneFinish(c.lane_offset_m, c.max_jump_m)
+        self.det0 = (0.0, 0.0, 0.0)          # (cte, he, alpha) bersih valid terakhir
         self.obsb = ObsBuilder(self.rho, self.alpha_max, self.delta_max_nom, cfg.obs_version, self.kappa_max)
         self.lost = 0
         self._held = None
@@ -189,12 +200,13 @@ class CarEnv(FovPathEnv):
         """Tiruan pipeline kamera -> LaneDetector: stiker terlihat (+ noise) -> LaneFinish."""
         c, r = self.cfg.car, self.np_random
         if c.obs_mode != "detector":
+            self.lane0 = LaneMeas()
             return LaneMeas()
         px, py, th = state
         idx = self.m["idx"] if hasattr(self, "m") else self.path.nearest(state[:2])
         s_now = self.path.s[idx]
         sel = np.flatnonzero((self.dash_s > s_now - 0.25) & (self.dash_s < s_now + 1.6))
-        dashes = []
+        dashes, dashes0 = [], []
         if sel.size:
             ct, st = math.cos(th), math.sin(th)
             rel = self.dash_xy[sel] - [px, py]
@@ -214,6 +226,11 @@ class CarEnv(FovPathEnv):
                 v_ = vis[i]
                 p = np.array([SX[i, v_].mean(), SY[i, v_].mean()])
                 a_ = ang[i]
+                d0 = np.array([math.cos(a_), math.sin(a_)])      # stiker bersih (tanpa noise/spike)
+                if d0[0] < 0:
+                    d0 = -d0
+                if self._roi_ok(p):
+                    dashes0.append((p.copy(), d0))
                 if c.noise_pos > 0 or c.noise_dir_deg > 0:
                     p = p + r.normal(0, c.noise_pos * nk, 2)
                     a_ = a_ + np.deg2rad(r.normal(0, c.noise_dir_deg * nk))
@@ -227,6 +244,9 @@ class CarEnv(FovPathEnv):
                     continue
                 dashes.append((p, d))
         lane = self.finish(dashes, rho=self.rho)
+        self.lane0 = l0 = self.finish0(dashes0, rho=self.rho)
+        if l0.has_lock:
+            self.det0 = (l0.cte, l0.he, lookahead_alpha(l0.lookahead_lat, self.rho))
         if lane.has_lock and (c.bias_cte or c.bias_he_deg):
             lane.cte += c.bias_cte
             lane.he += math.radians(c.bias_he_deg)
@@ -242,13 +262,26 @@ class CarEnv(FovPathEnv):
             return self.obsb(self.lane, self.delta, self.a_prev, v=self.v_ss)
         return self._obs(self.m)
 
-    def _info(self, cost, cost_e=0.0):
+    def _info(self, cost, cost_e=0.0, cost_he=0.0):
         info = super()._info(cost, cost_e)
         ln = self.lane if hasattr(self, "lane") else LaneMeas()
+        l0 = self.lane0 if hasattr(self, "lane0") else LaneMeas()
         info.update(has_lock=ln.has_lock, cte_meas=ln.cte, he_meas=ln.he, lat_rho_meas=ln.lookahead_lat,
                     n_dashes=ln.n_dashes, delta_sent=self.delta, delta_phys=self.delta_phys, v=self.v, t=self.t,
-                    lost=self.lost, steer_rl=self.steer_rl.y)
+                    lost=self.lost, steer_rl=self.steer_rl.y,
+                    cte_det0=self.det0[0], he_det0=self.det0[1], alpha_det0=self.det0[2], lock_det0=l0.has_lock,
+                    cost_he=cost_he)
         return info
+
+    def _errors(self, m):
+        """(ct, psi, alpha) untuk reward menurut cfg.err_source."""
+        src = self.cfg.err_source
+        if src == "geo":
+            return m["ct"], m["psi"], m["alpha"]
+        if src == "det_clean":
+            return self.det0
+        w = self.cfg.err_mix
+        return tuple((1 - w) * g + w * d for g, d in zip((m["ct"], m["psi"], m["alpha"]), self.det0))
 
     # ------------------------------------------------------------------ langkah
     def step_delta(self, delta_feed):
@@ -279,23 +312,31 @@ class CarEnv(FovPathEnv):
         self.lane = self._detect(self.state)
         self.lost = 0 if self.lane.has_lock else self.lost + 1
 
-        # reward (sama dengan FovPathEnv, error geometris sebenarnya)
+        # reward (sama dengan FovPathEnv; error menurut cfg.err_source: geometris (default) / detektor bersih / campuran)
+        # progres tetap memakai psi geometris (arah gerak sepanjang path)
+        e_ct, e_psi, e_alpha = self._errors(m)
         progress = np.cos(m["psi"]) if cfg.progress_mode == "cos_psi" else v / max(self.v_ss, 1e-6)
         a = float(np.clip(delta_feed / self.delta_max_nom, -1, 1))
         if cfg.err_norm == "abs":
             f = (lambda x: x * x) if cfg.err_shape == "quad" else (lambda x: abs(x) + x * x)
-            rwd = (-cfg.w_psi * f(m["psi"] / np.deg2rad(cfg.psi_ref_deg)) - cfg.w_alpha * (m["alpha"] / self.alpha_max) ** 2
-                   - cfg.w_e * f(m["ct"] / cfg.e_ref) - cfg.w_dact * (a - self.a_prev) ** 2 + cfg.w_prog * progress)
+            rwd = (-cfg.w_psi * f(e_psi / np.deg2rad(cfg.psi_ref_deg)) - cfg.w_alpha * (e_alpha / self.alpha_max) ** 2
+                   - cfg.w_e * f(e_ct / cfg.e_ref) - cfg.w_dact * (a - self.a_prev) ** 2 + cfg.w_prog * progress)
         else:
-            rwd = (-cfg.w_psi * m["psi"] ** 2 - cfg.w_alpha * (m["alpha"] / self.alpha_max) ** 2
-                   - cfg.w_e * (m["ct"] / self.rho) ** 2 - cfg.w_dact * (a - self.a_prev) ** 2 + cfg.w_prog * progress)
+            rwd = (-cfg.w_psi * e_psi ** 2 - cfg.w_alpha * (e_alpha / self.alpha_max) ** 2
+                   - cfg.w_e * (e_ct / self.rho) ** 2 - cfg.w_dact * (a - self.a_prev) ** 2 + cfg.w_prog * progress)
         self.a_prev = a
 
         if c.fov_cost_mode == "lock":                       # kegagalan fisik di mobil = lock hilang
             cost = float(c.obs_mode == "detector" and not self.lane.has_lock)
         else:
             cost = float(abs(m["alpha"]) >= cfg.cost_margin * self.alpha_max)
-        cost_e = float(cfg.e_max is not None and abs(m["ct"]) >= cfg.e_max)
+        ct_c = m["ct"] if cfg.cte_cost_source == "geo" else self.det0[0]
+        cost_e = float(cfg.e_max is not None and abs(ct_c) >= cfg.e_max)
+        cost_he = 0.0
+        if cfg.he_cost_mode == "quad":
+            cost_he = float((self.det0[1] / np.deg2rad(cfg.he_cost_ref_deg)) ** 2)
+        elif cfg.he_cost_mode == "ind":
+            cost_he = float(abs(self.det0[1]) >= np.deg2rad(cfg.he_cost_max_deg))
         lost_fov = abs(m["alpha"]) >= self.alpha_max
         lost_line = abs(m["ct"]) >= self.rho
         # akhir lintasan: stiker terakhir sudah lewat zona buta (~0.17 m di depan poros) -> lock hilang wajar
@@ -308,7 +349,7 @@ class CarEnv(FovPathEnv):
             rwd -= cfg.fail_penalty
             cost += cfg.c_term
         truncated = self.k >= cfg.max_steps and not terminated
-        info = self._info(cost, cost_e)
+        info = self._info(cost, cost_e, cost_he)
         info.update(reached=reached, lost_fov=lost_fov, lost_line=lost_line, lost_lock=lost_lock, failed=failed)
         return self._make_obs(), float(rwd), terminated, truncated, info
 
@@ -340,7 +381,8 @@ class PiStanley:
 
 
 LOG_KEYS = ["x", "y", "theta", "ct", "psi", "alpha", "delta", "s", "has_lock", "cte_meas", "he_meas",
-            "lat_rho_meas", "n_dashes", "delta_sent", "delta_phys", "v", "t", "lost", "steer_rl"]
+            "lat_rho_meas", "n_dashes", "delta_sent", "delta_phys", "v", "t", "lost", "steer_rl",
+            "cte_det0", "he_det0", "alpha_det0", "lock_det0"]
 
 
 def run_car_episode(env, controller, seed=0, max_steps=None):

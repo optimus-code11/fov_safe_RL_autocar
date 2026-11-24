@@ -60,6 +60,9 @@ class FovPathEnv(gym.Env):
             raise ValueError(f"obs_version harus 1 atau 2 (3 hanya untuk preset car), bukan {cfg.obs_version}")
         if cfg.err_norm not in ("rho", "abs") or cfg.err_shape not in ("quad", "lin_quad"):
             raise ValueError(f"err_norm/err_shape tidak dikenal: {cfg.err_norm}/{cfg.err_shape}")
+        if getattr(cfg, "car", None) is None and (cfg.err_source != "geo" or cfg.cte_cost_source != "geo"
+                                                  or cfg.he_cost_mode is not None):
+            raise ValueError("err_source / cte_cost_source / he_cost_mode hanya untuk preset car (CarEnv)")
         n_obs = len(obs_names(cfg.obs_version))
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, shape=(n_obs,), dtype=np.float32)
         self.action_space = gym.spaces.Box(-1.0, 1.0, shape=(1,), dtype=np.float32)
