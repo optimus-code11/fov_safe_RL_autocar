@@ -127,7 +127,8 @@ def real(_):
         for x in a["lock"][:end]:
             lost = 0 if x else lost + 1
             stops += lost == 8
-        rows.append(dict(run=name, ctl=controller_of(name), day=name[:8], **ws, **rs, stops=stops))
+        rows.append(dict(run=name, ctl=controller_of(name), day=name[:8], **ws, **rs, stops=stops,
+                         failed=float(stops > 0)))          # definisi simulator: lock hilang >= 8 frame = gagal
     os.makedirs(OUT, exist_ok=True)
     json.dump(rows, open(f"{OUT}/real_stats.json", "w"), indent=1)
     _print(rows, "run")
@@ -295,7 +296,7 @@ def compare(_):
             L.append(_fmt_row(r["run"][:15] + (" (lockW<90%)" if r["lock_win"] < 0.9 else ""), r))
     st9 = [r for r in real_rows if r["ctl"] == "stanley" and r["day"] == "20261209" and r["lock_win"] >= 0.9]
     if st9:
-        L.append(_fmt_row("**mean 9 Des (lockW>=90%)**", {k: float(np.mean([r[k] for r in st9])) for k, *_ in COLS}))
+        L.append(_fmt_row("**mean 9 Des (lockW>=90%)**", {k: float(np.mean([r.get(k, np.nan) for r in st9])) for k, *_ in COLS}))
     L += ["", "## Simulator (Stanley k = 1, PiStanley = speed_profile Pi; mean atas seed noise)", ""] + _header()
     for f in sorted(glob.glob(f"{OUT}/sim_*.json"), key=os.path.getmtime):
         s = json.load(open(f))
