@@ -159,6 +159,8 @@ def main():
 
             if rl is not None and not armed:
                 rl.reset()                  # belum armed (mis. hitungan mundur auto-start): state PPO-L tidak merayap
+                last_delta_sent = 0.0       # servo tidak menerima perintah selama belum armed (car.stop())
+                steer_rl.reset(0.0)
             lost = 0 if res.has_lock else lost + 1
             delta_cmd, v_cmd = 0.0, 0.0
             latency_ms = float("nan")

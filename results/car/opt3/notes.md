@@ -33,6 +33,14 @@ yang saat belum armed tidak dikirim ke servo) tetap diumpan balik. Simulasi 3 s 
 | caps_s5 | −7.32° | −6.78° | −4.82° (= frame pertama) |
 | opt_a_s2 | −21.28° | −6.14° | −3.29° (= frame pertama) |
 
-Usulan (belum diterapkan, menunggu keputusan): di blok yang sama, tambahkan juga `last_delta_sent = 0.0` dan
-`steer_rl.reset(0.0)`. Selama belum armed, servo tidak menerima perintah (`car.stop()`), jadi nilai nol lebih sesuai dengan
-keadaan sebenarnya.
+**Diterapkan (disetujui):** blok `if rl is not None and not armed:` sekarang berisi `rl.reset()`, `last_delta_sent = 0.0`,
+dan `steer_rl.reset(0.0)` (method `RateLimiter.reset` ada di `controllers.py` v5, dan file itu tidak diubah).
+- Uji gain statis versi deploy (`tools/static_gain.py --unarmed --steps 90`): opt_a_s2 tetap −3.29° (−2.5 cm) dan caps_s5
+  tetap −4.82° selama 90 frame, dengan rentang 0.000°.
+- Dry-run kode Pi pada video 21 Nov, opt_a_s2, `--auto-start 3` (90 frame belum armed): `delta_cmd` versi lama
+  0.34 → 7.71°, versi baru tetap 0.34°.
+- Jalur Stanley identik: dry-run Stanley deterministik memberi `log.csv` yang sama byte demi byte antara kode Pi ASLI,
+  deploy commit sebelumnya, dan deploy baru. Patch tambahan `stanley_field_rl_reset.patch` hanya menambah baris
+  (0 baris dihapus).
+- `patch --dry-run` bersih: patch penuh dan patch ROI pada `pi_code` / `stanley_field_v5` bersih, dan patch tambahan pada
+  Pi dengan patch RL lama (hasilnya identik dengan v5 bersih + patch penuh baru).

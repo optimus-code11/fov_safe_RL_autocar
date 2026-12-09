@@ -68,7 +68,9 @@ class Res:
         self.has_lock, self.cte, self.he, self.lookahead_lat, self.n_dashes = True, float(cte), float(he), float(cte), 4
 
 
-def run(npz, cte, he=0.0, steps=30, v_obs=0.11, rate_deg_s=200.0, max_steer_deg=25.0):
+def run(npz, cte, he=0.0, steps=30, v_obs=0.11, rate_deg_s=200.0, max_steer_deg=25.0, unarmed=False):
+    """unarmed=True: tiap iterasi menjalankan blok deploy 'if rl is not None and not armed:' (rl.reset(),
+    last_delta_sent = 0, steer_rl.reset(0)) seperti stanley_field.py selama hitungan mundur."""
     from car_env import pi_controllers
     from rl_steer import RLSteer
     pi = pi_controllers()
@@ -77,6 +79,10 @@ def run(npz, cte, he=0.0, steps=30, v_obs=0.11, rate_deg_s=200.0, max_steer_deg=
     mx = math.radians(max_steer_deg)
     last_sent, traj = 0.0, []
     for _ in range(steps):
+        if unarmed:
+            rl.reset()
+            last_sent = 0.0
+            lim.reset(0.0)
         cmd = rl.act(Res(cte, he), last_sent)
         sent = max(-mx, min(mx, lim(cmd, DT)))
         rl.commit(cmd)
@@ -103,7 +109,17 @@ def main():
     ap.add_argument("--steps", type=int, default=30)
     ap.add_argument("--v-obs", type=float, default=0.11)
     ap.add_argument("--out", default=None, help="simpan json (default: hanya cetak; hasil lama tidak ditimpa)")
+    ap.add_argument("--unarmed", action="store_true",
+                    help="uji versi deploy selama BELUM armed (blok reset tiap frame); hanya cetak lintasan delta")
     a = ap.parse_args()
+    if a.unarmed:
+        print(f"BELUM ARMED (blok reset deploy tiap frame), he = 0, v_obs = {a.v_obs}, {a.steps} langkah")
+        for npz in a.npz:
+            for cte in a.cte:
+                tr = run(npz, cte, steps=a.steps, v_obs=a.v_obs, unarmed=True)["traj_deg"]
+                print(f"  {os.path.basename(npz):34s} cte {100 * cte:+5.1f} cm: d@1 {tr[0]:6.2f}  d@10 {tr[min(10, len(tr)) - 1]:6.2f}  "
+                      f"d@{len(tr)} {tr[-1]:6.2f} deg  (rentang {max(tr) - min(tr):.3f} deg)")
+        return
     for npz in a.npz:
         g = gate(npz, steps=a.steps, v_obs=a.v_obs)
         print(f"GERBANG {os.path.basename(npz)}: {'LOLOS' if g['passed'] else 'TIDAK LOLOS'} (rasio maks {g['max_ratio']:.2f} "

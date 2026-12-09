@@ -34,8 +34,9 @@ cd ~/stanley_field_v5 && cp stanley_field.py stanley_field.py.bak2
 patch -p1 --dry-run < stanley_field_rl_reset.patch && patch -p1 < stanley_field_rl_reset.patch
 ```
 
-Catatan: `rl.reset()` mengenolkan `a_prev` dan nilai tahan, tetapi `last_delta_sent` dari RateLimiter tetap diumpan balik,
-jadi rayapan berkurang tetapi tidak hilang (`results/car/opt3/summary.md`).
+Blok itu berisi `rl.reset()`, `last_delta_sent = 0.0`, dan `steer_rl.reset(0.0)`. Selama belum armed, servo tidak menerima
+perintah, jadi state umpan balik PPO-L dinolkan. Blok ini hanya aktif bila `--controller rl`, dan jalur Stanley terbukti identik
+byte demi byte di dry-run. Uji: `python tools/static_gain.py --unarmed --steps 90` (tidak boleh merayap).
 
 ## Menjalankan
 
