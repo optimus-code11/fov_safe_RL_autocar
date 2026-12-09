@@ -5,6 +5,7 @@ Training: results/car/opt3/train.sh. Hasil -> results/car/opt3/.
   python opt3.py select --runs car_n3_cs1_wd100  # gerbang gain statis -> validasi -> runs/<run>_s<k>/val_best.pt
   python opt3.py choose                          # model terpilih dari 12 val_best (validasi saja)
   python opt3.py real                            # Stanley + semua val_best di lintasan nyata (sim car_n3, 10 seed noise)
+  python opt3.py clean                           # terpilih vs caps_s5/opt_a_s2/Stanley di kondisi lama (car_opt, noise lama)
   python opt3.py export                          # model terpilih -> deploy/models/policy_car_n3_<nama>.npz + uji
   python opt3.py report                          # summary.md + gambar
 
@@ -117,13 +118,16 @@ def sel_key(s, st):
 
 # ----------------------------------------------------------------------------- validasi
 def _val_job(args):
-    ck, i = args
+    """(ck, i[, preset, seed0]): default = set validasi car_n3 (seed 99000+)."""
+    ck, i = args[:2]
+    preset = args[2] if len(args) > 2 else PRESET
+    seed0 = args[3] if len(args) > 3 else VAL_SEED0
     from car_env import CarEnv, PiStanley, run_car_episode
     from config import PRESETS
     from controllers import RLPolicy
-    env = CarEnv(PRESETS[PRESET]())       # DR penuh car_n3; path + parameter + noise ditentukan seed (sama untuk semua)
+    env = CarEnv(PRESETS[preset]())       # DR penuh preset; path + parameter + noise ditentukan seed (sama untuk semua)
     ctl = PiStanley(k=1.0) if ck == "stanley:1.0" else RLPolicy(ck)
-    lg = run_car_episode(env, ctl, seed=VAL_SEED0 + i)
+    lg = run_car_episode(env, ctl, seed=seed0 + i)
     return dict(ck=ck, i=i, kind=env.path_kind, **ep_metrics(lg, env.path))
 
 
@@ -211,13 +215,15 @@ def choose(_):
 
 # ----------------------------------------------------------------------------- lintasan nyata (sim)
 def _real_job(args):
-    spec, seed = args
+    """(spec, seed[, preset]): lintasan nyata, default noise car_n3."""
+    spec, seed = args[:2]
+    preset = args[2] if len(args) > 2 else PRESET
     from car_env import PiStanley, run_car_episode
     from config import PRESETS
     from controllers import RLPolicy
     from optionB import PERIOD, TRACK
     from validate_car import real_track_env
-    env = real_track_env(PRESETS[PRESET](dash_period=PERIOD), track_mode=TRACK, v_override=V_REAL)
+    env = real_track_env(PRESETS[preset](dash_period=PERIOD), track_mode=TRACK, v_override=V_REAL)
     ctl = PiStanley(k=1.0) if spec == "stanley:1.0" else RLPolicy(spec)
     lg = run_car_episode(env, ctl, seed=seed)
     return dict(spec=spec, seed=seed, **ep_metrics(lg, env.path))
@@ -234,6 +240,32 @@ def real(a):
     print(f"lintasan nyata: {len(rows)} episode, {time.time() - t0:.0f} s")
     for sp, s in per.items():
         print(f"  {sp:40s} " + _fmt(s))
+
+
+# ----------------------------------------------------------------------------- kondisi bersih (preset lama)
+OLD_VAL_SEED0 = 98_000      # set validasi car_opt yang dipakai memilih caps_s5 / opt_a_s2 (results/car/opt, opt2)
+OLD_REAL_PRESET = "car_train"   # noise lama di lintasan nyata (= evaluasi RL lama; tanpa lock putus-sambung, lost >= 8 gagal)
+OLD_MODELS = (("caps_s5 (opt2, uji mobil)", "runs/car_opt2_t05s05_s5/val_best.pt"),
+              ("opt_a_s2 (uji mobil)", "runs/car_opt_a_s2/val_best.pt"))
+
+
+def clean(a):
+    """Model terpilih vs caps_s5 / opt_a_s2 / Stanley di kondisi lama: validasi car_opt (60 path, seed 98000+) dan lintasan
+    nyata dengan noise lama (car_train, 10 seed). Hanya pelaporan."""
+    ch = json.load(open(f"{OUT}/chosen.json"))
+    specs = [("Stanley k=1", "stanley:1.0")] + list(OLD_MODELS) + \
+            [(f"{ch['name']} (terpilih, car_n3)", os.path.dirname(ch["chosen"]["ck"]) + "/val_best.pt")]
+    t0 = time.time()
+    with _pool(a.procs) as p:
+        val = p.map(_val_job, [(sp, i, "car_opt", OLD_VAL_SEED0) for _, sp in specs for i in range(N_VAL)], chunksize=2)
+        rr = p.map(_real_job, [(sp, s, OLD_REAL_PRESET) for _, sp in specs for s in REAL_SEEDS], chunksize=1)
+    res = {lab: dict(spec=sp, val_car_opt=agg([r for r in val if r["ck"] == sp]),
+                     real_old_noise=agg([r for r in rr if r["spec"] == sp])) for lab, sp in specs}
+    json.dump(res, open(f"{OUT}/clean_eval.json", "w"), indent=1)
+    print(f"kondisi lama: {len(val) + len(rr)} episode, {time.time() - t0:.0f} s")
+    for lab, x in res.items():
+        print(f"  {lab:32s} val car_opt: " + _fmt(x["val_car_opt"]))
+        print(f"  {'':32s} nyata lama : " + _fmt(x["real_old_noise"]))
 
 
 # ----------------------------------------------------------------------------- ekspor
@@ -322,9 +354,7 @@ def plot_training(path_png):
             ax[0, j].plot(x, g("ep_cost"), lw=0.7, label=f"s{s}")
             ax[1, j].plot(x, g("lam"), lw=0.7)
             ax[2, j].plot(x, g("reach_rate"), lw=0.7)
-            tail = h[-len(h) // 4:]
-            summ[f"{v}_s{s}"] = dict(Jc=float(np.nanmean([np.nan if r["ep_cost"] is None else r["ep_cost"] for r in tail])),
-                                     lam=h[-1]["lam"], reach=float(np.nanmean([np.nan if r["reach_rate"] is None else r["reach_rate"] for r in tail])))
+            summ[f"{v}_s{s}"] = balance(h)
         ax[0, j].axhline(lim, c="k", ls="--", lw=0.8)
         ax[0, j].set_title(VARIANT_DESC[v], fontsize=9)
         ax[0, j].legend(fontsize=7)
@@ -334,7 +364,47 @@ def plot_training(path_png):
         a_.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(path_png, dpi=100)
+    # lambda per run (+ run lama car_opt2_t05s05_s5, batas 13.9, abu-abu putus-putus)
+    old = json.load(open(f"runs/{OLD_REF_RUN}/history.json")) if os.path.exists(f"runs/{OLD_REF_RUN}/history.json") else None
+    fig, ax = plt.subplots(1, len(VARIANTS), figsize=(16, 3.8), sharey=True)
+    for j, v in enumerate(VARIANTS):
+        for s in SEEDS:
+            p = f"runs/{v}_s{s}/history.json"
+            if os.path.exists(p):
+                h = json.load(open(p))
+                ax[j].plot(np.array([r["steps"] for r in h]) / 1e6, [r["lam"] for r in h], lw=0.8, label=f"s{s}")
+        if old:
+            ax[j].plot(np.array([r["steps"] for r in old]) / 1e6, [r["lam"] for r in old], c="0.6", ls="--", lw=0.8,
+                       label="caps_s5 lama (d 13.9)")
+        ax[j].set_title(VARIANT_DESC[v], fontsize=9)
+        ax[j].set_xlabel("langkah [juta]")
+        ax[j].grid(alpha=0.3)
+        ax[j].legend(fontsize=7)
+    ax[0].set_ylabel("lambda (PID)")
+    fig.tight_layout()
+    fig.savefig(os.path.join(os.path.dirname(path_png), "lambda.png"), dpi=100)
+    if old:
+        summ["(lama) car_opt2_t05s05_s5"] = balance(old)
     return summ, lim
+
+
+OLD_REF_RUN = "car_opt2_t05s05_s5"
+
+
+def balance(h):
+    """Ringkasan 25 % iterasi terakhir: J_C, R, lambda (akhir, maks, tren), dan skala lambda J_C / |R| per episode."""
+    def g(rows, k):
+        return np.array([np.nan if r.get(k) is None else r[k] for r in rows], dtype=float)
+    n = len(h)
+    tail = h[-n // 4:]
+    lam = g(h, "lam")
+    Jc, R = float(np.nanmean(g(tail, "ep_cost"))), float(np.nanmean(g(tail, "ep_return")))
+    lam_t = float(np.nanmean(g(tail, "lam")))
+    # tren lambda: rata-rata 10 % terakhir dikurangi rata-rata 10 % sebelum 25 % terakhir
+    trend = float(np.nanmean(lam[-max(1, n // 10):]) - np.nanmean(lam[int(0.65 * n):int(0.75 * n)]))
+    return dict(Jc=Jc, R=R, lam=float(lam[-1]), lam_max=float(np.nanmax(lam)), lam_tail=lam_t, lam_trend=trend,
+                frac_lam0=float(np.mean(g(tail, "lam") <= 1e-9)), scale=lam_t * Jc / max(abs(R), 1e-9),
+                reach=float(np.nanmean(g(tail, "reach_rate"))), len=float(np.nanmean(g(tail, "ep_len"))))
 
 
 def report(_):
@@ -354,10 +424,34 @@ def report(_):
     L += ["Pemilihan (set validasi car_n3, 60 path, seed 99000+; bukan set uji 40 path, bukan lintasan nyata): gerbang gain statis "
           "-> (1) RMS CTE ≤ Stanley -> (2) laju setir dan sd(Δδ)/frame ≤ 1.2× Stanley -> (3) osilasi 0.2–1 Hz ≤ 2° -> "
           "(4) lock putus dan berhenti per episode ≤ Stanley -> RMS CTE terkecil.", "",
-          "## Training (25 % iterasi terakhir)", "", f"Batas cost d_L = {lim} (0.95 × J_C Stanley di car_n3). `training.png`.", "",
-          "| run | J_C | λ akhir | selesai |", "|---|---|---|---|"]
+          "## Training dan λ (25 % iterasi terakhir)", "",
+          f"Batas cost d_L = {lim} (0.95 × J_C Stanley di car_n3), sebelumnya 13.9 di car_opt. `training.png` (J_C, λ, selesai) dan "
+          "`lambda.png` (λ per run, abu-abu = run lama caps_s5). Tren λ = rata-rata 10 % terakhir − rata-rata iterasi 65–75 % "
+          "(> 0 = masih naik). Skala = λ·J_C / |R| per episode: bobot efektif cost relatif terhadap reward di advantage gabungan.", "",
+          "| run | J_C | R | λ akhir | λ maks | tren λ | % iterasi λ = 0 | skala λ·J_C/\\|R\\| | selesai | panjang ep |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for k, x in tsum.items():
-        L.append(f"| {k} | {x['Jc']:.1f} | {x['lam']:.2f} | {x['reach']:.2f} |")
+        L.append(f"| {k} | {x['Jc']:.1f} | {x['R']:.0f} | {x['lam']:.2f} | {x['lam_max']:.2f} | {x['lam_trend']:+.2f} | "
+                 f"{100 * x['frac_lam0']:.0f} | {x['scale']:.3f} | {x['reach']:.2f} | {x['len']:.0f} |")
+    gv = {}
+    for x in vb:
+        gv.setdefault(x["variant"], [0, 0])
+        gv[x["variant"]][0] += x["gate_pass"]
+        gv[x["variant"]][1] += x["gate_n"]
+    for v in VARIANTS:
+        p = f"{OUT}/val_select_{v}.json"
+        if os.path.exists(p):
+            d = json.load(open(p))
+            for s in SEEDS:
+                r = d.get(f"s{s}")
+                if r and not r["chosen"]:
+                    gv.setdefault(v, [0, 0])
+                    gv[v][1] += len(r["gates"])
+    L += ["", "## Checkpoint yang lolos gerbang gain statis per varian (3 seed × 21 kandidat)", "",
+          "| varian | lolos / kandidat |", "|---|---|"]
+    for v in VARIANTS:
+        if v in gv:
+            L.append(f"| {VARIANT_DESC[v]} | {gv[v][0]} / {gv[v][1]} ({100 * gv[v][0] / max(gv[v][1], 1):.0f} %) |")
     L += ["", "## Gerbang gain statis + validasi (val_best per seed)", "",
           "Gerbang = jumlah checkpoint (ckpt_*, best, last) yang lolos. Kriteria: 1 CTE, 2 kehalusan, 3 osilasi, 4 lock/berhenti.", "",
           "| varian | seed | gerbang | ckpt | CTE [cm] | HE [°] | laju [°/s] | sd Δδ [°] | osc 0.2–1 Hz maks [°] | putus/ep | berhenti/ep "
@@ -398,6 +492,19 @@ def report(_):
                  f"{s['drops']:.1f} | {s['stops']:.2f} | {100 * s['failed']:.0f} | {100 * s['passed']:.0f} | "
                  f"{s['he_curve_rms_geo']:.1f} / {s['he_curve_max_geo']:.1f} | {s['he_curve_p95_det']:.1f} | {s['steer_max']:.1f} |")
     L += ["", "Grafik CTE / HE / δ / lock satu lintasan mirip nyata: `lintasan_nyata_cte_he_delta.png`.", ""]
+    if os.path.exists(f"{OUT}/clean_eval.json"):
+        ce = json.load(open(f"{OUT}/clean_eval.json"))
+        L += ["## Kondisi bersih (preset lama): apakah model terpilih turun dibanding caps_s5?", "",
+              "Validasi car_opt = 60 path seed 98000+ (set yang dipakai memilih caps_s5 / opt_a_s2; noise lama, lost ≥ 8 = gagal). "
+              "Lintasan nyata noise lama = preset car_train (evaluasi RL lama), 10 seed. Hanya pelaporan.", "",
+              "| kontroler | set | CTE [cm] | HE [°] | laju [°/s] | sd Δδ [°] | osc 0.2–1 Hz maks [°] | putus/ep | gagal % | lulus KAK % |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        for lab, x in ce.items():
+            for key, nm in (("val_car_opt", "validasi car_opt"), ("real_old_noise", "lintasan nyata, noise lama")):
+                s = x[key]
+                L.append(f"| {lab} | {nm} | {s['cte']:.2f} | {s['he']:.2f} | {s['rate']:.1f} | {s['sd_dd']:.2f} | "
+                         f"{s['osc_band_max']:.2f} | {s['drops']:.1f} | {100 * s['failed']:.0f} | {100 * s['passed']:.0f} |")
+        L.append("")
     if ex:
         L += ["## Ekspor", "", f"- `{ex['npz']}` dari `{ex['ckpt']}`", f"- gerbang gain statis pada .npz: "
               f"{'lolos' if ex['gate']['passed'] else 'TIDAK lolos'} (rasio {ex['gate']['max_ratio']:.2f}, rayapan {ex['gate']['max_creep']:.2f}°)",
@@ -412,14 +519,15 @@ def report(_):
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("val_ref", "choose", "real", "export", "report"):
+    for c in ("val_ref", "choose", "real", "clean", "export", "report"):
         x = sp.add_parser(c)
         x.add_argument("--procs", type=int)
     x = sp.add_parser("select")
     x.add_argument("--runs", nargs="+", default=list(VARIANTS))
     x.add_argument("--procs", type=int)
     a = ap.parse_args()
-    {"val_ref": val_ref, "select": select, "choose": choose, "real": real, "export": export, "report": report}[a.cmd](a)
+    {"val_ref": val_ref, "select": select, "choose": choose, "real": real, "clean": clean, "export": export,
+     "report": report}[a.cmd](a)
 
 
 if __name__ == "__main__":
