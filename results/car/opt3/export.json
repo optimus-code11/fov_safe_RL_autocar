@@ -1,0 +1,47 @@
+{
+ "ckpt": "runs/car_n3_cs1_wd200_s1/val_best.pt",
+ "npz": "deploy/models/policy_car_n3_cs1_wd200_s1.npz",
+ "gate": {
+  "passed": true,
+  "max_ratio": 1.8902001996093134,
+  "max_creep": 0.08147806535267321,
+  "rows": [
+   {
+    "cte": -0.025,
+    "d1": -2.483040660282565,
+    "d10": -6.99237301998405,
+    "d30": -7.073851085336723,
+    "stanley": -3.837262117327652,
+    "ratio": 1.8434630914041124,
+    "creep": 0.08147806535267321,
+    "ok": true
+   },
+   {
+    "cte": -0.02,
+    "d1": -1.9907672671922116,
+    "d10": -5.655125209590235,
+    "d30": -5.728207938957099,
+    "stanley": -3.030476845860595,
+    "ratio": 1.8902001996093134,
+    "creep": 0.07308272936686411,
+    "ok": true
+   },
+   {
+    "cte": 0.02,
+    "d1": 1.9907672671922116,
+    "d10": 5.655125209590235,
+    "d30": 5.728207938957099,
+    "stanley": 3.030476845860595,
+    "ratio": 1.8902001996093134,
+    "creep": 0.07308272936686411,
+    "ok": true
+   }
+  ]
+ },
+ "test_deploy": [
+  "1500 langkah (27 tanpa lock): max |obs deploy - obs sim| = 1.19e-07, max |delta deploy - delta sim| = 4.47e-08 rad",
+  "filter orde-1: beta = 0.0",
+  "[OK] deploy/rl_steer.py identik dengan simulator (< 1e-6)"
+ ],
+ "test_deploy_ok": true
+}

@@ -1,0 +1,9 @@
+kondisi lama: 280 episode, 218 s
+  Stanley k=1                      val car_opt: CTE 4.55 HE 14.01 rate 9.8 sd_dd 0.93 osc[0.2-1Hz] maks 1.39 putus 6.4 berhenti 0.00 gagal 2% lulus 67% HEtikungan(geo) rms 8.8 maks 14.5
+                                   nyata lama : CTE 4.31 HE 12.43 rate 10.2 sd_dd 0.95 osc[0.2-1Hz] maks 0.62 putus 3.6 berhenti 0.00 gagal 0% lulus 100% HEtikungan(geo) rms 6.0 maks 9.8
+  caps_s5 (opt2, uji mobil)        val car_opt: CTE 4.38 HE 13.96 rate 6.6 sd_dd 0.58 osc[0.2-1Hz] maks 1.67 putus 6.2 berhenti 0.00 gagal 2% lulus 68% HEtikungan(geo) rms 8.5 maks 14.2
+                                   nyata lama : CTE 4.02 HE 12.27 rate 6.5 sd_dd 0.55 osc[0.2-1Hz] maks 0.83 putus 4.1 berhenti 0.00 gagal 0% lulus 100% HEtikungan(geo) rms 5.7 maks 9.7
+  opt_a_s2 (uji mobil)             val car_opt: CTE 3.90 HE 14.16 rate 15.4 sd_dd 0.74 osc[0.2-1Hz] maks 11.87 putus 6.5 berhenti 0.00 gagal 2% lulus 80% HEtikungan(geo) rms 8.2 maks 12.9
+                                   nyata lama : CTE 3.49 HE 12.17 rate 14.7 sd_dd 0.68 osc[0.2-1Hz] maks 2.89 putus 4.6 berhenti 0.00 gagal 0% lulus 100% HEtikungan(geo) rms 5.2 maks 9.2
+  cs1_wd200_s1 (terpilih, car_n3)  val car_opt: CTE 4.26 HE 14.32 rate 4.2 sd_dd 0.34 osc[0.2-1Hz] maks 1.91 putus 6.5 berhenti 0.00 gagal 5% lulus 65% HEtikungan(geo) rms 9.0 maks 14.5
+                                   nyata lama : CTE 4.05 HE 12.65 rate 3.9 sd_dd 0.30 osc[0.2-1Hz] maks 1.23 putus 4.0 berhenti 0.00 gagal 0% lulus 100% HEtikungan(geo) rms 5.9 maks 9.8

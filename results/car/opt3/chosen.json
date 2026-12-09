@@ -1,0 +1,37 @@
+{
+ "chosen": {
+  "variant": "car_n3_cs1_wd200",
+  "seed": 1,
+  "ck": "runs/car_n3_cs1_wd200_s1/ckpt_0350.pt",
+  "val": {
+   "cte": 4.028833333333334,
+   "he": 13.355666666666668,
+   "lock": 85.49833333333335,
+   "rate": 4.662428218461892,
+   "sd_dd": 0.37883355228786114,
+   "drops": 58.9,
+   "stops": 1.2166666666666666,
+   "failed": 0.05,
+   "passed": 0.7833333333333333,
+   "he_curve_rms_geo": 8.410300241706064,
+   "he_curve_max_geo": 14.18699078783326,
+   "he_curve_p95_det": 35.02570569294725,
+   "steer_max": 13.827837618688742,
+   "osc1": 0.20716666666666672,
+   "osc_band_max": 1.6057686871208003,
+   "osc_band_mean": 0.48459705756090327,
+   "n": 60
+  },
+  "crit": {
+   "1_cte": true,
+   "2_halus": true,
+   "3_osc": true,
+   "4_lock": true,
+   "5_gagal": false
+  },
+  "gate_pass": 12,
+  "gate_n": 21
+ },
+ "name": "cs1_wd200_s1",
+ "rule": "kriteria validasi yang sama dengan pemilihan checkpoint (sel_key)"
+}

@@ -1,0 +1,14 @@
+fail_cause: 780 episode, 395 s; Stanley cost/langkah 0.1487 (maks episode 0.309), 3.37 mm/langkah
+  stanley:1.0                                gagal 0/60 (berhenti>3s 0) zona {} | cost terminal < cost lanjut: 0/0
+  runs/car_n3_cs1_wd100_s1/val_best.pt       gagal 1/60 (berhenti>3s 1) zona {'tikungan': 1} | cost terminal < cost lanjut: 1/1
+  runs/car_n3_cs1_wd100_s2/val_best.pt       gagal 28/60 (berhenti>3s 28) zona {'tikungan': 24, 'lurus': 4} | cost terminal < cost lanjut: 28/28
+  runs/car_n3_cs1_wd100_s3/val_best.pt       gagal 30/60 (berhenti>3s 30) zona {'tikungan': 23, 'lurus': 7} | cost terminal < cost lanjut: 29/30
+  runs/car_n3_cs1_wd200_s1/val_best.pt       gagal 3/60 (berhenti>3s 3) zona {'tikungan': 3} | cost terminal < cost lanjut: 3/3
+  runs/car_n3_cs1_wd200_s2/val_best.pt       gagal 5/60 (berhenti>3s 5) zona {'tikungan': 5} | cost terminal < cost lanjut: 5/5
+  runs/car_n3_cs1_wd200_s3/val_best.pt       gagal 11/60 (berhenti>3s 11) zona {'tikungan': 11} | cost terminal < cost lanjut: 11/11
+  runs/car_n3_cs2_wd100_s1/val_best.pt       gagal 8/60 (berhenti>3s 8) zona {'tikungan': 8} | cost terminal < cost lanjut: 8/8
+  runs/car_n3_cs2_wd100_s2/val_best.pt       gagal 24/60 (berhenti>3s 24) zona {'tikungan': 24} | cost terminal < cost lanjut: 24/24
+  runs/car_n3_cs2_wd100_s3/val_best.pt       gagal 3/60 (berhenti>3s 3) zona {'tikungan': 3} | cost terminal < cost lanjut: 3/3
+  runs/car_n3_cs2_wd200_s1/val_best.pt       gagal 1/60 (berhenti>3s 1) zona {'tikungan': 1} | cost terminal < cost lanjut: 1/1
+  runs/car_n3_cs2_wd200_s2/val_best.pt       gagal 17/60 (berhenti>3s 17) zona {'tikungan': 16, 'lurus': 1} | cost terminal < cost lanjut: 17/17
+  runs/car_n3_cs2_wd200_s3/val_best.pt       gagal 11/60 (berhenti>3s 11) zona {'tikungan': 11} | cost terminal < cost lanjut: 11/11

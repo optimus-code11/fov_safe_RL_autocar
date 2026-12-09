@@ -1,0 +1,3 @@
+-> deploy/models/policy_car_n3_cs1_wd200_s1.npz  (symmetric=True, delta_max=25.0 deg)
+-> D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\deploy\lane_obs.py (salinan lane_obs.py)
+-> deploy/models/policy_car_n3_cs1_wd200_s1.npz; gerbang LOLOS (rasio 1.89, rayapan 0.08); test_deploy: ['1500 langkah (27 tanpa lock): max |obs deploy - obs sim| = 1.19e-07, max |delta deploy - delta sim| = 4.47e-08 rad', 'filter orde-1: beta = 0.0', '[OK] deploy/rl_steer.py identik dengan simulator (< 1e-6)']

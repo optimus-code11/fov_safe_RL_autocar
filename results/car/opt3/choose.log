@@ -1,0 +1,1 @@
+terpilih: car_n3_cs1_wd200 s1 (runs/car_n3_cs1_wd200_s1/ckpt_0350.pt), kriteria {'1_cte': True, '2_halus': True, '3_osc': True, '4_lock': True, '5_gagal': False} | CTE 4.03 HE 13.36 rate 4.7 sd_dd 0.38 osc[0.2-1Hz] maks 1.61 putus 58.9 berhenti 1.22 gagal 5% lulus 78% HEtikungan(geo) rms 8.4 maks 14.2

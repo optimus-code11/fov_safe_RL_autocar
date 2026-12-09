@@ -1,0 +1,14 @@
+lintasan nyata: 130 episode, 142 s
+  stanley:1.0                              CTE 4.18 HE 12.58 rate 11.6 sd_dd 1.13 osc[0.2-1Hz] maks 0.80 putus 55.7 berhenti 1.90 gagal 0% lulus 100% HEtikungan(geo) rms 6.6 maks 10.0
+  runs/car_n3_cs1_wd100_s1/val_best.pt     CTE 3.92 HE 13.09 rate 6.5 sd_dd 0.58 osc[0.2-1Hz] maks 1.12 putus 52.9 berhenti 1.00 gagal 0% lulus 100% HEtikungan(geo) rms 6.3 maks 10.4
+  runs/car_n3_cs1_wd100_s2/val_best.pt     CTE 7.58 HE 17.18 rate 3.9 sd_dd 0.32 osc[0.2-1Hz] maks 0.71 putus 57.9 berhenti 1.10 gagal 0% lulus 0% HEtikungan(geo) rms 15.4 maks 26.6
+  runs/car_n3_cs1_wd100_s3/val_best.pt     CTE 7.22 HE 17.71 rate 5.3 sd_dd 0.48 osc[0.2-1Hz] maks 0.80 putus 66.0 berhenti 1.50 gagal 0% lulus 0% HEtikungan(geo) rms 15.8 maks 25.5
+  runs/car_n3_cs1_wd200_s1/val_best.pt     CTE 4.10 HE 12.83 rate 4.5 sd_dd 0.36 osc[0.2-1Hz] maks 1.14 putus 55.0 berhenti 1.80 gagal 0% lulus 100% HEtikungan(geo) rms 6.2 maks 9.9
+  runs/car_n3_cs1_wd200_s2/val_best.pt     CTE 4.01 HE 12.95 rate 4.2 sd_dd 0.33 osc[0.2-1Hz] maks 1.49 putus 54.4 berhenti 1.10 gagal 0% lulus 100% HEtikungan(geo) rms 6.8 maks 10.8
+  runs/car_n3_cs1_wd200_s3/val_best.pt     CTE 4.40 HE 14.91 rate 4.5 sd_dd 0.38 osc[0.2-1Hz] maks 0.83 putus 51.8 berhenti 0.70 gagal 0% lulus 100% HEtikungan(geo) rms 10.3 maks 15.2
+  runs/car_n3_cs2_wd100_s1/val_best.pt     CTE 4.56 HE 14.36 rate 6.2 sd_dd 0.60 osc[0.2-1Hz] maks 0.93 putus 55.8 berhenti 0.90 gagal 0% lulus 90% HEtikungan(geo) rms 8.8 maks 13.4
+  runs/car_n3_cs2_wd100_s2/val_best.pt     CTE 4.01 HE 16.40 rate 6.3 sd_dd 0.52 osc[0.2-1Hz] maks 1.22 putus 59.0 berhenti 1.30 gagal 0% lulus 100% HEtikungan(geo) rms 12.4 maks 18.1
+  runs/car_n3_cs2_wd100_s3/val_best.pt     CTE 4.23 HE 12.53 rate 5.5 sd_dd 0.45 osc[0.2-1Hz] maks 1.22 putus 55.9 berhenti 1.60 gagal 0% lulus 100% HEtikungan(geo) rms 6.1 maks 9.7
+  runs/car_n3_cs2_wd200_s1/val_best.pt     CTE 5.53 HE 10.31 rate 8.1 sd_dd 0.59 osc[0.2-1Hz] maks 1.01 putus 35.3 berhenti 0.50 gagal 0% lulus 0% HEtikungan(geo) rms 6.3 maks 12.2
+  runs/car_n3_cs2_wd200_s2/val_best.pt     CTE 5.28 HE 16.60 rate 3.9 sd_dd 0.36 osc[0.2-1Hz] maks 0.53 putus 65.0 berhenti 1.50 gagal 0% lulus 0% HEtikungan(geo) rms 12.8 maks 19.4
+  runs/car_n3_cs2_wd200_s3/val_best.pt     CTE 4.64 HE 14.76 rate 5.8 sd_dd 0.57 osc[0.2-1Hz] maks 0.57 putus 56.8 berhenti 1.20 gagal 0% lulus 90% HEtikungan(geo) rms 10.3 maks 15.4

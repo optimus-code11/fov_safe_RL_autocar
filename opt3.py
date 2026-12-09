@@ -742,8 +742,9 @@ def fail_sections(st):
         rc_s = "–" if is_st or not lf else f"{med([r['R_cont_own'] for r in lf]):.0f}"
         lam_s = "–" if np.isnan(lam) else f"{lam:.1f}"
         gain_s = "–" if is_st or not lf else f"{med(gain):+.0f}"
-        L.append(f"| {run} | {len(lf)}/{N_VAL} | {med([r['n_rem'] for r in lf]):.0f} | {med([r['C_cont'] for r in lf]):.1f} | "
-                 f"{cheaper}/{len(lf)} | {med([r['C_cont_disc'] for r in lf]):.1f} | {rr_s} | {rc_s} | {lam_s} | {gain_s} |")
+        mf = lambda k, f: f"{med([r[k] for r in lf]):{f}}" if lf else "–"   # noqa: E731
+        L.append(f"| {run} | {len(lf)}/{N_VAL} | {mf('n_rem', '.0f')} | {mf('C_cont', '.1f')} | "
+                 f"{cheaper}/{len(lf)} | {mf('C_cont_disc', '.1f')} | {rr_s} | {rc_s} | {lam_s} | {gain_s} |")
     L += ["", "Usulan (belum diterapkan, menunggu keputusan): cost terminal sebanding sisa episode, misalnya "
           "c_term = c_maks × sisa langkah dengan c_maks = 1 (batas atas cost indikator) atau = laju cost terburuk Stanley "
           f"({gs['c_rate_max']:.3f}); penalti reward gagal juga sebanding sisa langkah (mis. |laju reward run| × sisa langkah), "
@@ -786,6 +787,8 @@ def report(_):
     yes = lambda b: "✓" if b else "✗"   # noqa: E731
     L += [f"Model terpilih: **{ch['chosen']['variant']} s{ch['chosen']['seed']}** ({ck_ch} = `{os.path.basename(ch['chosen']['ck'])}`)"
           + (f" -> `{ex['npz']}`" if ex else ""), ""]
+    if os.path.exists(f"{OUT}/ringkasan.md"):            # temuan yang ditulis tangan (interpretasi tabel di bawah)
+        L += [open(f"{OUT}/ringkasan.md", encoding="utf-8").read().strip(), ""]
     L += ["Pemilihan (set validasi car_n3, 60 path, seed 99000+; bukan set uji 40 path, bukan lintasan nyata): gerbang gain statis "
           "-> (1) RMS CTE ≤ Stanley -> (2) laju setir dan sd(Δδ)/frame ≤ 1.2× Stanley -> (3) osilasi 0.2–1 Hz ≤ 2° -> "
           "(4) lock putus dan berhenti per episode ≤ Stanley -> (5) episode gagal ≤ Stanley + 2 poin -> RMS CTE terkecil. "
