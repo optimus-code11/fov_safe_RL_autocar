@@ -1,0 +1,12 @@
+car_n3_cs1_wd100_s1: ckpt_0025.pt | kriteria 11101 | gagal 1/60 [0-9 %] CTE 3.86
+car_n3_cs1_wd100_s2: ckpt_0250.pt | kriteria 11100 | gagal 28/60 [35-59 %] CTE 4.25
+car_n3_cs1_wd100_s3: ckpt_0025.pt | kriteria 11000 | gagal 30/60 [38-62 %] CTE 4.16
+car_n3_cs1_wd200_s1: ckpt_0350.pt | kriteria 11110 | gagal 3/60 [2-14 %] CTE 4.03
+car_n3_cs1_wd200_s2: ckpt_0350.pt | kriteria 11100 | gagal 5/60 [4-18 %] CTE 3.95
+car_n3_cs1_wd200_s3: ckpt_0025.pt | kriteria 11100 | gagal 11/60 [11-30 %] CTE 3.78
+car_n3_cs2_wd100_s1: ckpt_0025.pt | kriteria 11100 | gagal 8/60 [7-24 %] CTE 3.94
+car_n3_cs2_wd100_s2: ckpt_0200.pt | kriteria 11100 | gagal 24/60 [29-53 %] CTE 3.32
+car_n3_cs2_wd100_s3: last.pt | kriteria 11110 | gagal 3/60 [2-14 %] CTE 4.18
+car_n3_cs2_wd200_s1: ckpt_0300.pt (sebelumnya ckpt_0350.pt) | kriteria 01111 | gagal 1/60 [0-9 %] CTE 5.79
+car_n3_cs2_wd200_s2: ckpt_0025.pt | kriteria 11100 | gagal 17/60 [19-41 %] CTE 4.02
+car_n3_cs2_wd200_s3: ckpt_0025.pt | kriteria 11100 | gagal 11/60 [11-30 %] CTE 3.97

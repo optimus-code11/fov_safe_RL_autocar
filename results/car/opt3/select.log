@@ -1,0 +1,116 @@
+runs/car_n3_cs1_wd100_s1: gerbang 10/21, 164 s -> ckpt_0025.pt kriteria {'1_cte': True, '2_halus': True, '3_osc': True, '4_lock': False} | CTE 3.86 HE 13.74 rate 7.0 sd_dd 0.64 osc[0.2-1Hz] maks 1.37 putus 61.8 berhenti 1.35 gagal 2% lulus 78% HEtikungan(geo) rms 8.3 maks 14.1
+runs/car_n3_cs1_wd100_s2: gerbang 18/21, 222 s -> ckpt_0250.pt kriteria {'1_cte': True, '2_halus': True, '3_osc': True, '4_lock': False} | CTE 4.25 HE 14.85 rate 3.2 sd_dd 0.27 osc[0.2-1Hz] maks 1.94 putus 55.4 berhenti 1.62 gagal 47% lulus 42% HEtikungan(geo) rms 13.9 maks 19.2
+runs/car_n3_cs1_wd100_s3: gerbang 14/21, 220 s -> ckpt_0025.pt kriteria {'1_cte': True, '2_halus': True, '3_osc': False, '4_lock': False} | CTE 4.16 HE 15.25 rate 4.1 sd_dd 0.37 osc[0.2-1Hz] maks 2.22 putus 55.7 berhenti 1.78 gagal 50% lulus 37% HEtikungan(geo) rms 13.7 maks 18.8
+runs/car_n3_cs1_wd200_s1: gerbang 12/21, 206 s -> ckpt_0350.pt kriteria {'1_cte': True, '2_halus': True, '3_osc': True, '4_lock': True} | CTE 4.03 HE 13.36 rate 4.7 sd_dd 0.38 osc[0.2-1Hz] maks 1.61 putus 58.9 berhenti 1.22 gagal 5% lulus 78% HEtikungan(geo) rms 8.4 maks 14.2
+runs/car_n3_cs1_wd200_s2: gerbang 8/21, 123 s -> ckpt_0350.pt kriteria {'1_cte': True, '2_halus': True, '3_osc': True, '4_lock': False} | CTE 3.95 HE 13.73 rate 4.0 sd_dd 0.33 osc[0.2-1Hz] maks 1.32 putus 62.1 berhenti 1.53 gagal 8% lulus 73% HEtikungan(geo) rms 8.9 maks 14.9
+runs/car_n3_cs1_wd200_s3: gerbang 10/21, 150 s -> ckpt_0025.pt kriteria {'1_cte': True, '2_halus': True, '3_osc': True, '4_lock': False} | CTE 3.78 HE 14.47 rate 4.1 sd_dd 0.39 osc[0.2-1Hz] maks 0.82 putus 62.3 berhenti 1.38 gagal 18% lulus 65% HEtikungan(geo) rms 11.0 maks 16.1
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\opt3.py", line 125, in _val_job
+    from car_env import CarEnv, PiStanley, run_car_episode
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\car_env.py", line 24, in <module>
+    from fov_env import FovPathEnv
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\fov_env.py", line 21, in <module>
+    from path_utils import RefPath, random_waypoints, wrap_to_pi
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\path_utils.py", line 3, in <module>
+    from scipy.interpolate import PchipInterpolator
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\interpolate\__init__.py", line 192, in <module>
+    from ._interpolate import *
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\interpolate\_interpolate.py", line 9, in <module>
+    import scipy.special as spec
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\special\__init__.py", line 793, in <module>
+    from ._support_alternative_backends import *
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\special\_support_alternative_backends.py", line 8, in <module>
+    from scipy._lib._array_api import (
+    ...<2 lines>...
+    )
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\_lib\_array_api.py", line 24, in <module>
+    from scipy._lib.array_api_compat import (
+    ...<16 lines>...
+    )
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\_lib\array_api_compat\numpy\__init__.py", line 9, in <module>
+    __all__ = clone_module("numpy", globals())
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\scipy\_lib\array_api_compat\_internal.py", line 64, in clone_module
+    exec(f"from {mod.__name__} import *", objs)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=20644, pipe_handle=1460)
+    ^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1421, in _handle_fromlist
+  File "<frozen importlib._bootstrap>", line 1423, in _handle_fromlist
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\__init__.py", line 746, in __getattr__
+    import numpy.testing as testing
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\__init__.py", line 12, in <module>
+    from ._private.utils import *
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 89, in <module>
+    IS_WASM = platform.machine() in ["wasm32", "wasm64"]
+              ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\platform.py", line 1127, in machine
+    return uname().machine
+           ~~~~~^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\platform.py", line 1016, in uname
+    release, version, csd, ptype = win32_ver()
+                                   ~~~~~~~~~^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\platform.py", line 467, in win32_ver
+    version, csd, ptype, is_client = _win32_ver(version, csd, ptype)
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\platform.py", line 434, in _win32_ver
+    version = _syscmd_ver()[2]
+              ~~~~~~~~~~~^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\platform.py", line 304, in _syscmd_ver
+    info = subprocess.check_output(cmd,
+                                   stdin=subprocess.DEVNULL,
+    ...<2 lines>...
+                                   encoding="locale",
+                                   shell=True)
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\subprocess.py", line 1532, in _execute_child
+    comspec = os.environ.get('ComSpec')
+  File "<frozen _collections_abc>", line 795, in get
+  File "<frozen os>", line 706, in __getitem__
+  File "<frozen os>", line 779, in encodekey
+MemoryError
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\opt3.py", line 534, in <module>
+    main()
+    ~~~~^^
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\opt3.py", line 529, in main
+    {"val_ref": val_ref, "select": select, "choose": choose, "real": real, "clean": clean, "export": export,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "report": report}[a.cmd](a)
+     ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\Semester 7\IK5127 Artificial Intelligence for Autonomous System\Final_Project\fov_safe_rl\opt3.py", line 177, in select
+    rows = p.map(_val_job, [(ck, i) for ck in ok for i in range(N_VAL)], chunksize=2)
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\LENOVO\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\pool.py", line 774, in get
+    raise self._value
+MemoryError
