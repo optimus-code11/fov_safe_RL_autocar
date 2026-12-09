@@ -181,6 +181,9 @@ class CarEnv(FovPathEnv):
         self.obsb = ObsBuilder(self.rho, self.alpha_max, self.delta_max_nom, cfg.obs_version, self.kappa_max)
         self.lost = 0
         self._held = None
+        self._drop_left = 0                  # sisa frame burst lock putus (noise Des 2026)
+        self._jump_left, self._jump_ang = 0, 0.0
+        self.curve_w = 0.0
         self.m = self._measure(self.state)
         self.lane = self._detect(self.state)
         self.lost = 0 if self.lane.has_lock else 1
@@ -229,6 +232,11 @@ class CarEnv(FovPathEnv):
             ok = (frac > 0) & (vis_len >= c.min_aspect * c.dash_width) & \
                  (vis_len * c.dash_width >= c.min_area_ratio * c.cfg_dash_length * c.dash_width)
             nk = self.noise_k
+            if ok.any():                                         # bobot tikungan dari stiker terlihat terdekat (geometris)
+                i_n = np.flatnonzero(ok)[np.argmin(cX[ok])]
+                a_n = abs(math.degrees(wrap_to_pi(ang[i_n])))
+                lo, hi = c.curve_ang_lo_deg, c.curve_ang_hi_deg
+                self.curve_w = min(1.0, max(0.0, (a_n - lo) / max(hi - lo, 1e-6)))
             for i in np.flatnonzero(ok):
                 v_ = vis[i]
                 p = np.array([SX[i, v_].mean(), SY[i, v_].mean()])
@@ -250,6 +258,7 @@ class CarEnv(FovPathEnv):
                 if not self._roi_ok(p):                  # ROI deteksi (Opsi B), diterapkan pada pusat terukur
                     continue
                 dashes.append((p, d))
+        dashes = self._real_noise(dashes)
         lane = self.finish(dashes, rho=self.rho)
         self.lane0 = l0 = self.finish0(dashes0, rho=self.rho)
         if l0.has_lock:
@@ -258,6 +267,35 @@ class CarEnv(FovPathEnv):
             lane.cte += c.bias_cte
             lane.he += math.radians(c.bias_he_deg)
         return lane
+
+    def _real_noise(self, dashes):
+        """Noise kondisi nyata Des 2026 pada stiker TERUKUR (detektor bersih tidak terpengaruh): burst lock putus dan
+        lompatan garis (rotasi di sekitar stiker terdekat), keduanya lebih sering di tikungan. Bilangan acak hanya
+        ditarik bila kenopnya aktif -> preset lama identik."""
+        c, r = self.cfg.car, self.np_random
+        nk, w = self.noise_k, self.curve_w
+        if c.drop_p0 > 0 or c.drop_p1 > 0:
+            if self._drop_left == 0 and r.random() < min(1.0, nk * (c.drop_p0 + (c.drop_p1 - c.drop_p0) * w)):
+                pmf = np.asarray(c.drop_len_pmf, dtype=float)
+                self._drop_left = 1 + int(r.choice(len(pmf), p=pmf / pmf.sum()))
+            if self._drop_left > 0:
+                self._drop_left -= 1
+                return []
+        if (c.jump_p0 > 0 or c.jump_p1 > 0) and dashes:
+            if self._jump_left == 0 and r.random() < min(1.0, nk * (c.jump_p0 + (c.jump_p1 - c.jump_p0) * w)):
+                self._jump_left = int(r.integers(c.jump_len[0], c.jump_len[1] + 1))
+                self._jump_ang = math.radians(r.uniform(*c.jump_deg)) * (1.0 if r.random() < 0.5 else -1.0)
+            if self._jump_left > 0:
+                self._jump_left -= 1
+                cj, sj = math.cos(self._jump_ang), math.sin(self._jump_ang)
+                R = np.array([[cj, -sj], [sj, cj]])
+                p1 = min(dashes, key=lambda t: t[0][0])[0].copy()
+                out = []
+                for p, d in dashes:
+                    d2 = R @ d
+                    out.append((p1 + R @ (p - p1), -d2 if d2[0] < 0 else d2))
+                return out
+        return dashes
 
     def _roi_ok(self, p):
         yh, x0, x1 = self.roi if hasattr(self, "roi") else (None, None, None)

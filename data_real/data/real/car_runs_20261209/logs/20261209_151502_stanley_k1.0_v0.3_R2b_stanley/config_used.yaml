@@ -1,0 +1,117 @@
+camera:
+  backend: picamera2
+  device: 0
+  width: 640
+  height: 360
+  raw_size:
+  - 2304
+  - 1296
+  fps: 30
+  lens_position: 2.5
+  hflip: false
+  vflip: false
+  calib_file: calib/camera_calib.yaml
+checkerboard:
+  inner_cols: 9
+  inner_rows: 6
+  square_m: 0.025
+apriltag:
+  family: tag36h11
+  tag_size_m: 0.042
+  quad_decimate: 1.0
+  layout:
+    0:
+    - 0.514
+    - 0.134
+    1:
+    - 0.514
+    - -0.118
+    2:
+    - 0.332
+    - -0.116
+    3:
+    - 0.332
+    - 0.135
+  max_rms_mm: 8.0
+bev:
+  file: calib/bev.yaml
+  x_min_m: 0.0
+  x_max_m: 0.9
+  y_half_width_m: 0.4
+  ppm: 400
+lane:
+  detector: hsv
+  yolo_model: models/lane_best.pt
+  yolo_conf: 0.25
+  yolo_imgsz: 320
+  hsv_low:
+  - 5
+  - 55
+  - 70
+  hsv_high:
+  - 40
+  - 255
+  - 255
+  dash_length_m: 0.06
+  dash_width_m: 0.015
+  min_area_ratio: 0.1
+  max_area_ratio: 3.0
+  min_aspect: 1.5
+  lane_offset_m: 0.0
+  max_jump_m: 0.1
+  lost_frames_stop: 8
+vehicle:
+  wheelbase_m: 0.145
+  track_m: 0.16
+  max_steer_deg: 25
+  drive_type: ackermann
+controller:
+  source: local
+  type: stanley
+  k: 1.0
+  k_soft: 0.1
+  heading_gain: 1.0
+  steer_rate_deg_s: 200
+  v_max_mps: 0.3
+  v_min_mps: 0.12
+  slow_cte_gain: 4.0
+  slow_he_gain: 1.0
+  blf:
+    rho_m: 0.4
+    alpha_bar_deg: 33
+    kb: 1.0
+actuator:
+  protocol: supervisor
+  port: /dev/ttyUSB0
+  baud: 115200
+  boot_wait_s: 4.0
+  servo_center_us: 1500
+  servo_us_per_deg: 4.0
+  servo_us_per_deg_left: 2.0
+  servo_us_per_deg_right: 6.0
+  steer_sign: -1
+  mps_per_rpm: 0.00647
+  rpm_min: 75
+  rpm_max: 400
+  motor_sign: 1
+  pwm_deadband: 70
+  pwm_per_mps: 400
+  pwm_max: 200
+udp:
+  simulink_ip: 172.25.109.86
+  simulink_port: 5005
+  local_port: 5006
+  timeout_s: 0.3
+logging:
+  dir: runs
+  record_video: true
+yolo:
+  model: models/best_ncnn_model
+  imgsz: 320
+  conf: 0.5
+  enable_in_controller: false
+  stop_classes:
+  - stop
+  - obstacle
+  stop_min_box_h_frac: 0.25
+  every_n_frames: 3

@@ -1,0 +1,34 @@
+# Uji mobil nyata 7 dan 9 Desember 2026: data dan temuan
+
+Isi folder:
+- `logs/<run>/log.csv` dan `config_used.yaml`: log per frame dari Pi (`~/stanley_field_v5/runs/`). Video tidak disertakan karena ukurannya.
+- `tools/`: skrip analisis. Jalankan dari dalam `logs/`, misalnya `cd logs && python ../tools/metrik_jendela_0_9s.py`.
+- `metrik_semua_run.txt`, `metrik_jendela_0_9s.txt`: hasil skrip tersebut.
+- `perbandingan_R2.png`: CTE, HE, δ, dan spektrum δ untuk Stanley, CAPS s5, dan opt_a s2 pada 0–9.5 s pertama.
+
+## Setelan yang dipakai di Pi
+
+- Kode: `~/stanley_field_v5` (dari supervisor; simulator dibangun dari versi ini) ditambah patch `deploy/stanley_field_rl.patch`, `rl_steer.py`, dan `lane_obs.py`.
+- Model: `policy_car_opt2_caps_s5.npz` dan `policy_car_opt_a_s2.npz`, dengan `--rl-v 0.11`.
+- `lane_detector.py` v5 setara dengan `LaneFinish`, dengan dua tambahan: kernel closing `close_m`, dan aturan |CTE| > `max_cte_m` (0.20 m) dianggap lock hilang.
+- Stanley di Pi: `stanley_steer(cte, he, v_ref, k=1, k_soft=0.1, heading_gain=1)` dengan **v_ref = speed_profile(...) ≈ 0.25–0.28 m/s** (v_max 0.3), padahal kecepatan nyata ≈ 0.11 m/s karena rpm_min 75.
+- Mode headless dengan `--auto-start 3`.
+
+## Kualitas data
+
+- Run 9 Des: lock putus-sambung di tengah lintasan untuk semua controller, termasuk Stanley (lock 60–67%), karena cahaya redup dan gambar kabur. Beberapa run RL diangkat tangan di tengah (v_meas melonjak ke 1–3 m/s).
+- Karena itu perbandingan yang adil hanya pada 0.5–9 s pertama (lurus dan belokan pertama), untuk run dengan lock ≥ 90% di rentang itu.
+
+| Controller | n run | RMS CTE | RMS HE | laju setir | dδ/dCTE per frame |
+|---|---|---|---|---|---|
+| Stanley k=1 | 4 (9 Des) | 2.3–3.0 cm | 9–11° | 5–10 °/s | 1.0–1.8 °/cm |
+| CAPS s5 | 5 | 2.6–3.4 cm | 8.5–10.5° | 7–15 °/s | 1.5–2.4 °/cm |
+| opt_a s2 | 2 | 3.1–3.5 cm | 3–10° | 12–22 °/s | osilasi ±20° @ ~0.4 Hz |
+
+## Temuan
+
+1. **Bug deploy: state RL merayap sebelum mobil jalan.** Selama hitungan mundur auto-start, mobil diam dan policy terus dihitung, dengan `delta_sent`/`a_prev` diumpan balik. Contoh: CTE −2.5 cm dan HE 0 menghasilkan opt_a_s2 −3° → −21° dalam 0.4 s, dan caps_s5 −6 sampai −12°. Stanley tetap −1°. `rl.reset()` hanya dipanggil saat tombol `g`. Perbaikan di Pi: panggil `rl.reset()` setiap frame selama `not armed`.
+2. **Noise deteksi nyata lebih besar dari asumsi.** Di lintasan lurus, sd(ΔHE) 2.5–3.4° dan sd(ΔCTE) 1.0–1.3 cm per frame, setara noise putih σ ≈ 2° dan 0.8 cm. Run 7 Des (cahaya lebih baik): sd(ΔHE) ≈ 1.3°, sd(ΔCTE) ≈ 0.5 cm. Di tikungan tajam HE melompat 15–25° antar frame. Perubahan δ dijelaskan oleh perubahan input dengan R² ≈ 0.9, jadi "gelisah" berasal dari noise deteksi yang diteruskan, dan CAPS memperkuatnya sekitar 1.3× dibanding Stanley.
+3. **Gain statis policy tinggi**, sekitar 3–5 °/cm (CAPS) dan sekitar 8 °/cm (opt_a), dibanding Stanley di Pi sekitar 1.5 °/cm (karena v_ref ≈ 0.28).
+4. **opt_a_s2 berosilasi sendiri** ±20° pada sekitar 0.4 Hz walaupun CTE/HE kecil. Pada R1, 48% energi δ berada di atas 1 Hz.
+5. **Baseline Stanley di simulator tidak sama dengan Stanley di Pi** (simulator memakai v = 0.11, Pi memakai v_ref ≈ 0.28), sehingga Stanley di simulator lebih agresif.

@@ -1,0 +1,19 @@
+20261207_125600 R1_stanley    T 40.0 lock 96.8 CTErms 7.6 max19.7 HErms 13.9 |d|max 23.4 osc 0.5@1.4 HF 5.4% rate 17.5 rev/s 3.2 dHEstd 4.0 dCTEstd1.38 gain_vs_st0.81 r0.94 dt95   35ms
+20261207_125652 R1_caps_s5    T 36.3 lock 95.0 CTErms 4.8 max15.3 HErms 16.3 |d|max 21.4 osc 0.3@1.2 HF 2.4% rate 19.1 rev/s 5.5 dHEstd 2.6 dCTEstd1.50 gain_vs_st1.44 r0.97 dt95   35ms
+20261207_125740 R1_opt_a_s2   T 31.7 lock100.0 CTErms 5.1 max 9.9 HErms 20.9 |d|max 23.0 osc 0.7@1.3 HF39.6% rate 37.8 rev/s12.8 dHEstd 2.2 dCTEstd2.40 gain_vs_st0.62 r0.63 dt95   35ms
+20261209_144455 R2_stanley    T 10.8 lock 91.3 CTErms 3.1 max 8.9 HErms 13.2 |d|max 15.8 osc 0.4@1.2 HF 5.1% rate  7.7 rev/s 1.9 dHEstd 3.0 dCTEstd1.20 gain_vs_st1.03 r0.93 dt95   35ms
+20261209_144619_rl_k1.0_v0.3_R2_caps_s5 no motion
+20261209_144722_rl_k1.0_v0.3_R2_opt_a_s2 no motion
+20261209_144851 R2_caps_s5    T 29.3 lock 33.8 CTErms 3.3 max10.8 HErms 11.8 |d|max 19.9 osc 0.1@1.0 HF 4.6% rate  2.7 rev/s 0.9 dHEstd 3.3 dCTEstd1.28 gain_vs_st1.31 r0.98 dt95   35ms
+20261209_144952 R2_opt_a_s2   T 18.6 lock 95.0 CTErms 3.8 max 9.5 HErms  6.0 |d|max 25.0 osc 0.5@1.0 HF 3.3% rate  8.1 rev/s 0.2 dHEstd 1.1 dCTEstd0.55 gain_vs_st1.77 r0.89 dt95   35ms
+20261209_150247 R2b_stanley   T 40.0 lock 95.8 CTErms 4.6 max16.8 HErms 11.1 |d|max 18.6 osc 0.1@1.1 HF 1.6% rate  6.2 rev/s 2.1 dHEstd 2.5 dCTEstd1.06 gain_vs_st1.22 r0.82 dt95   35ms
+20261209_150701 R2b_stanley   T 40.0 lock 66.9 CTErms 5.8 max20.0 HErms 15.5 |d|max 20.8 osc 0.4@1.1 HF 5.3% rate 14.4 rev/s 3.7 dHEstd 3.6 dCTEstd1.71 gain_vs_st1.06 r0.91 dt95   35ms
+20261209_151502 R2b_stanley   T 39.8 lock 59.6 CTErms 5.7 max20.0 HErms 15.0 |d|max 24.2 osc 1.1@1.1 HF10.4% rate 16.2 rev/s 3.0 dHEstd 3.7 dCTEstd1.49 gain_vs_st0.97 r0.87 dt95   35ms
+20261209_151653 R2_caps_s5    T 30.2 lock 70.0 CTErms 4.9 max18.4 HErms 13.9 |d|max 25.0 osc 0.3@1.0 HF 4.6% rate  9.7 rev/s 2.6 dHEstd 3.7 dCTEstd1.44 gain_vs_st1.22 r0.89 dt95   35ms
+20261209_151809 R2_opt_a_s2   T  9.9 lock 93.3 CTErms 3.1 max10.0 HErms 10.7 |d|max 25.0 osc 1.5@1.1 HF 5.7% rate 19.9 rev/s 1.2 dHEstd 2.7 dCTEstd1.23 gain_vs_st2.35 r0.89 dt95   35ms
+20261209_151950 R2_opt_a_s2   T 25.6 lock 48.6 CTErms 9.5 max20.0 HErms 29.6 |d|max 25.0 osc 2.4@1.1 HF 6.5% rate 41.7 rev/s 2.9 dHEstd13.7 dCTEstd2.39 gain_vs_st0.48 r0.65 dt95   35ms
+20261209_152118 R2_caps_s5    T 40.0 lock 60.8 CTErms 5.4 max19.0 HErms 14.2 |d|max 25.0 osc 0.4@1.1 HF 3.4% rate 11.3 rev/s 1.9 dHEstd 3.1 dCTEstd1.43 gain_vs_st1.04 r0.96 dt95   35ms
+20261209_152721 R2_caps_s5    T 39.5 lock 45.1 CTErms 6.0 max18.8 HErms 16.2 |d|max 25.0 osc 1.3@1.1 HF 7.3% rate 26.2 rev/s 3.4 dHEstd 7.2 dCTEstd2.32 gain_vs_st0.89 r0.94 dt95   35ms
+20261209_153016 R2_caps_s5    T 32.7 lock 67.2 CTErms 9.9 max20.0 HErms 32.0 |d|max 25.0 osc 2.1@1.7 HF 9.8% rate 37.2 rev/s 3.1 dHEstd10.7 dCTEstd2.33 gain_vs_st0.64 r0.96 dt95   36ms
+20261209_153242 R2_caps_s5    T 10.7 lock 91.3 CTErms 3.8 max 9.9 HErms 12.5 |d|max 17.3 osc 0.2@3.6 HF 9.2% rate  9.0 rev/s 2.4 dHEstd 4.3 dCTEstd1.70 gain_vs_st1.50 r0.88 dt95   35ms
+20261209_153349 R2_caps_s5    T 24.2 lock 47.2 CTErms 6.6 max19.0 HErms 21.2 |d|max 25.0 osc 0.9@1.3 HF 8.9% rate 34.1 rev/s 3.5 dHEstd11.7 dCTEstd2.97 gain_vs_st0.83 r0.97 dt95   35ms

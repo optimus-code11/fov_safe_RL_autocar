@@ -149,7 +149,22 @@ class CarConfig:
     spike_prob: float = 0.05            # peluang per stiker per frame: kontur "rusak"
     spike_pos: float = 0.01             # [m] std posisi saat spike
     spike_dir_deg: float = 20.0         # [deg] std arah saat spike
-    noise_scale_range: tuple = (1.0, 1.0)  # DR: pengali semua noise
+    noise_scale_range: tuple = (1.0, 1.0)  # DR: pengali semua noise (juga peluang drop_* / jump_* di bawah)
+    # --- noise kondisi nyata Des 2026 (noise_calib.py, results/car/noise_dec/; semua 0 = MATI = perilaku lama).
+    # Bobot tikungan w = clip((|sudut geometris stiker terdekat thd mobil| - lo) / (hi - lo), 0, 1).
+    curve_ang_lo_deg: float = 10.0
+    curve_ang_hi_deg: float = 15.0
+    # lock putus-sambung: peluang per frame sebuah burst dimulai = p0 + (p1 - p0) w; selama burst detektor tidak
+    # melihat stiker (dashes kosong -> LaneFinish tanpa lock, last_cte tidak berubah, sama seperti HSV gagal di Pi)
+    drop_p0: float = 0.0
+    drop_p1: float = 0.0
+    drop_len_pmf: tuple = (0.62, 0.15, 0.08, 0.0375, 0.0375, 0.0375, 0.0375)   # panjang burst 1..7 frame (log 9 Des)
+    # lompatan garis: semua stiker terukur diputar sebesar J di sekitar stiker terdekat p1 selama jump_len frame
+    # (log 9 Des: dCTE/dHE = -0.39 cm/deg = garis berputar di sekitar X ~ 0.22 m), |J| ~ U(jump_deg), tanda acak
+    jump_p0: float = 0.0
+    jump_p1: float = 0.0
+    jump_deg: tuple = (12.0, 25.0)
+    jump_len: tuple = (1, 3)
     bias_cte: float = 0.0               # [m] bias statis pengukuran (opsional; log: +0.011 di awal)
     bias_he_deg: float = 0.0            # [deg] (log: -2.8 di awal)
     # --- batas FOV untuk cost RL (alpha geometris di jarak rho). Visibilitas detektor tetap dari kamera.
@@ -315,6 +330,19 @@ def car_opt_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_OPT), kw)
 
 
+# --- Noise kondisi nyata Des 2026 (noise_calib.py, results/car/noise_dec/noise_report.md): car_opt + lock putus-sambung dan
+# lompatan garis di tikungan, dikalibrasi dengan Stanley k = 1 pada log 9 Des (cahaya redup). Noise putih per stiker lama
+# sudah setara log (sd dHE 3.3 vs 2.5-3.2 deg/frame) dan tidak diubah. DR noise diperlebar ke bawah (x0.5) agar
+# mencakup kondisi cahaya baik 7 Des.
+NOISE_DEC = dict(drop_p0=0.018, drop_p1=0.18, jump_p1=0.05)
+TRAIN_N2 = dict(TRAIN_OPT, noise_scale_range=(0.5, 1.5), **NOISE_DEC)
+
+
+def car_n2_config(**kw) -> EnvConfig:
+    """car_opt + noise kondisi nyata Des 2026 (lock putus-sambung & lompatan HE di tikungan), DR noise x0.5-1.5."""
+    return _apply(car_train_config(**TRAIN_N2), kw)
+
+
 PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
            "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config, "car_he": car_he_config,
-           "car_opt": car_opt_config}
+           "car_opt": car_opt_config, "car_n2": car_n2_config}
