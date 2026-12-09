@@ -1,0 +1,38 @@
+## Catatan metode
+
+**Preset car_n3** = car_n2 (noise Des 2026: lock putus-sambung + lompatan garis di tikungan, DR noise ×0.5–1.5) +
+`lost_mode="resume"`. Lock hilang ≥ 8 frame membuat mobil diam (v = 0, setir ditahan; `go = lost < 8` di `stanley_field.py`).
+Mobil jalan lagi saat lock kembali dengan ramp kecepatan diulang, dan reward progres 0 selama diam. Episode gagal bila diam
+> 3 s, dengan `fail_penalty` + `c_term` yang sama seperti kegagalan lama. Frame diam tetap dihitung sebagai frame tanpa lock
+di cost FOV. Preset lama identik (`car` dan `car_n2` diuji sama sebelum/sesudah).
+
+Validasi Stanley k = 1 di car_n3 (`results/car/noise_dec/costs_car_n3.json`, `sim_n3.json`):
+
+| | gagal | berhenti per run | J_C | d_L = 0.95 × J_C |
+|---|---|---|---|---|
+| distribusi training (300 episode) | 2 % | 1.25 (0: 50 %, 1: 21 %, 2: 12 %, ≥3: 18 %) | 147.75 ± 94.0 | **140.37** |
+| lintasan nyata (100 seed noise) | 0 % | 0.81 (0: 50 %) | – | – |
+| mobil 9 Des (4 run, cahaya redup) | – | 1 / 0 / 8 / 1 | – | – |
+
+Stanley gagal 2 % (< 25 %), jadi training dilanjutkan.
+
+**`--caps-sigma` per komponen** (fitur baru; 1 nilai = perilaku lama, dan training singkat terbukti identik).
+Nilainya diambil dari sd per frame log Stanley 9 Des (jendela 0.5–9 s, pasangan frame lock), dalam satuan observasi v3:
+he/(π/4) = 0.0661 (2.97°), α/30° = 0.0500 (1.50°), cte/0.10 = 0.1215 (1.21 cm). δ_sent, a_prev, v = 0, karena ketiganya
+state internal tanpa noise ukur. Ini sd dari BEDA per frame, yaitu skala perubahan observasi antar frame yang memang
+harus diredam oleh CAPS spasial.
+
+**Patch deploy `rl.reset()` sebelum armed** (`deploy/stanley_field_rl.patch`, `pi_patch_rl_roi_delay.patch`, dan patch tambahan
+`stanley_field_rl_reset.patch` untuk Pi yang sudah dipatch). Semua `patch --dry-run` bersih pada `pi_code` dan
+`stanley_field_v5`, dan `tools/pi_dryrun.py` pada video 21 Nov berjalan tanpa error.
+**Temuan:** `rl.reset()` saja tidak menghilangkan rayapan selama hitungan mundur, karena `last_delta_sent` (keluaran RateLimiter,
+yang saat belum armed tidak dikirim ke servo) tetap diumpan balik. Simulasi 3 s diam pada CTE −2.5 cm:
+
+| policy | tanpa reset | `rl.reset()` tiap frame | `rl.reset()` + `last_delta_sent = 0` |
+|---|---|---|---|
+| caps_s5 | −7.32° | −6.78° | −4.82° (= frame pertama) |
+| opt_a_s2 | −21.28° | −6.14° | −3.29° (= frame pertama) |
+
+Usulan (belum diterapkan, menunggu keputusan): di blok yang sama, tambahkan juga `last_delta_sent = 0.0` dan
+`steer_rl.reset(0.0)`. Selama belum armed, servo tidak menerima perintah (`car.stop()`), jadi nilai nol lebih sesuai dengan
+keadaan sebenarnya.
