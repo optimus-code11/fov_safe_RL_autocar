@@ -198,7 +198,9 @@ def main():
     p.add_argument("--caps-t", type=float, default=0.0,
                    help="CAPS temporal: bobot ||mu(o_t) - mu(o_{t+1})||^2 (pasangan berurutan rollout)")
     p.add_argument("--caps-s", type=float, default=0.0, help="CAPS spasial: bobot ||mu(o) - mu(o + eps)||^2")
-    p.add_argument("--caps-sigma", type=float, default=0.05, help="std eps per komponen observasi (satuan observasi ternormalisasi)")
+    p.add_argument("--caps-sigma", type=float, nargs="+", default=[0.05],
+                   help="std eps CAPS spasial (satuan observasi ternormalisasi): 1 nilai untuk semua komponen (perilaku lama) "
+                        "atau 1 nilai per komponen observasi")
     p.add_argument("--act-filter-beta", type=float, default=None,
                    help="(preset car) filter orde-1 perintah setir: d = d_prev + beta (a d_max - d_prev); ikut di deploy")
     p.add_argument("--save-every", type=int, default=0, help="simpan ckpt_<iter>.pt tiap N iterasi (0 = tidak)")
@@ -244,6 +246,12 @@ def main():
     if use_he:
         buf.update(cost_he=torch.zeros(T, E), vh=torch.zeros(T, E))
     use_caps_t, use_caps_s = a.caps_t > 0, a.caps_s > 0
+    if len(a.caps_sigma) == 1:
+        caps_sigma = a.caps_sigma[0]                                  # skalar: sama persis dengan perilaku lama
+    elif len(a.caps_sigma) == obs_dim:
+        caps_sigma = torch.tensor(a.caps_sigma, dtype=torch.float32)
+    else:
+        raise SystemExit(f"--caps-sigma: 1 atau {obs_dim} nilai, bukan {len(a.caps_sigma)}")
     buf_next = torch.zeros(T, E, obs_dim) if use_caps_t else None     # o_{t+1} (sebelum reset) untuk CAPS temporal
     buf_obs = torch.zeros(T, E, obs_dim)
     buf_u = torch.zeros(T, E, act_dim)
@@ -366,7 +374,7 @@ def main():
                     if use_caps_t:
                         lt = ((mu - agent.actor_mean(b_next[mb])) ** 2).sum(-1).mean()
                     if use_caps_s:
-                        eps = torch.randn_like(b_obs[mb]) * a.caps_sigma
+                        eps = torch.randn_like(b_obs[mb]) * caps_sigma
                         ls = ((mu - agent.actor_mean(b_obs[mb] + eps)) ** 2).sum(-1).mean()
                     loss = loss + a.caps_t * lt + a.caps_s * ls
                     caps_log.append((float(lt), float(ls)))
