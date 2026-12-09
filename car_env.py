@@ -181,6 +181,7 @@ class CarEnv(FovPathEnv):
         self.obsb = ObsBuilder(self.rho, self.alpha_max, self.delta_max_nom, cfg.obs_version, self.kappa_max)
         self.lost = 0
         self._held = None
+        self.stopped, self.stop_time, self.n_stops, self._t_go = False, 0.0, 0, 0.0   # lost_mode="resume"
         self._drop_left = 0                  # sisa frame burst lock putus (noise Des 2026)
         self._jump_left, self._jump_ang = 0, 0.0
         self.curve_w = 0.0
@@ -196,7 +197,7 @@ class CarEnv(FovPathEnv):
         c = self.cfg.car
         if self.v_profile is not None:
             return float(self.v_profile[min(self.k, len(self.v_profile) - 1)])
-        x = self.t - c.v_t0
+        x = self.t - self._t_go - c.v_t0           # _t_go = 0, kecuali setelah jalan lagi (lost_mode="resume")
         if x <= 0:
             return 0.0
         v = self.v_ss * (1.0 - math.exp(-x / c.v_tau))
@@ -315,7 +316,8 @@ class CarEnv(FovPathEnv):
                     n_dashes=ln.n_dashes, delta_sent=self.delta, delta_phys=self.delta_phys, v=self.v, t=self.t,
                     lost=self.lost, steer_rl=self.steer_rl.y,
                     cte_det0=self.det0[0], he_det0=self.det0[1], alpha_det0=self.det0[2], lock_det0=l0.has_lock,
-                    cost_he=cost_he)
+                    cost_he=cost_he, stopped=float(getattr(self, "stopped", False)),
+                    n_stops=getattr(self, "n_stops", 0))
         return info
 
     def _errors(self, m):
@@ -355,7 +357,19 @@ class CarEnv(FovPathEnv):
         d_app = self.cmd_queue.popleft()
         self.delta_phys = (self.g_left if d_app > 0 else self.g_right) * d_app + self.wheel_offset
 
-        self.v = v = self.speed()
+        # lost_mode="resume" (stanley_field.py: go = lost < 8, lost dari deteksi frame sebelumnya): diam selama lost >= 8
+        resume = c.lost_mode == "resume" and c.obs_mode == "detector"
+        if resume:
+            was = self.stopped
+            self.stopped = self.lost >= c.lost_frames_stop
+            if self.stopped:
+                self.n_stops += int(not was)
+                self.stop_time += dt
+            else:
+                if was:
+                    self._t_go = self.t              # jalan lagi: ramp kecepatan diulang dari 0
+                self.stop_time = 0.0
+        self.v = v = 0.0 if self.stopped else self.speed()
         px, py, th = self.state
         if c.kinematics == "front_axle":
             hd = th + self.delta_phys
@@ -374,6 +388,8 @@ class CarEnv(FovPathEnv):
         # progres tetap memakai psi geometris (arah gerak sepanjang path)
         e_ct, e_psi, e_alpha = self._errors(m)
         progress = np.cos(m["psi"]) if cfg.progress_mode == "cos_psi" else v / max(self.v_ss, 1e-6)
+        if self.stopped:
+            progress = 0.0                                  # tidak ada progres selama mobil diam
         a = float(np.clip(delta_feed / self.delta_max_nom, -1, 1))
         if cfg.err_norm == "abs":
             f = (lambda x: x * x) if cfg.err_shape == "quad" else (lambda x: abs(x) + x * x)
@@ -401,7 +417,9 @@ class CarEnv(FovPathEnv):
         at_end = self.path.s[m["idx"]] >= self.dash_s[-1] - 0.25 if len(self.dash_s) else True
         lost_lock = c.obs_mode == "detector" and self.lost >= c.lost_frames_stop
         reached = bool(m["idx"] >= self.path.n - 2 or (lost_lock and at_end))
-        failed = (lost_line or (lost_fov and cfg.terminate_on_fov_loss) or (lost_lock and not at_end))
+        # "resume": lock hilang >= 8 frame hanya menghentikan mobil; gagal bila diam lebih dari stop_fail_s
+        lock_fail = (self.stopped and self.stop_time > c.stop_fail_s) if resume else lost_lock
+        failed = (lost_line or (lost_fov and cfg.terminate_on_fov_loss) or (lock_fail and not at_end))
         terminated = bool(reached or failed)
         if failed:
             rwd -= cfg.fail_penalty
@@ -440,7 +458,7 @@ class PiStanley:
 
 LOG_KEYS = ["x", "y", "theta", "ct", "psi", "alpha", "delta", "s", "has_lock", "cte_meas", "he_meas",
             "lat_rho_meas", "n_dashes", "delta_sent", "delta_phys", "v", "t", "lost", "steer_rl",
-            "cte_det0", "he_det0", "alpha_det0", "lock_det0"]
+            "cte_det0", "he_det0", "alpha_det0", "lock_det0", "stopped"]
 
 
 def run_car_episode(env, controller, seed=0, max_steps=None):

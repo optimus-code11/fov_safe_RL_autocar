@@ -158,7 +158,9 @@ def sim_stats(lg):
     ws = window_stats(a["t"], a["lock"], a["cte"], a["he"], a["dcmd"], a["dsent"], a["dt"])
     mv = lg["v"][:-1] > 0.03                                 # setara median encoder > 0.15 (skala 0.233)
     rs = run_stats(dt[mv], lock[mv], a["he"][mv])
-    return dict(**ws, **rs, reached=bool(lg["reached"]), failed=bool(lg["failed"]))
+    st = lg["stopped"] > 0.5 if "stopped" in lg else np.zeros(len(t) + 1, bool)
+    stops = int(np.sum(st[1:] & ~st[:-1]))                  # mulai diam (lost_mode="resume"); 0 untuk mode "fail"
+    return dict(**ws, **rs, stops=stops, reached=bool(lg["reached"]), failed=bool(lg["failed"]))
 
 
 def parse_set(items):
@@ -242,7 +244,7 @@ def _cost_job(args):
         n += 1
         done = te or tr
     return dict(k=k, seed=seed, Jc=Jc, Jh=Jh / n, reached=bool(info["reached"]), failed=bool(info["failed"]), steps=n,
-                path_kind=env.path_kind)
+                path_kind=env.path_kind, stops=int(info.get("n_stops", 0)))
 
 
 def costs(a, factor=0.95):
@@ -251,14 +253,16 @@ def costs(a, factor=0.95):
     from multiprocessing import Pool
     with Pool(a.procs or os.cpu_count()) as p:
         rows = p.map(_cost_job, [(a.preset, a.k, i) for i in range(a.n_ep)], chunksize=4)
-    s = {m: float(np.mean([r[m] for r in rows])) for m in ("Jc", "Jh", "reached", "failed", "steps")}
+    s = {m: float(np.mean([r[m] for r in rows])) for m in ("Jc", "Jh", "reached", "failed", "steps", "stops")}
+    s["stops_per_ep_dist"] = np.bincount([min(r["stops"], 5) for r in rows], minlength=6).tolist()   # 0..4, >=5
     s["Jc_std"] = float(np.std([r["Jc"] for r in rows]))
     s["Jc_ok"] = float(np.mean([r["Jc"] for r in rows if not r["failed"]])) if any(not r["failed"] for r in rows) else np.nan
     res = dict(preset=a.preset, k=a.k, n_ep=a.n_ep, factor=factor, summary=s, d_L=round(s["Jc"] * factor, 2), rows=rows)
     os.makedirs(OUT, exist_ok=True)
     json.dump(res, open(f"{OUT}/costs_{a.preset}.json", "w"), indent=1)
     print(f"{a.preset}: Stanley k={a.k} J_C {s['Jc']:.2f} +- {s['Jc_std']:.2f} (episode selesai: {s['Jc_ok']:.2f}), "
-          f"gagal {100 * s['failed']:.0f} %, J_he {s['Jh']:.3f} -> d_L = {res['d_L']}")
+          f"gagal {100 * s['failed']:.0f} %, berhenti/episode {s['stops']:.2f} (dist 0..4,>=5: {s['stops_per_ep_dist']}), "
+          f"J_he {s['Jh']:.3f} -> d_L = {res['d_L']}")
 
 
 # ----------------------------------------------------------------------------- tabel

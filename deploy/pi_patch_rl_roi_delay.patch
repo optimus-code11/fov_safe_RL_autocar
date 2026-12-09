@@ -60,7 +60,16 @@
  
      link = None
      if c.get("source") == "udp":
-@@ -150,6 +173,8 @@
+@@ -134,6 +157,8 @@
+                 print("max-time tercapai")
+                 break
+ 
++            if rl is not None and not armed:
++                rl.reset()                  # belum armed (mis. hitungan mundur auto-start): state PPO-L tidak merayap
+             lost = 0 if res.has_lock else lost + 1
+             delta_cmd, v_cmd = 0.0, 0.0
+             latency_ms = float("nan")
+@@ -150,6 +175,8 @@
                  v_ref = speed_profile(res.cte, res.he, c)
                  if c["type"] == "stanley":
                      delta_cmd = stanley_steer(res.cte, res.he, v_ref, c["k"], c["k_soft"], c["heading_gain"])
@@ -69,7 +78,7 @@
                  else:
                      b = c["blf"]
                      delta_cmd = blf_steer(res.lookahead_lat, res.he, v_ref, veh["wheelbase_m"], b["rho_m"], b["alpha_bar_deg"], b["kb"])
-@@ -161,12 +186,21 @@
+@@ -161,12 +188,21 @@
                  delta_cmd = steer_rl.y          # tahan setir & kecepatan terakhir selama garis hilang sebentar
                  v_cmd = last_v
              delta_rl = steer_rl(delta_cmd, dt)

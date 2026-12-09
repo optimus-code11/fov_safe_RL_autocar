@@ -140,6 +140,11 @@ class CarConfig:
     cfg_dash_length: float = 0.06       # lane.dash_length_m di config Pi (hanya untuk filter luas)
     max_jump_m: float = 0.10
     lost_frames_stop: int = 8
+    # perilaku saat lock hilang >= lost_frames_stop: "fail" = episode gagal (perilaku lama);
+    # "resume" = seperti stanley_field.py (go = lost < 8): mobil diam (v = 0, setir ditahan), jalan lagi saat lock
+    # kembali (ramp kecepatan diulang), reward progres 0 selama diam; GAGAL bila diam > stop_fail_s
+    lost_mode: str = "fail"
+    stop_fail_s: float = 3.0
     lane_offset_m: float = 0.0
     visibility: str = "camera"          # "camera": visible(X, Y) dari bev.yaml + K, D (+ crop BEV) | "none": semua terlihat
     # noise per stiker per frame (dikalibrasi dari residu log; lihat validate_car.py)
@@ -343,6 +348,15 @@ def car_n2_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_N2), kw)
 
 
+# car_n3 = car_n2 + lock hilang >= 8 frame seperti Pi: berhenti lalu jalan lagi; gagal bila diam > 3 s
+TRAIN_N3 = dict(TRAIN_N2, lost_mode="resume", stop_fail_s=3.0)
+
+
+def car_n3_config(**kw) -> EnvConfig:
+    """car_n2 + semantik Pi untuk lock hilang >= 8 frame (diam, jalan lagi saat lock kembali, gagal bila diam > 3 s)."""
+    return _apply(car_train_config(**TRAIN_N3), kw)
+
+
 PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
            "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config, "car_he": car_he_config,
-           "car_opt": car_opt_config, "car_n2": car_n2_config}
+           "car_opt": car_opt_config, "car_n2": car_n2_config, "car_n3": car_n3_config}

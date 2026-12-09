@@ -8,7 +8,9 @@ Per langkah (dt = 1/30 s): delta_cmd = rl.act(res, last_delta_sent) -> RateLimit
 (= delta_sent) -> rl.commit(delta_cmd); last_delta_sent = delta_sent. Ini juga yang terjadi di Pi selama hitungan
 mundur auto-start (mobil diam, policy tetap dihitung; TEMUAN.md temuan 1).
 Pembanding: Stanley-Pi pada observasi yang sama (speed_profile + stanley_steer dari pi_code; tidak bergantung umpan balik).
-Target model baru: |delta akhir| <= 2 x |Stanley-Pi| dan konvergen (|d delta| langkah terakhir < 0.05 deg, tidak saturasi).
+GERBANG (wajib lolos sebelum checkpoint dinilai di validasi; results/car/opt3): untuk SEMUA cte uji,
+  |delta_30| <= 2 x |Stanley-Pi|  dan  tidak merayap: |delta_30 - delta_10| < 1 deg.
+--npz menerima .npz deploy atau checkpoint .pt (diekspor sementara dengan tools/export_policy_npz.py).
 """
 import argparse
 import json
@@ -24,6 +26,39 @@ sys.path.insert(0, os.path.join(ROOT, "deploy"))
 
 DEFAULT = ["deploy/models/policy_car_opt2_caps_s5.npz", "deploy/models/policy_car_opt_a_s2.npz"]
 DT = 1 / 30
+GATE_CTES = (-0.025, -0.02, 0.02)
+GATE_RATIO = 2.0          # |delta_30| <= 2 x |Stanley-Pi|
+GATE_CREEP_DEG = 1.0      # |delta_30 - delta_10| < 1 deg
+
+
+def gate(path, steps=30, v_obs=0.11):
+    """Gerbang gain statis untuk satu policy (.npz atau .pt). Kembali: dict(passed, rows)."""
+    import tempfile
+    tmp = None
+    if path.endswith(".pt"):
+        import contextlib
+        import io
+        from export_policy_npz import export
+        tmp = tempfile.mkdtemp()
+        npz = os.path.join(tmp, "p.npz")
+        with contextlib.redirect_stdout(io.StringIO()):
+            export(path, npz)
+    else:
+        npz = path
+    rows = []
+    for cte in GATE_CTES:
+        r = run(npz, cte, steps=steps, v_obs=v_obs)
+        st = stanley_pi(cte)
+        tr = r["traj_deg"]
+        ratio = abs(tr[-1]) / max(abs(st), 1e-9)
+        creep = abs(tr[-1] - tr[min(10, len(tr)) - 1])
+        rows.append(dict(cte=cte, d1=tr[0], d10=tr[min(10, len(tr)) - 1], d30=tr[-1], stanley=st, ratio=ratio,
+                         creep=creep, ok=bool(ratio <= GATE_RATIO and creep < GATE_CREEP_DEG)))
+    if tmp:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+    return dict(passed=bool(all(x["ok"] for x in rows)), max_ratio=max(x["ratio"] for x in rows),
+                max_creep=max(x["creep"] for x in rows), rows=rows)
 
 
 class Res:
@@ -67,8 +102,12 @@ def main():
     ap.add_argument("--cte", nargs="*", type=float, default=[-0.025, -0.02, 0.02])
     ap.add_argument("--steps", type=int, default=30)
     ap.add_argument("--v-obs", type=float, default=0.11)
-    ap.add_argument("--out", default="results/car/noise_dec/static_gain.json")
+    ap.add_argument("--out", default=None, help="simpan json (default: hanya cetak; hasil lama tidak ditimpa)")
     a = ap.parse_args()
+    for npz in a.npz:
+        g = gate(npz, steps=a.steps, v_obs=a.v_obs)
+        print(f"GERBANG {os.path.basename(npz)}: {'LOLOS' if g['passed'] else 'TIDAK LOLOS'} (rasio maks {g['max_ratio']:.2f} "
+              f"<= {GATE_RATIO}, rayapan maks {g['max_creep']:.2f} < {GATE_CREEP_DEG} deg)")
     res = dict(steps=a.steps, v_obs=a.v_obs, dt=DT, rows=[])
     print(f"Observasi tetap he = 0, v_obs = {a.v_obs}, {a.steps} langkah x {DT * 1000:.1f} ms (umpan balik seperti rl_steer.py)")
     print(f"{'policy':34s} {'cte[cm]':>7s} {'act(0)':>7s} {'d@1':>6s} {'d@5':>6s} {'d@10':>6s} {'d@30':>6s} "
@@ -86,8 +125,9 @@ def main():
             print(f"{os.path.basename(npz)[:34]:34s} {100 * cte:7.1f} {r['first_cmd_deg']:7.2f} {pick(1):6.2f} {pick(5):6.2f} "
                   f"{pick(10):6.2f} {pick(30):6.2f} {st:7.2f} {ratio:6.2f} {r['last_step_deg']:10.3f}  "
                   f"{'LULUS' if ok else 'GAGAL'}{'' if conv else ' (tidak konvergen)'}")
-    os.makedirs(os.path.dirname(os.path.join(ROOT, a.out)), exist_ok=True)
-    json.dump(res, open(os.path.join(ROOT, a.out), "w"), indent=1)
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.join(ROOT, a.out)), exist_ok=True)
+        json.dump(res, open(os.path.join(ROOT, a.out), "w"), indent=1)
 
 
 if __name__ == "__main__":

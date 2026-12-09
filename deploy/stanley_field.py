@@ -157,6 +157,8 @@ def main():
                 print("max-time tercapai")
                 break
 
+            if rl is not None and not armed:
+                rl.reset()                  # belum armed (mis. hitungan mundur auto-start): state PPO-L tidak merayap
             lost = 0 if res.has_lock else lost + 1
             delta_cmd, v_cmd = 0.0, 0.0
             latency_ms = float("nan")

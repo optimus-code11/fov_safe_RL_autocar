@@ -24,6 +24,19 @@ cd ~/stanley_field && patch -p1 --dry-run < stanley_field_rl.patch && patch -p1 
 
 Tidak perlu torch di Pi. Yang dibutuhkan hanya numpy (sudah ada).
 
+**Pembaruan 9 Des 2026: `rl.reset()` selama belum armed.** `stanley_field_rl.patch` dan `pi_patch_rl_roi_delay.patch` sekarang
+memanggil `rl.reset()` setiap frame selama `not armed`, misalnya selama hitungan mundur `--auto-start`, tepat sebelum
+`lost = 0 if res.has_lock else lost + 1`. Kedua patch diuji `patch --dry-run` pada `stanley_field_v5` / `pi_code` yang bersih.
+Kalau Pi **sudah** dipasangi patch lama, patch baru akan ditolak ("Reversed (or previously applied) patch"). Pakai patch tambahan:
+
+```bash
+cd ~/stanley_field_v5 && cp stanley_field.py stanley_field.py.bak2
+patch -p1 --dry-run < stanley_field_rl_reset.patch && patch -p1 < stanley_field_rl_reset.patch
+```
+
+Catatan: `rl.reset()` mengenolkan `a_prev` dan nilai tahan, tetapi `last_delta_sent` dari RateLimiter tetap diumpan balik,
+jadi rayapan berkurang tetapi tidak hilang (`results/car/opt3/summary.md`).
+
 ## Menjalankan
 
 ```bash

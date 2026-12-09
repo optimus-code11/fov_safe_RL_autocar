@@ -32,3 +32,19 @@ Isi folder:
 3. **Gain statis policy tinggi**, sekitar 3–5 °/cm (CAPS) dan sekitar 8 °/cm (opt_a), dibanding Stanley di Pi sekitar 1.5 °/cm (karena v_ref ≈ 0.28).
 4. **opt_a_s2 berosilasi sendiri** ±20° pada sekitar 0.4 Hz walaupun CTE/HE kecil. Pada R1, 48% energi δ berada di atas 1 Hz.
 5. **Baseline Stanley di simulator tidak sama dengan Stanley di Pi** (simulator memakai v = 0.11, Pi memakai v_ref ≈ 0.28), sehingga Stanley di simulator lebih agresif.
+
+## Koreksi (9 Des 2026, setelah analisis ulang; isi di atas tidak diubah)
+
+Detail dan angka: `results/car/noise_dec/noise_report.md` dan `noise_compare.md` (skrip `noise_calib.py`).
+
+- **Temuan 5 salah.** Stanley di simulator (`car_env.PiStanley`) sudah memakai v_ref = `speed_profile` dari
+  `pi_code/controllers.py`, dengan setelan yang sama dengan `config_used.yaml` (v_max 0.3, v_min 0.12, slow_cte_gain 4,
+  slow_he_gain 1). Rumus itu, diterapkan pada (cte, he) log Stanley nyata, sama dengan `delta_cmd` Pi (selisih maksimum
+  0.015°, akibat pembulatan log). Angka "v = 0.11" berasal dari `tools/metrik_semua_run.py`, yang membuat Stanley pembanding
+  sendiri dengan `stanley(cte, he, 0.11)`. Simulator tidak memakai rumus itu.
+- **Angka σ di temuan 2 salah sebagai pembanding simulator.** sd(ΔHE) dan sd(ΔCTE) per frame di simulator lama sudah sama atau
+  sedikit lebih besar dari log 9 Des (3.3° vs 2.5–3.2°, dan 1.35 vs 1.0–1.34 cm). Noise acak per frame di simulator sudah cukup.
+  Yang memang kurang di simulator adalah lock putus-sambung (0.19 vs 0.8–2.0 kali/s) dan lompatan HE (rotasi garis di sekitar
+  stiker terdekat), keduanya di tikungan. Keduanya sekarang dimodelkan di preset `car_n2` / `car_n3`.
+- Catatan temuan 1: `rl.reset()` tiap frame selama belum armed (patch deploy 9 Des) mengurangi rayapan, tetapi tidak
+  menghilangkannya, karena `delta_sent` dari RateLimiter tetap diumpan balik. Lihat `results/car/opt3/summary.md`.
