@@ -399,6 +399,8 @@ class CarEnv(FovPathEnv):
             rwd = (-cfg.w_psi * e_psi ** 2 - cfg.w_alpha * (e_alpha / self.alpha_max) ** 2
                    - cfg.w_e * (e_ct / self.rho) ** 2 - cfg.w_dact * (a - self.a_prev) ** 2 + cfg.w_prog * progress)
         self.a_prev = a
+        if cfg.alive_bonus:                                 # opt4: alive bonus (default 0 = perilaku lama)
+            rwd += cfg.alive_bonus
 
         if c.fov_cost_mode == "lock":                       # kegagalan fisik di mobil = lock hilang
             cost = float(c.obs_mode == "detector" and not self.lane.has_lock)
@@ -422,7 +424,12 @@ class CarEnv(FovPathEnv):
         failed = (lost_line or (lost_fov and cfg.terminate_on_fov_loss) or (lock_fail and not at_end))
         terminated = bool(reached or failed)
         if failed:
-            rwd -= cfg.fail_penalty
+            if cfg.fail_penalty_per_step is None:
+                rwd -= cfg.fail_penalty
+            else:                                           # opt4: penalti sebanding sisa langkah (cost TIDAK diubah)
+                s_now = float(self.path.s[m["idx"]])
+                self.fail_n_rem = max(0.0, float(self.path.s[-1]) - s_now) / max(self.v_ss * self.dt, 1e-9)
+                rwd -= cfg.fail_penalty_per_step * self.fail_n_rem
             cost += cfg.c_term
         truncated = self.k >= cfg.max_steps and not terminated
         info = self._info(cost, cost_e, cost_he)

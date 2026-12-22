@@ -40,6 +40,11 @@ class EnvConfig:
     progress_mode: str = "arc"          # "arc": ds/(v dt) (v1, memberi insentif potong tikungan)
                                         # "cos_psi": cos(psi_err) (v2, netral terhadap offset di tikungan)
     fail_penalty: float = 5.0
+    # opt4 (default MATI = perilaku lama): alive bonus b per langkah, dan penalti gagal sebanding sisa langkah.
+    # fail_penalty_per_step = p -> saat gagal penalti = p x sisa langkah (MENGGANTIKAN fail_penalty), sisa langkah =
+    # sisa panjang path / (v_ss dt) (laju maju nominal episode). Hanya car_env.CarEnv.
+    alive_bonus: float = 0.0
+    fail_penalty_per_step: float = None
     # normalisasi error di reward:
     #   "rho" (lama): w_e (ct/rho)^2 + w_psi psi^2
     #   "abs"       : w_e f(ct/e_ref) + w_psi f(psi/psi_ref), satuan absolut
@@ -357,6 +362,18 @@ def car_n3_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_N3), kw)
 
 
+# car_n4 = car_n3 + perbaikan insentif "menyerah" Opt3 (results/car/opt4/calib.json, validasi car_n4 150 path seed 101000+):
+# alive bonus b = 1 - r_Stanley (reward training per langkah Stanley k=1 -> +1), penalti gagal = (b + |r_Stanley|) x sisa langkah.
+# Nilai preset = w_dact 100 (r = -7.0710); w_dact 200 (r = -7.3547): b 8.3547, p 15.7094 diberikan lewat CLI training.
+# Dinamika, noise, path, dan cost = car_n3.
+N4_KNOBS = dict(alive_bonus=8.071, fail_penalty_per_step=15.142)
+
+
+def car_n4_config(**kw) -> EnvConfig:
+    """car_n3 + alive bonus b per langkah + penalti gagal sebanding sisa langkah (cost tidak diubah)."""
+    return _apply(car_train_config(**TRAIN_N3, **N4_KNOBS), kw)
+
+
 PRESETS = {"paper": paper_config, "toy": toy_config, "car": car_config, "car_train": car_train_config,
            "car_B": car_B_config, "car_B_ext": car_B_ext_config, "car_final": car_final_config, "car_he": car_he_config,
-           "car_opt": car_opt_config, "car_n2": car_n2_config, "car_n3": car_n3_config}
+           "car_opt": car_opt_config, "car_n2": car_n2_config, "car_n3": car_n3_config, "car_n4": car_n4_config}

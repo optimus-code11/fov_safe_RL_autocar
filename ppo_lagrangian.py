@@ -154,6 +154,9 @@ def main():
     # v2: cost terminal, terminasi FOV, mode buta
     p.add_argument("--c-term", type=float, default=None, help="cost terminal saat garis hilang (default preset: 20)")
     p.add_argument("--fail-penalty", type=float, default=None, help="penalti reward saat gagal (default preset: 5)")
+    p.add_argument("--alive-bonus", type=float, default=None, help="(opt4, CarEnv) bonus reward per langkah b (default 0)")
+    p.add_argument("--fail-penalty-per-step", type=float, default=None,
+                   help="(opt4, CarEnv) penalti gagal = nilai ini x sisa langkah, menggantikan --fail-penalty (default mati)")
     p.add_argument("--no-fov-terminate", action="store_true",
                    help="episode tidak berhenti saat garis keluar FOV; pelanggaran hanya lewat cost")
     p.add_argument("--blind", action="store_true", help="blind_when_out_of_fov=True saat training")
@@ -214,6 +217,7 @@ def main():
 
     over = dict(w_alpha=a.w_alpha, w_e=a.w_e, w_dact=a.w_dact, progress_mode=a.progress_mode,
                 c_term=a.c_term, fail_penalty=a.fail_penalty, e_max=a.e_max,
+                alive_bonus=a.alive_bonus, fail_penalty_per_step=a.fail_penalty_per_step,
                 terminate_on_fov_loss=False if a.no_fov_terminate else None,
                 blind_when_out_of_fov=True if a.blind else None,
                 w_psi=a.w_psi, err_norm=a.err_norm, e_ref=a.e_ref, psi_ref_deg=a.psi_ref_deg,
