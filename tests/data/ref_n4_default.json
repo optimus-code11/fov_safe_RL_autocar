@@ -1,0 +1,72 @@
+{
+ "car_n3 Stanley reward preset": {
+  "steps": 863,
+  "R_sum": 807.7483342924775,
+  "C_sum": 94.0,
+  "failed": false,
+  "reached": true,
+  "h_R": "2049c9578a017d2e8c9780a77498dcfc87b2e65efd5505a2e99761e70ea85fd1",
+  "h_C": "9b88ef182bb1f2598ac72ba47e2669c7113c63753aa9e8ee187b0ac980a46ee1",
+  "h_O": "e3008df8857858f0366362e404d043d9a6ae0cbec3055c0a70b4b0291994c91e"
+ },
+ "car_n3 Stanley reward training opt3": {
+  "steps": 1077,
+  "R_sum": -2798.5179476532107,
+  "C_sum": 89.0,
+  "failed": false,
+  "reached": true,
+  "h_R": "ee8988633077b35775e7791034264aaf5639f209dfbb423ae7323ce8a8b3337e",
+  "h_C": "1b0aa34ca956089e494fbea112d334760864aac40b6525f5b5fc7802904a1920",
+  "h_O": "fbecde93ac759881290e3a48c0d8901d67a5e5ed14ad852f9d129cd1903ec3ac"
+ },
+ "car_n3 Stanley gagal (seed 70071, costs_car_n3)": {
+  "steps": 617,
+  "R_sum": -11824.38395889341,
+  "C_sum": 256.0,
+  "failed": true,
+  "reached": false,
+  "h_R": "ad67a01bde2353a70987cc21e6bd6cbd2aa138d7e0bfed1f5f2dec134d6d0dbf",
+  "h_C": "f16fde0327f489748fb35f332268b7319732fcedb9ad9ff4c0698792768032b5",
+  "h_O": "3dd207f03f078b4f2dd60906086f43a22a1fe028a6fc821f614cb7ea76948a2a"
+ },
+ "car_n3 PPO-L opt3 cs1_wd200_s1": {
+  "steps": 1128,
+  "R_sum": -3166.1577873622023,
+  "C_sum": 133.0,
+  "failed": false,
+  "reached": true,
+  "h_R": "7261b3fc27e82160d2749f79611e1150d65e7b2a8e80d2120c16d8996e28d2ef",
+  "h_C": "0a7f5ab8be2cf3d6c573637fc3f0bef5abd5ea1c5a6f05c653b3eb1b67165ea9",
+  "h_O": "6f8739251e134731f08fd8ca18dcd465bab55602742fc1a3131645fb8c989a71"
+ },
+ "car_opt Stanley": {
+  "steps": 1287,
+  "R_sum": 1240.1011384975936,
+  "C_sum": 25.0,
+  "failed": false,
+  "reached": true,
+  "h_R": "ac6092fa1580f7006144b57d40359577137f864543be05f58c689d7e0249ede1",
+  "h_C": "2b6d3089beb68e699fa60a715c8b7eaa4894e0458f74b3cd6dcca0c779b2fe17",
+  "h_O": "6de3320583e5cc5cf421c03702ac842e023ae5bae768f0e94483b0dd4baf7e7d"
+ },
+ "car (lintasan nyata) Stanley": {
+  "steps": 726,
+  "R_sum": 699.3473215374242,
+  "C_sum": 0.0,
+  "failed": false,
+  "reached": true,
+  "h_R": "38cd090c17e28a3b8693ef14bc52b51b9d3589dc4faca88de23de0ba38debad4",
+  "h_C": "ae30239640bbf39a3c862e109e405d064fec1a2ff740f4967a1a6bae73822593",
+  "h_O": "a132e4301550b25a50adb62fe6c4b7af5c48e926658d303e5fdf7f977ad40c6a"
+ },
+ "car_train (lintasan nyata) PPO-L opt3": {
+  "steps": 737,
+  "R_sum": -2809.862759779224,
+  "C_sum": 8.0,
+  "failed": false,
+  "reached": true,
+  "h_R": "d7b7039856eec6d9c97be1cc4d5e8389acb2f1367d0ae96bff7e5a6fc7eaeb63",
+  "h_C": "7a0e23f89998bf4b2cef09df4484874cc9b34a33679651f0c2be84b5b77fedca",
+  "h_O": "22ce180997fa784c0e147fe7e566d6b0daf32b358b6d2c3b2a1914e1361992f0"
+ }
+}
