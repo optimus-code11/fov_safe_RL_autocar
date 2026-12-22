@@ -9,3 +9,5 @@ __pycache__/
 *.asv
 # arsip zip lokal (tidak di-commit; file-nya tetap disimpan)
 *.zip
+# bundel salinan lama untuk Pi (usang; pakai deploy_pi/ yang dibuat dari deploy/)
+pi_bundle/

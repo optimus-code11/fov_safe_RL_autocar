@@ -1,0 +1,298 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+% Paket
+% ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------
+% Gaya
+% ---------------------------------------------------------------
+\definecolor{aksen}{RGB}{31,111,201}
+\definecolor{garis}{RGB}{140,140,130}
+
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\refname}{Referensi}
+
+\titleformat{\section}{\large\bfseries\color{aksen}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus .4ex}{0.5ex}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.4em}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AI untuk Sistem Otonom}
+\fancyhead[R]{\small Proposal Proyek}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Proposal Proyek AI untuk Sistem Otonom}\\[4pt]
+  {\large Safe Reinforcement Learning untuk Path-Following Visual\\
+  Mobil Otonom Skala Kecil dengan Kendala Bidang Pandang}\\[8pt]
+  \small
+  \begin{tabular}{@{}ll@{}}
+    Bidang aplikasi & Autonomous Vehicles (autonomous mobile robot)\\
+    Teknologi AI    & Reinforcement Learning berkendala (PPO-Lagrangian), jaringan saraf\\
+    Anggota         & Marvin Gideon Purba (13323062); \textit{[anggota lain]}
+  \end{tabular}
+\end{center}
+
+\vspace{-2pt}
+Proyek ini membangun mobil RC skala kecil yang mengikuti jalur secara otonom memakai
+kamera, dengan pengendali kemudi berbasis \emph{Safe Reinforcement Learning}
+(PPO-Lagrangian), lalu membandingkannya dengan pengendali Stanley.
+
+% ---------------------------------------------------------------
+\section{Aplikasi dan Permasalahan}
+
+Kendaraan otonom harus mengikuti jalur tanpa operator, hanya berbekal kamera di depan
+mobil. Proyek ini memakai mobil RC dengan wheelbase 13{,}5~cm, kemudi servo depan,
+Raspberry Pi dan Camera Module~3, serta Arduino untuk motor dan servo. Lintasannya berupa
+garis tengah putus-putus dari stiker kuning sepanjang sekitar 3~m, dengan tikungan kiri
+($R \approx 1$~m) dan tikungan kanan ($R \approx 0{,}6$~m).
+
+Masalah utamanya adalah \textbf{bidang pandang (FOV) kamera yang terbatas}. Di tikungan
+tajam, garis mudah keluar dari pandangan. Sekali garis hilang, mobil tidak lagi punya
+informasi posisi dan harus berhenti. Pengendali klasik seperti Stanley hanya meminimalkan
+error saat itu dan tidak memperhitungkan apakah garis tetap terlihat. Paper acuan
+(Ramadhan dkk.~\cite{ramadhan}) menangani kendala ini dengan \emph{Barrier Lyapunov
+Function} (BLF). Proyek ini menggantinya dengan pengendali yang dipelajari.
+
+\textbf{Mengapa perlu otonomi.} Mobil harus mengambil keputusan kemudi 30 kali per detik
+dari citra kamera, dengan noise deteksi, delay servo, dan kecepatan yang tidak bisa diatur
+halus. Operator manusia tidak bisa menjaga error lateral beberapa sentimeter secara
+konsisten pada laju itu. Sistem juga harus bereaksi sendiri saat garis hilang, misalnya
+dengan berhenti lalu melanjutkan.
+
+% ---------------------------------------------------------------
+\section{Objektif dan Target Kinerja}
+
+Objektifnya adalah pengendali kemudi yang menjaga mobil tetap di jalur dan garis tetap
+terlihat kamera, dengan setir yang halus, serta memenuhi target pada Tabel~\ref{tab:target}
+di simulasi dan di mobil nyata. Stanley $k=1$ dipakai sebagai pembanding dalam kondisi yang
+sama.
+
+\begin{table}[h]
+\centering\small
+\caption{Target kinerja sistem.}
+\label{tab:target}
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+\toprule
+\textbf{Aspek} & \textbf{Metrik} & \textbf{Target}\\
+\midrule
+Akurasi tracking & RMS cross-track error (CTE) & $\le 5$~cm\\
+Akurasi arah     & RMS heading error (HE) & $\le$ Stanley\\
+Kendala FOV      & Persentase frame dengan garis terdeteksi (\emph{lock}), jumlah berhenti
+                 & $\ge$ Stanley; sampai ujung tanpa campur tangan\\
+Batas aktuator   & Sudut setir maksimum & $\le 30^\circ$\\
+Kehalusan        & Osilasi setir di atas 1~Hz; laju setir rata-rata & $<5^\circ$; $\le 1{,}2\times$ Stanley\\
+Waktu respons    & Periode loop kendali, persentil 95 & $\le 200$~ms\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------
+\section{Prinsip Kerja Sistem Otonom}
+
+Sistem berjalan sebagai loop tertutup 30~Hz di Raspberry Pi (Gambar~\ref{fig:arsitektur}):
+setiap frame kamera diubah menjadi error posisi, policy memutuskan sudut setir, lalu servo
+mengeksekusinya.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  blk/.style={draw=garis, rounded corners=3pt, line width=0.6pt, align=left,
+              text width=44mm, minimum height=18mm, inner sep=4pt, anchor=center},
+  ai/.style={blk, draw=aksen, line width=1.2pt, fill=aksen!10},
+  ar/.style={-{Stealth[length=2.2mm]}, draw=garis, line width=0.7pt},
+  lab/.style={font=\scriptsize, text=black!60}
+]
+\node[blk] (sens) at (0,0)    {\textbf{Sensing}\\Camera Module 3 di depan mobil\\640$\times$360 piksel, 30 frame/s};
+\node[blk] (perc) at (5.5,0)  {\textbf{Persepsi}\\Citra $\to$ tampak atas (BEV)\\Masker HSV stiker kuning\\$\to$ CTE, HE, $\alpha$, status lock};
+\node[ai]  (dec)  at (11,0)   {\textbf{Keputusan (AI)}\\Policy PPO-Lagrangian\\6 input $\to$ sudut setir $\delta$\\dihitung tiap frame};
+\node[blk, minimum height=13mm] (off) at (11,2.45) {\textbf{Training di simulator}\\PPO-L + domain randomization\\bobot diekspor ke Pi (.npz)};
+\node[blk] (eval) at (11,-2.9) {\textbf{Evaluasi dan respons}\\Garis hilang 8 frame: berhenti,\\lanjut saat terlihat lagi\\Lompatan CTE $>10$~cm ditolak};
+\node[blk] (act)  at (5.5,-2.9) {\textbf{Aksi}\\Rate limit $200^\circ$/s, maks $\pm25^\circ$\\Arduino $\to$ servo setir dan motor\\kecepatan $\approx 0{,}11$~m/s};
+\node[blk] (veh)  at (0,-2.9)  {\textbf{Mobil di lintasan}\\Posisi dan arah mobil berubah,\\terlihat di citra berikutnya};
+\draw[ar] (sens) -- (perc);
+\draw[ar] (perc) -- (dec);
+\draw[ar, dashed] (off) -- (dec);
+\draw[ar] (dec) -- (eval);
+\draw[ar] (eval) -- (act);
+\draw[ar] (act) -- (veh);
+\draw[ar] (veh) -- (sens);
+\draw[ar] ([xshift=6mm]perc.south) |- (8.25,-1.45) -| ([xshift=-12mm]eval.north);
+\node[lab, above] at (8.25,-1.45) {status lock};
+\node[lab, anchor=west, align=left] at (-2.4,2.45)
+  {Garis penuh: aliran data tiap frame (30 Hz) di Raspberry Pi\\Garis putus-putus: sekali, sebelum uji di mobil};
+\end{tikzpicture}
+\caption{Arsitektur sistem otonom: policy AI memutuskan sudut setir tiap frame dalam loop
+tertutup dari kamera ke servo.}
+\label{fig:arsitektur}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Sensing.} Camera Module 3 merekam jalur di depan mobil, $640\times360$
+        piksel pada 30 frame/s.
+  \item \textbf{Memahami kondisi.} Citra diubah ke tampak atas (BEV), stiker kuning
+        dipisahkan dengan masker HSV, lalu dihitung CTE, HE, sudut look-ahead $\alpha$, dan
+        status lock. Kondisi internal yang dipantau: sudut setir terkirim, aksi sebelumnya,
+        dan kecepatan.
+  \item \textbf{Mengambil keputusan.} Policy PPO-Lagrangian memetakan 6 nilai observasi ke
+        sudut setir (Bagian~\ref{sec:ai}).
+  \item \textbf{Melaksanakan aksi.} Perintah dibatasi lajunya ($200^\circ$/s) dan sudutnya
+        ($\pm25^\circ$), lalu dikirim lewat serial ke Arduino yang menggerakkan servo dan motor.
+  \item \textbf{Evaluasi dan respons.} Hasil setiap aksi terlihat lagi di frame berikutnya.
+        Deteksi yang melompat lebih dari 10~cm ditolak. Jika garis hilang 8 frame
+        berturut-turut, mobil berhenti dan melanjutkan begitu garis terlihat lagi. Setiap
+        frame dicatat ke log untuk evaluasi kinerja.
+\end{itemize}
+
+% ---------------------------------------------------------------
+\section{Teknologi AI: PPO-Lagrangian}
+\label{sec:ai}
+
+Pengambil keputusan kemudi adalah jaringan saraf yang dilatih dengan
+\textbf{PPO-Lagrangian}~\cite{schulman,ray}, yaitu Reinforcement Learning untuk
+\emph{Constrained Markov Decision Process} (CMDP)~\cite{altman}.
+
+\textbf{Alasan pemilihan.}
+\begin{itemize}
+  \item Kendala FOV dirumuskan sebagai \emph{cost} terpisah dari reward, sehingga
+        keselamatan (garis tetap terlihat) tidak sekadar ditukar dengan akurasi.
+  \item Metode model-free ini bisa belajar langsung dari simulator yang memuat
+        ketidakidealan mobil nyata: servo asimetris, delay, rate limit, noise deteksi, dan
+        garis yang hilang. BLF pada paper acuan membutuhkan model dan pengukuran yang bersih.
+  \item PPO stabil untuk aksi kontinu dan banyak dipakai sebagai baseline Safe RL.
+\end{itemize}
+
+\textbf{Prinsip kerja.} Policy $\pi_\theta$ memaksimalkan reward $J_R$ (kemajuan di jalur,
+dikurangi error CTE/HE dan perubahan setir) sambil menjaga cost $J_C$ (frame tanpa garis)
+di bawah batas $d$. Masalah berkendala diubah menjadi bentuk Lagrangian:
+\begin{equation}
+  \max_{\theta}\;\min_{\lambda\ge 0}\; J_R(\pi_\theta) - \lambda\bigl(J_C(\pi_\theta)-d\bigr).
+\end{equation}
+Pengali $\lambda$ dinaikkan otomatis oleh pengendali PID~\cite{stooke} saat cost melewati
+batas, sehingga policy dipaksa lebih menjaga garis tetap terlihat. Batas $d$ diambil dari
+kinerja Stanley agar selalu bisa dicapai. Tiga teknik tambahan dipakai: policy simetris
+(belok kiri dan kanan setara), regularisasi kehalusan CAPS~\cite{mysore}, dan domain
+randomization.
+
+\begin{table}[h]
+\centering\small
+\caption{Masukan dan keluaran policy.}
+\label{tab:io}
+\begin{tabularx}{\linewidth}{@{}L l@{}}
+\toprule
+\textbf{Input policy (6 nilai, ternormalisasi)} & \textbf{Output policy}\\
+\midrule
+Heading error HE, sudut look-ahead $\alpha$, CTE, sudut setir terkirim, aksi sebelumnya,
+kecepatan & Perintah sudut setir $\delta \in [-25^\circ, 25^\circ]$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Interaksi dan kontribusi.} Policy menerima keluaran modul persepsi dan mengirim
+perintah ke rate limiter, lalu ke servo lewat Arduino. Modul inilah yang memberi sistem
+kemampuan memutuskan sendiri arah kemudi, termasuk menjaga garis tetap dalam pandangan di
+tikungan. Tanpa modul ini, mobil hanya punya hukum kendali tetap seperti Stanley~\cite{stanley}.
+
+% ---------------------------------------------------------------
+\section{Rencana Implementasi}
+
+Implementasi menggabungkan simulasi dan eksperimen perangkat keras, dalam empat tahap.
+\begin{enumerate}
+  \item \textbf{Simulator.} Model sepeda kinematik dengan acuan poros depan, rantai aktuator
+        (rate limit $200^\circ$/s, saturasi $25^\circ$, delay 1--3 frame, servo asimetris), dan
+        tiruan detektor yang identik dengan kode di Raspberry Pi. Noise deteksi dan peluang
+        garis hilang dikalibrasi dari log mobil nyata. Python untuk training, MATLAB untuk
+        simulasi dan visualisasi.
+  \item \textbf{Training dan seleksi.} PPO-Lagrangian dengan beberapa seed. Checkpoint dipilih
+        di set validasi, lalu diuji di 40 lintasan acak terpisah dan di tiruan lintasan nyata.
+  \item \textbf{Deploy.} Bobot policy diekspor ke NumPy agar berjalan di Raspberry Pi tanpa
+        framework deep learning, di loop yang sama dengan Stanley (dipilih lewat argumen
+        \texttt{--controller rl}). Sebelum jalan, arah setir diuji dengan memutar ulang video
+        rekaman.
+  \item \textbf{Uji lapangan.} Tiga putaran bergantian Stanley dan RL di lintasan yang sama,
+        dengan posisi start dan pencahayaan sama. Setiap run menyimpan log per frame dan video
+        kamera.
+\end{enumerate}
+Saat proposal ini ditulis, simulator, training awal, dan deploy ke mobil sudah berjalan. Uji
+lapangan pertama memunculkan perbaikan yang sedang dikerjakan (model noise dan insentif reward).
+
+% ---------------------------------------------------------------
+\section{Rencana Evaluasi}
+
+Kinerja dinilai dengan metrik pada Tabel~\ref{tab:target}, pada tiga skenario
+(Tabel~\ref{tab:eval}), dengan Stanley $k=1$ sebagai pembanding.
+
+\begin{table}[h]
+\centering\small
+\caption{Skenario evaluasi.}
+\label{tab:eval}
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+\toprule
+\textbf{Skenario} & \textbf{Yang diukur} & \textbf{Jumlah uji}\\
+\midrule
+Simulasi, lintasan acak & CTE, HE, lock, tingkat gagal, kehalusan setir & 40 lintasan uji\\
+Simulasi, kekokohan & Sama, dengan noise deteksi, delay, dan asimetri servo diubah & beberapa tingkat gangguan\\
+Mobil nyata & CTE, HE, lock, jumlah berhenti, laju dan osilasi setir (FFT), periode loop & 3 run per pengendali\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Semua run mobil nyata dilaporkan, termasuk yang gagal beserta penyebabnya. Selisih hasil
+simulasi dan mobil nyata (\emph{sim-to-real gap}) dianalisis dari log per frame.
+
+% ---------------------------------------------------------------
+\section{Luaran}
+
+Laporan teknis, source code (simulator, training, dan integrasi Raspberry Pi di repositori
+GitHub), video demonstrasi simulasi dan mobil nyata, serta presentasi.
+
+% ---------------------------------------------------------------
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\small
+\bibitem{ramadhan} Ramadhan, Sofyan, Santosa, Widyotriatmo,
+  ``Visual-Servoing Path-Following Control with Field-of-View Constraints Using Barrier
+  Lyapunov Functions,'' \textit{[venue, tahun]}.
+\bibitem{schulman} J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, O.~Klimov,
+  ``Proximal Policy Optimization Algorithms,'' arXiv:1707.06347, 2017.
+\bibitem{ray} A.~Ray, J.~Achiam, D.~Amodei, ``Benchmarking Safe Exploration in Deep
+  Reinforcement Learning,'' OpenAI, 2019.
+\bibitem{stooke} A.~Stooke, J.~Achiam, P.~Abbeel, ``Responsive Safety in Reinforcement
+  Learning by PID Lagrangian Methods,'' \textit{ICML}, 2020.
+\bibitem{mysore} S.~Mysore, B.~Mabsout, R.~Mancuso, K.~Saenko, ``Regularizing Action
+  Policies for Smooth Control with Reinforcement Learning,'' \textit{ICRA}, 2021.
+\bibitem{stanley} G.~M.~Hoffmann, C.~J.~Tomlin, M.~Montemerlo, S.~Thrun, ``Autonomous
+  Automobile Trajectory Tracking for Off-Road Driving,'' \textit{American Control
+  Conference}, 2007.
+\bibitem{altman} E.~Altman, \textit{Constrained Markov Decision Processes}. Chapman \&
+  Hall/CRC, 1999.
+\end{thebibliography}
+
+\end{document}
