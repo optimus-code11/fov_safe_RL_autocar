@@ -209,6 +209,80 @@ def incentive(a):
               f"{o['all_fail_lower_return']} | Lagrangian (λ={o['lam']:.2f}): {o['all_fail_lower_lagrangian']}")
 
 
+def _togo_job(args):
+    """Episode gagal policy Opt3 di car_n4: D(t) = G_nyata(t) - (-p x sisa_langkah(t)) per langkah, tanpa diskon dan gamma 0.99.
+    variant: base = reward car_n4 apa adanya; A = reward saat diam dibatasi >= 0; B = r_k >= -p x progres_k (progres dalam
+    langkah nominal), diterapkan offline pada reward tercatat (semua langkah kecuali langkah gagal). Juga reward lokal 1 s / 3 s."""
+    spec, i, wd, variant = args
+    from car_env import CarEnv
+    from config import PRESETS
+    from controllers import RLPolicy
+    kn = knobs(wd)
+    env = CarEnv(PRESETS["car_n4"](**reward_over(wd), **kn))
+    ctl = RLPolicy(spec)
+    obs, info = env.reset(seed=VAL_SEED0 + i)
+    R, nrem, stp = [], [], []
+    L, ds = float(env.path.s[-1]), env.v_ss * env.dt
+    done = False
+    while not done:
+        nrem.append(max(0.0, L - float(env.path.s[env.m["idx"]])) / ds)      # sisa langkah sebelum aksi t
+        stp.append(bool(env.stopped))
+        obs, r, te, tr, info = env.step_delta(env.rl_command(ctl.act(obs)[0], getattr(ctl, "act_filter_beta", None)))
+        R.append(r)
+        done = te or tr
+    R, nrem, stp = np.array(R), np.array(nrem), np.array(stp)
+    p = kn["fail_penalty_per_step"]
+    loc1, loc3, rmin = float(R[:-1][-30:].mean()), float(R[:-1][-90:].mean()), float(R[:-1].min())
+    if variant in ("A", "B"):
+        body = R[:-1].copy()
+        if variant == "A":
+            body = np.where(stp[:-1], np.maximum(body, 0.0), body)
+        else:
+            body = np.maximum(body, -p * np.maximum(0.0, nrem[:-1] - nrem[1:]))
+        R = np.append(body, R[-1])
+    G_und = np.cumsum(R[::-1])[::-1]
+    G_d = np.zeros_like(R)
+    acc = 0.0
+    for k in range(len(R) - 1, -1, -1):
+        acc = R[k] + GAMMA * acc
+        G_d[k] = acc
+    D_und, D_d = G_und + p * nrem, G_d + p * nrem
+    mv = ~stp
+    return dict(spec=spec, i=i, wd=wd, failed=bool(info["failed"]), r1=loc1, r3=loc3, rmin=rmin,
+                mv_min_und=float(D_und[mv].min()) if mv.any() else np.nan, mv_min_d=float(D_d[mv].min()) if mv.any() else np.nan,
+                mv_neg_und=int((D_und[mv] < 0).sum()), mv_neg_d=int((D_d[mv] < 0).sum()), mv_n=int(mv.sum()),
+                st_neg_und=int((D_und[stp] < 0).sum()), st_n=int(stp.sum()))
+
+
+def togo(a):
+    inc = json.load(open(f"{OUT}/incentive.json"))["per_spec"]
+    base = [(o["spec"], f["i"], o["w_dact"]) for o in inc.values() if o["spec"] != "stanley:1.0" for f in o["fails"]]
+    out = {}
+    for variant in ("base", "A", "B"):
+        with _pool(a.procs) as p:
+            rows = p.map(_togo_job, [j + (variant,) for j in base], chunksize=2)
+        assert all(r["failed"] for r in rows)
+        s = dict(n_episodes=len(rows), moving_steps=sum(r["mv_n"] for r in rows),
+                 moving_neg_undisc=sum(r["mv_neg_und"] for r in rows), moving_neg_disc=sum(r["mv_neg_d"] for r in rows),
+                 episodes_moving_neg_undisc=sum(r["mv_neg_und"] > 0 for r in rows),
+                 episodes_moving_neg_disc=sum(r["mv_neg_d"] > 0 for r in rows),
+                 moving_min_undisc=min(r["mv_min_und"] for r in rows), moving_min_disc=min(r["mv_min_d"] for r in rows),
+                 stopped_steps=sum(r["st_n"] for r in rows), stopped_neg_undisc=sum(r["st_neg_und"] for r in rows))
+        if variant == "base":
+            for wd in WDACTS:
+                rr = [r for r in rows if r["wd"] == wd]
+                pp = knobs(wd)["fail_penalty_per_step"]
+                s[f"local_wd{int(wd)}"] = dict(n=len(rr), p=pp, r1_median=float(np.median([r["r1"] for r in rr])),
+                                               r1_min=min(r["r1"] for r in rr), r1_below_minus_p=sum(r["r1"] < -pp for r in rr),
+                                               r3_below_minus_p=sum(r["r3"] < -pp for r in rr), step_min=min(r["rmin"] for r in rr))
+        out[variant] = dict(summary=s, rows=rows)
+        print(variant, {k: v for k, v in s.items() if not k.startswith("local")})
+        for k, v in s.items():
+            if k.startswith("local"):
+                print("  ", k, v)
+    json.dump(dict(gamma=GAMMA, variants=out), open(f"{OUT}/incentive_togo.json", "w"), indent=1)
+
+
 def _lambdas():
     """λ rata-rata 25 % iterasi terakhir tiap run Opt3 (history.json)."""
     out = {}
@@ -222,11 +296,11 @@ def _lambdas():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["calib", "check_calib", "costs", "incentive"])
+    ap.add_argument("what", choices=["calib", "check_calib", "costs", "incentive", "togo"])
     ap.add_argument("--procs", type=int, default=MAX_PROCS)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    {"calib": calib, "check_calib": check_calib, "costs": costs, "incentive": incentive}[a.what](a)
+    {"calib": calib, "check_calib": check_calib, "costs": costs, "incentive": incentive, "togo": togo}[a.what](a)
 
 
 if __name__ == "__main__":

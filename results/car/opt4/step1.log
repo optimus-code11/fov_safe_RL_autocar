@@ -1,0 +1,18 @@
+w_dact 100 car_n4: reward Stanley/langkah +1.0000 (termasuk penalti gagal +0.8659)
+w_dact 200 car_n4: reward Stanley/langkah +1.0000 (termasuk penalti gagal +0.8609)
+car_n4: Stanley k=1 J_C 147.75 ± 94.04, gagal 2.0 %, -> d_L = 140.37 (car_n3: 140.37; per episode identik: True) [16 s]
+incentive: 2100 episode, 288 s
+  stanley:1.0|wd100                            r_run  +1.000 (batas -p -15.14) gagal 5/150 | untung R menyerah maks   -3798.4 | semua gagal menurunkan return: True | Lagrangian (λ=0.00): True
+  stanley:1.0|wd200                            r_run  +1.000 (batas -p -15.71) gagal 5/150 | untung R menyerah maks   -3931.9 | semua gagal menurunkan return: True | Lagrangian (λ=0.00): True
+  runs/car_n3_cs1_wd100_s1/val_best.pt|wd100   r_run  +2.375 (batas -p -15.14) gagal 7/150 | untung R menyerah maks   -4449.0 | semua gagal menurunkan return: True | Lagrangian (λ=37.34): True
+  runs/car_n3_cs1_wd100_s2/val_best.pt|wd100   r_run  +1.597 (batas -p -15.14) gagal 91/150 | untung R menyerah maks   -1391.5 | semua gagal menurunkan return: True | Lagrangian (λ=26.02): True
+  runs/car_n3_cs1_wd100_s3/val_best.pt|wd100   r_run  +1.830 (batas -p -15.14) gagal 93/150 | untung R menyerah maks   -1398.5 | semua gagal menurunkan return: True | Lagrangian (λ=4.27): True
+  runs/car_n3_cs1_wd200_s1/val_best.pt|wd200   r_run  +2.445 (batas -p -15.71) gagal 11/150 | untung R menyerah maks   -4007.5 | semua gagal menurunkan return: True | Lagrangian (λ=35.69): True
+  runs/car_n3_cs1_wd200_s2/val_best.pt|wd200   r_run  +2.475 (batas -p -15.71) gagal 14/150 | untung R menyerah maks   -3906.3 | semua gagal menurunkan return: True | Lagrangian (λ=12.91): True
+  runs/car_n3_cs1_wd200_s3/val_best.pt|wd200   r_run  +2.284 (batas -p -15.71) gagal 39/150 | untung R menyerah maks   -1388.7 | semua gagal menurunkan return: True | Lagrangian (λ=3.32): True
+  runs/car_n3_cs2_wd100_s1/val_best.pt|wd100   r_run  +1.557 (batas -p -15.14) gagal 31/150 | untung R menyerah maks   -2355.3 | semua gagal menurunkan return: True | Lagrangian (λ=6.89): True
+  runs/car_n3_cs2_wd100_s2/val_best.pt|wd100   r_run  +3.350 (batas -p -15.14) gagal 77/150 | untung R menyerah maks   -1960.1 | semua gagal menurunkan return: True | Lagrangian (λ=6.49): True
+  runs/car_n3_cs2_wd100_s3/val_best.pt|wd100   r_run  +1.560 (batas -p -15.14) gagal 12/150 | untung R menyerah maks   -3156.6 | semua gagal menurunkan return: True | Lagrangian (λ=2.77): True
+  runs/car_n3_cs2_wd200_s1/val_best.pt|wd200   r_run  -2.206 (batas -p -15.71) gagal 8/150 | untung R menyerah maks   -2448.6 | semua gagal menurunkan return: True | Lagrangian (λ=42.07): True
+  runs/car_n3_cs2_wd200_s2/val_best.pt|wd200   r_run  +2.191 (batas -p -15.71) gagal 67/150 | untung R menyerah maks   -1495.2 | semua gagal menurunkan return: True | Lagrangian (λ=16.71): True
+  runs/car_n3_cs2_wd200_s3/val_best.pt|wd200   r_run  +1.820 (batas -p -15.71) gagal 37/150 | untung R menyerah maks   -2515.2 | semua gagal menurunkan return: True | Lagrangian (λ=11.06): True

@@ -30,5 +30,15 @@
    "n": 150,
    "steps_mean": 1020.38
   }
+ },
+ "check_car_n4": {
+  "100": {
+   "rate_with_bonus": 0.999992631660382,
+   "rate_incl_fail_penalty": 0.8659251329266141
+  },
+  "200": {
+   "rate_with_bonus": 0.9999838079900528,
+   "rate_incl_fail_penalty": 0.8608925410102447
+  }
  }
 }
