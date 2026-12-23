@@ -1,0 +1,10 @@
+# Laptop: simulasi, pelatihan PPO-L, evaluasi, gambar, analisis log.
+# Versi persis yang dipakai (Windows 11, Python 3.14.2, CPU). pip install -r requirements.txt
+numpy==2.4.2
+torch==2.14.1
+gymnasium==1.4.0
+scipy==1.17.1
+pandas==3.0.2
+matplotlib==3.10.8
+opencv-python==5.0.0.93    # model kamera (cv2.projectPoints) dan video .mp4 (H.264)
+PyYAML==6.0.3              # membaca bev.yaml / camera_calib.yaml / config_used.yaml
