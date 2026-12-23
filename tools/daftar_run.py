@@ -64,6 +64,28 @@ def command(p, args):
     return " ".join(out)
 
 
+EARLY = """## Hasil tahap awal (tidak dipakai laporan)
+
+Folder hasil berikut berasal dari tahap awal proyek dan tidak dipakai laporan, sehingga tidak ada lagi di branch `main`.
+Tahap awal itu adalah preset `paper` (path skala paper) dan preset `toy` (mobil mainan dengan parameter tebakan, sebelum
+simulator dikalibrasi ke mobil nyata). Folder-folder ini masih tersedia di riwayat git, di tag `laporan-v1`, dan bisa
+dibuat ulang dengan perintah di `docs/catatan_pengembangan.md`. Run pelatihan pembuatnya (`paper*`, `toy*`) tercantum di
+tabel di bawah.
+
+| Folder | Isi |
+|---|---|
+| `results/paper`, `results/paper_noise` (+ `*_backup_20261121`) | Evaluasi preset `paper` (`evaluate.py`, `animate.py`, `analysis_steady_state.py`) |
+| `results/toy`, `results/toy_check` | Evaluasi awal preset `toy` |
+| `results/toy_v2` | Evaluasi per run preset `toy` reward v2 (`toy`, `toy_B`, `toy_BC_*`, ..., dari `evaluate.py`) |
+| `results/toy_v3` | Ablasi v3: error absolut, antisipasi kelengkungan, ρ kecil (`compare_v3.py`, `tune_stanley.py`) |
+
+Hasil yang dipakai laporan ada di `results/car/`, dan gambar laporan di `results/car/final_sim_rl/`.
+
+## Run pelatihan
+
+"""
+
+
 def size(d):
     return sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs)
 
@@ -90,6 +112,7 @@ def main():
                 "Folder lain bisa dibuat ulang dengan perintah di tabel. Folder itu juga masih ada di riwayat git,\n"
                 "sebelum tag `laporan-v1`.\n\n"
                 f"Total {len(rows)} folder, {sum(r[1] for r in rows) / 1e6:.0f} MB.\n\n"
+                + EARLY +
                 "| Run | Ukuran | Preset | Perintah pelatihan |\n|---|---|---|---|\n")
         for n, s, pr, cmd in rows:
             tag = f"**{n}** (di git)" if n in kept else n

@@ -18,3 +18,6 @@ runs/*
 !runs/car_opt_a_s2/
 # dipakai tests/test_car_n4.py (uji regresi reward)
 !runs/car_n3_cs1_wd200_s1/
+# hasil tahap awal (preset paper/toy), tidak dipakai laporan; lihat docs/daftar_run.md (masih ada di tag laporan-v1)
+results/toy*/
+results/paper*/
