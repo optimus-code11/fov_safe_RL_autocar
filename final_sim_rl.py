@@ -6,6 +6,7 @@ Hasil -> results/car/final_sim_rl/ (results/car/final_sim/ tidak ditimpa). Simul
   python final_sim_rl.py figs      # gambar 1-4 (PNG 200 dpi + PDF) + angka.json
   python final_sim_rl.py anim      # anim_fov_caps_s5.mp4 (30 fps, >= 1280x720)
   python final_sim_rl.py figs --model opt4   # gambar 1-3 untuk model opt4 terpilih (hanya bila sudah diekspor)
+  python final_sim_rl.py episode_csv         # episode_caps_s5_seed0.csv (data per langkah episode fig_sinyal_caps_s5)
 """
 import argparse
 import json
@@ -698,9 +699,48 @@ def snapshot(which):
         print(f"  {x['no']}: {x['posisi']:24s} s {x['s_m']:.2f} m  t {x['t_s']:5.2f} s")
 
 
+CSV_COLS = ("t", "s", "x", "y", "theta", "has_lock", "n_dashes", "cte_m", "he_rad", "cte_true_m", "delta_sent_rad",
+            "kappa", "stopped")
+
+
+def episode_csv(seed=SEED):
+    """Data per langkah episode yang sama dengan fig_sinyal_caps_s5 (lintasan nyata, seed noise 0, 0.11 m/s, CAPS s5)
+    -> episode_caps_s5_seed0.csv. Memakai F.real_episode (sama dengan FF._ep_job) agar n_dashes/stopped ikut tersimpan."""
+    import csv
+    from evaluate_car import kak
+    from validate_car import _track
+    out = f"{OUT}/episode_caps_s5_seed{seed}.csv"
+    if os.path.exists(out):
+        raise SystemExit(f"{out} sudah ada; tidak ditimpa")
+    P = _track("photo36@0.003")["path"]
+    lg = F.real_episode(("rl", CAPS), seed)
+    m = kak(lg)
+    kap = np.interp(lg["s"], P.s, FF.curvature(P))
+    t = lg["t"] - lg["t"][0]
+    col = dict(t=t, s=lg["s"], x=lg["x"], y=lg["y"], theta=lg["theta"], has_lock=lg["has_lock"], n_dashes=lg["n_dashes"],
+               cte_m=lg["cte_meas"], he_rad=lg["he_meas"], cte_true_m=lg["ct"], delta_sent_rad=lg["delta_sent"],
+               kappa=kap, stopped=lg["stopped"])
+    ints = ("has_lock", "n_dashes", "stopped")
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(CSV_COLS)
+        for k in range(len(t)):
+            w.writerow([str(int(round(col[c][k]))) if c in ints else f"{col[c][k]:.6g}" for c in CSV_COLS])
+    lock = lg["has_lock"] > 0.5
+    dt = np.diff(t)
+    info = dict(baris=len(t), durasi_s=float(t[-1]), dt_rata2_s=float(dt.mean()), dt_min_s=float(dt.min()),
+                dt_maks_s=float(dt.max()), rms_cte_det_cm_kak=m["cte_rms_cm"],
+                rms_cte_det_cm_csv_lock=float(100 * np.sqrt(np.mean(lg["cte_meas"][lock] ** 2))),
+                rms_cte_true_cm=float(100 * np.sqrt(np.mean(lg["ct"] ** 2))), lock_pct=m["lock_%"],
+                frame_tanpa_lock=int((~lock).sum()), frame_berhenti=int((lg["stopped"] > 0.5).sum()),
+                selesai=bool(lg["reached"]), kak_lulus=bool(m["kak_lulus"]))
+    print("->", out)
+    print(json.dumps(info, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["figs", "anim", "anim_peta", "snapshot", "snapshot_uji"])
+    ap.add_argument("what", choices=["figs", "anim", "anim_peta", "snapshot", "snapshot_uji", "episode_csv"])
     ap.add_argument("--model", default="caps", choices=["caps", "opt4"])
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
@@ -712,6 +752,8 @@ def main():
         snapshot("nyata")
     elif a.what == "snapshot_uji":
         snapshot("uji")
+    elif a.what == "episode_csv":
+        episode_csv()
     else:
         anim()
 

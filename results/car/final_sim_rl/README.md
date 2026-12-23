@@ -28,6 +28,7 @@ python final_sim_rl.py anim     # anim_fov_caps_s5.mp4
 | `fig_snapshot_caps_s5*.json` | Posisi tiap potret (s, t, lock, CTE detektor) dan metrik episode |
 | `anim_peta_caps_s5.mp4` (tidak di-commit) + `anim_peta_caps_s5_t8s.png` | Animasi demo sederhana: hanya peta 1920 × 1080 (`python final_sim_rl.py anim_peta`), pratinjau t = 8 s |
 | `angka_caps_s5.json` | Semua angka di balik gambar: episode seed 0, 10 seed noise per seed, ablasi, set uji 40 lintasan |
+| `episode_caps_s5_seed0.csv` | Data per langkah episode `fig_sinyal_caps_s5` (lihat bagian "Data per frame") |
 
 PNG 200 dpi; PDF vektor. Ukuran huruf 12–14 pt untuk cetak setengah halaman A4.
 
@@ -119,6 +120,51 @@ Potret disebar merata sepanjang s. Panel berdampingan karena lintasannya tinggi.
 
 Garis tetap terlihat sepanjang lintasan (lock 99 %). Error besar terjadi di tikungan kanan yang tajam (potret 3–4), lalu
 kembali ke < 3 cm di bagian lurus.
+
+## Data per frame: `episode_caps_s5_seed0.csv` (`python final_sim_rl.py episode_csv`)
+
+Ini episode yang sama dengan `fig_sinyal_caps_s5` dan `fig_lintasan_caps_s5`:
+- lintasan nyata (simulasi), seed noise 0, 0.11 m/s;
+- model `runs/car_opt2_t05s05_s5/val_best.pt`;
+- `F.real_episode`, sama dengan `final_figs._ep_job`.
+
+Isinya 760 baris, satu baris per langkah simulasi. Selisihnya dengan log yang dipakai untuk gambar < 5e-6, hanya karena
+pembulatan ke 6 angka penting.
+
+| Kolom | Isi |
+|---|---|
+| `t` | waktu sejak episode mulai [s] |
+| `s` | posisi di sepanjang lintasan [m] (mulai 0.70) |
+| `x`, `y`, `theta` | pose mobil di dunia [m, m, rad] |
+| `has_lock` | 1/0, lock detektor (aturan sama dengan Pi) |
+| `n_dashes` | jumlah stiker terdeteksi |
+| `cte_m` | CTE keluaran detektor, dengan noise; ini yang dilihat policy [m] |
+| `he_rad` | HE keluaran detektor [rad] |
+| `cte_true_m` | CTE geometris tanpa noise atau bias: offset titik lintasan terdekat dalam frame mobil, + = lintasan di kiri mobil [m] |
+| `delta_sent_rad` | sudut setir terkirim [rad] |
+| `kappa` | kelengkungan lintasan di `s` [1/m], + = belok kiri. Konvensinya sama dengan label segmen di gambar: \|κ\| ≥ 1 tikungan, \|κ\| < 0.3 lurus |
+| `stopped` | 1 jika mobil sedang berhenti (logika tahan/berhenti) |
+
+**Hal yang perlu diperhatikan saat memakai CSV ini:**
+- **Langkah waktu tidak tepat 1/30 s.** Preset `car_train` memakai jitter periode loop seperti Pi (std 1.8 ms), sehingga
+  langkah waktu berkisar 28.2–38.3 ms dengan rata-rata 33.36 ms. Pakai kolom `t` apa adanya, jangan `indeks/30`.
+- **Baris tanpa lock.** Ada 9 baris dengan `has_lock = 0`, dan di baris itu `cte_m` dan `he_rad` bernilai 0. Saring
+  `has_lock = 1` sebelum menghitung statistik CTE/HE.
+- **Kolom `stopped` selalu 0 di episode ini.** Episode lintasan nyata memakai `lost_mode = "fail"`, karena logika
+  tahan/berhenti (`"resume"`) hanya ada di preset car_n3/car_n4. Kolom ini tetap disertakan agar format CSV sama untuk
+  episode lain.
+- **Posisi baris tanpa lock.** Lock hilang di baris 517 (1 frame, tikungan kanan) dan di baris 752–759 (8 frame, ujung
+  lintasan, s 3.13–3.16 m, saat stiker sudah habis). Episode berakhir sebagai "selesai" di baris 759.
+
+**Cek angka.** RMS CTE detektor episode ini dihitung dari CSV atas baris `has_lock = 1`:
+
+    sqrt(mean(cte_m[has_lock == 1]^2)) = 3.8165 cm  ->  3.82 cm
+
+Angka ini sama dengan judul gambar 1/2 dan `angka_caps_s5.json`, yaitu `evaluate_car.kak` → analyze_run. Angka
+pembanding di episode yang sama:
+- RMS `cte_true_m` = 2.14 cm;
+- lock 98.8 %;
+- episode selesai dan lulus KAK.
 
 ## Model opt4 (gambar `*_opt4.png`): belum dibuat
 
