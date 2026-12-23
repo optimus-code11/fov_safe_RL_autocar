@@ -57,21 +57,18 @@ Semua perintah di bawah dijalankan dari folder utama repo.
 Perintah sama dengan laporan Bab 4:
 
 ```bash
-python ppo_lagrangian.py --preset car_opt --symmetric --total-steps 2000000 \
+python ppo_lagrangian.py --preset car_opt --symmetric --total-steps 2000000 --threads 1 \
   --no-fov-terminate --blind --lambda-mode pid --kp 0.1 --ki 0.02 --err-norm abs \
   --e-ref 0.03 --psi-ref-deg 10 --w-dact 100 --w-alpha 1 --err-source det_clean \
   --cost-limit 13.9 --caps-t 0.5 --caps-s 0.5 --save-every 25 --seed 5 \
   --out runs/car_opt2_caps_s5
 ```
 
-- **Kesamaan dengan model laporan.** Hiperparameter, preset, reward, cost, dan seed sama persis dengan yang tersimpan di
-  checkpoint model laporan `runs/car_opt2_t05s05_s5/val_best.pt`. Model laporan dibuat dengan `results/car/opt2/train.sh`,
-  varian `t05s05`, seed 5.
-- **Perbedaan.** Hanya dua: nama folder keluaran, dan model laporan memakai `--threads 1`. Tanpa flag itu, PyTorch memakai
-  semua core CPU. Jumlah thread tidak mengubah konfigurasi, tetapi bisa mengubah urutan operasi float. Tambahkan
-  `--threads 1` untuk meniru setelan aslinya.
-- **Lama pelatihan.** Sekitar 20 menit di CPU (1219 s di laptop kami, `--threads 1`) untuk 2 juta langkah, dengan 8
-  lingkungan paralel.
+- **Kesamaan dengan model laporan.** Semua argumen sama persis dengan yang tersimpan di checkpoint model laporan
+  `runs/car_opt2_t05s05_s5/val_best.pt`, kecuali `--out`. Model laporan dibuat dengan `results/car/opt2/train.sh`, varian
+  `t05s05`, seed 5.
+- **Lama pelatihan.** Sekitar 20 menit di CPU (1219 s di laptop kami) untuk 2 juta langkah, dengan 8 lingkungan
+  paralel.
 - **Folder keluaran.** `runs/car_opt2_caps_s5` berbeda dari folder model laporan, jadi checkpoint laporan tidak tertimpa.
   Isinya `best.pt`, `last.pt`, `ckpt_XXXX.pt` per 25 iterasi, `history.json`, dan `train.log`.
 - **Hasil pelatihan ulang.** Bisa berbeda sedikit dari checkpoint asli, karena urutan operasi float dan versi PyTorch.
