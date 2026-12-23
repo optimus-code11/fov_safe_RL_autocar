@@ -1,0 +1,67 @@
+{
+ "lintasan": "nyata (36 stiker, 4 tertutup + 32 waypoint CSV)",
+ "seed_noise": 0,
+ "rms_cte_cm": 3.82,
+ "rms_he_deg": 11.76,
+ "lock_pct": 98.8,
+ "kak_lulus": true,
+ "selesai": true,
+ "snapshot": [
+  {
+   "no": 1,
+   "posisi": "start",
+   "s_m": 0.6999999998667055,
+   "t_s": 0.0,
+   "lock": true,
+   "cte_det_cm": 1.9439171619488345
+  },
+  {
+   "no": 2,
+   "posisi": "lurus",
+   "s_m": 1.071999998999618,
+   "t_s": 5.7597414253555135,
+   "lock": true,
+   "cte_det_cm": -1.1850715140648045
+  },
+  {
+   "no": 3,
+   "posisi": "masuk tikungan kiri",
+   "s_m": 1.439999975676641,
+   "t_s": 9.604302906699603,
+   "lock": true,
+   "cte_det_cm": -5.7726849818572346
+  },
+  {
+   "no": 4,
+   "posisi": "keluar tikungan kiri",
+   "s_m": 1.7419999054698834,
+   "t_s": 12.424899511304648,
+   "lock": true,
+   "cte_det_cm": -2.673867961308704
+  },
+  {
+   "no": 5,
+   "posisi": "masuk tikungan kanan",
+   "s_m": 2.077999884480456,
+   "t_s": 15.216726924450507,
+   "lock": true,
+   "cte_det_cm": 5.9780348776130605
+  },
+  {
+   "no": 6,
+   "posisi": "di dalam tikungan kanan",
+   "s_m": 2.267999800771899,
+   "t_s": 16.749163882506622,
+   "lock": true,
+   "cte_det_cm": 7.553234856936411
+  },
+  {
+   "no": 7,
+   "posisi": "dekat ujung",
+   "s_m": 3.0399996983762345,
+   "t_s": 24.349746175029708,
+   "lock": true,
+   "cte_det_cm": 0.8063018265796834
+  }
+ ]
+}

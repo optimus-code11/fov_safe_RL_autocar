@@ -548,9 +548,159 @@ def anim_peta(seed=SEED, fps=30, preview_s=8.0):
     print("->", out, f"({n} frame, {n / fps:.1f} s, {w}x{h}, codec {codec}); pratinjau t = {preview_s:.0f} s")
 
 
+# ----------------------------------------------------------------------------- snapshot (gaya paper acuan)
+WP_CSV = "data_real/data/real/track_waypoints_m.csv"
+
+
+def _snap_frames(P, sp, n_end_margin=0.12):
+    """Indeks frame snapshot: start, tengah lurus awal, masuk/keluar tiap tikungan (tengah tikungan untuk tikungan kedua dst.),
+    dan dekat ujung. Untuk lintasan nyata: start, lurus, masuk T1 (kiri), keluar T1, masuk T2, di dalam T2 (kanan), dekat ujung."""
+    bnd = FF.bends(P)
+    s0, s1 = sp[0], sp[-1]
+    targets = [("start", s0)]
+    if bnd:
+        targets.append(("lurus", (s0 + bnd[0][0]) / 2))
+    k = FF.curvature(P)
+    for i, (a, b) in enumerate(bnd):
+        m = (P.s >= a) & (P.s <= b)
+        side = "kiri" if np.mean(k[m]) > 0 else "kanan"
+        if i == 0:
+            targets += [(f"masuk tikungan {side}", a), (f"keluar tikungan {side}", b)]
+        else:
+            targets += [(f"masuk tikungan {side}", a), (f"di dalam tikungan {side}", (a + b) / 2)]
+    targets.append(("dekat ujung", s1 - n_end_margin))
+    spm = np.maximum.accumulate(sp)
+    out = []
+    for lab, s in targets:
+        if s < s0 - 1e-9 or s > s1 + 1e-9:
+            continue
+        j = int(min(np.searchsorted(spm, s), len(sp) - 1))
+        if out and abs(sp[j] - sp[out[-1][1]]) < 0.12:          # terlalu rapat: lewati
+            continue
+        out.append((lab, j))
+    return out
+
+
+def _snap_even(P, sp, n=7, end_margin=0.10):
+    """n potret tersebar merata sepanjang s (start .. ujung - end_margin), label = jenis segmen di posisi itu."""
+    k = FF.curvature(P)
+    spm = np.maximum.accumulate(sp)
+    out = []
+    for q, s in enumerate(np.linspace(sp[0], sp[-1] - end_margin, n)):
+        j = int(min(np.searchsorted(spm, s), len(sp) - 1))
+        kk = float(np.interp(sp[j], P.s, k))
+        lab = "start" if q == 0 else ("dekat ujung" if q == n - 1 else
+                                      ("lurus" if abs(kk) < KAPPA_BEND else ("tikungan kiri" if kk > 0 else "tikungan kanan")))
+        out.append((lab, j))
+    return out
+
+
+def fig_snapshot(env, lg, frames, P, cg, dash_s0, snaps, show_wp, tag):
+    plt = style()
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch, Polygon
+    import final_fov as V
+    from animate_car import vehicle_poly
+    c = env.cfg.car
+    DL, DW = c.dash_length, 0.015
+    FOVC, TRC, STC = "#2ca25f", "#08519c", "#e3b505"
+    # dua panel bersumbu sama: potret ganjil dan genap, agar area pandang (0.9 m) tidak saling menumpuk.
+    # Lintasan lebar -> panel bertumpuk; lintasan tinggi -> panel berdampingan.
+    xr, yr = np.ptp(P.xy[:, 0]), np.ptp(P.xy[:, 1])
+    tall = yr > 0.6 * xr
+    if tall:
+        fig, axs = plt.subplots(1, 2, figsize=(7.6, 4.6), sharex=True, sharey=True)
+    else:
+        fig, axs = plt.subplots(2, 1, figsize=(7.6, 6.4), sharex=True, sharey=True)
+    wp = np.loadtxt(WP_CSV, delimiter=",", skiprows=1) if show_wp else None
+    numbered = list(enumerate(snaps, 1))
+    for pi, ax in enumerate(axs):
+        for (cx, cy), h in zip(env.dash_xy, env.dash_hd):
+            ax.add_patch(Polygon(V.rect(cx, cy, h, DL, DW * 1.6), closed=True, fc=STC, ec="#8a6d00", lw=0.3, zorder=2))
+        if wp is not None:
+            ax.plot(wp[:, 0], wp[:, 1], "o", mfc="white", mec="k", mew=0.6, ms=3.2, zorder=3)
+        ax.plot(lg["x"], lg["y"], color=TRC, lw=2.2, zorder=4)
+        for n, (lab, k) in numbered[pi::2]:
+            x, y, th = lg["x"][k], lg["y"][k], lg["theta"][k]
+            ok, _, _ = V.sticker_state(env, x, y, th)
+            ax.add_patch(Polygon(V.to_world(cg.outline, x, y, th), closed=True, fc=FOVC, ec=FOVC, alpha=0.16, lw=0.9,
+                                 zorder=1))
+            for i in np.flatnonzero(ok):
+                ax.add_patch(Polygon(V.rect(env.dash_xy[i, 0], env.dash_xy[i, 1], env.dash_hd[i], DL + 0.014, DW * 1.6 + 0.014),
+                                     closed=True, fc="none", ec=FOVC, lw=1.2, zorder=5))
+            ax.add_patch(Polygon(vehicle_poly(x, y, th), closed=True, fc="#9ecae1", ec="k", lw=0.8, zorder=6))
+            ax.plot([x], [y], "k.", ms=3, zorder=7)
+            ox, oy = 0.14 * math.sin(th), -0.14 * math.cos(th)            # nomor di sisi kanan mobil
+            ax.text(x + ox, y + oy, str(n), ha="center", va="center", fontsize=11, weight="bold", zorder=8,
+                    bbox=dict(boxstyle="circle,pad=0.15", fc="white", ec="k", lw=0.7))
+        ax.set_aspect("equal")
+        ax.grid(alpha=0.25, lw=0.5)
+        if pi == 0 or not tall:
+            ax.set_ylabel("Y [m]")
+        if tall or pi == 1:
+            ax.set_xlabel("X [m]")
+        ax.text(0.02, 0.98, "(a) potret ganjil" if pi == 0 else "(b) potret genap", transform=ax.transAxes, va="top",
+                fontsize=11, color="0.3")
+    ax = axs[0] if not tall else fig.axes[0]
+    hs = [Line2D([], [], color=STC, lw=4, ls=(0, (2, 1)), label="Stiker garis"),
+          Line2D([], [], color=TRC, lw=2.2, label="Jejak PPO-L CAPS s5"),
+          Patch(fc=FOVC, ec=FOVC, alpha=0.3, label="Area pandang kamera"),
+          Patch(fc="none", ec=FOVC, lw=1.1, label="Stiker terlihat")]
+    if show_wp:
+        hs.append(Line2D([], [], ls="none", marker="o", mfc="white", mec="k", ms=5, label="Waypoint"))
+    if tall:
+        fig.legend(handles=hs, loc="upper center", ncol=3, fontsize=11, frameon=False, handlelength=2.0, columnspacing=1.4)
+        fig.tight_layout(rect=(0, 0, 1, 0.87))
+    else:
+        ax.legend(handles=hs, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, fontsize=11, frameon=False,
+                  borderaxespad=0, handlelength=2.0, columnspacing=1.4)
+        fig.tight_layout()
+    return fig
+
+
+def snapshot(which):
+    import final_fov as V
+    if which == "nyata":
+        from validate_car import _track
+        tr = _track("photo36@0.003")
+        P, s0, track, seed = tr["path"], tr["dash_s0"], None, SEED
+        name, tag, show_wp = "fig_snapshot_caps_s5", "lintasan nyata (simulasi)", True
+        info = dict(lintasan="nyata (36 stiker, 4 tertutup + 32 waypoint CSV)", seed_noise=SEED)
+    else:
+        import final_he as H
+        ts = json.load(open("results/car/opt2/testset.json"))
+        rows = sorted([r for r in ts["rows"] if "t05s05_s5" in str(r["spec"])], key=lambda r: r["cte_rms_cm"])
+        med = float(np.median([r["cte_rms_cm"] for r in rows]))
+        pick = min(rows, key=lambda r: abs(r["cte_rms_cm"] - med))
+        i = int(pick["path"])
+        P, s0, rmin = H.test_paths()[i]
+        track, seed = (P, s0), H.TEST_NOISE_SEED0 + i
+        name, tag, show_wp = "fig_snapshot_caps_s5_uji", f"set uji, lintasan #{i}", False
+        info = dict(lintasan=f"set uji 40 lintasan, #{i} (RMS CTE mendekati median {med:.2f} cm)", path=i, r_min=float(rmin),
+                    seed_noise=seed, cte_tersimpan=float(pick["cte_rms_cm"]), lulus_tersimpan=bool(pick["pass"]))
+    env, lg, frames = V.run(("rl", CAPS), seed, track)
+    from evaluate_car import kak
+    m = kak(lg)
+    cg = V.CamGeom(env.cam)
+    _, sp, _ = FF.project(P, lg["x"], lg["y"])
+    snaps = _snap_frames(P, sp) if which == "nyata" else _snap_even(P, sp, n=7)
+    t = lg["t"] - lg["t"][0]
+    fig = fig_snapshot(env, lg, frames, P, cg, s0, snaps, show_wp, tag)
+    save(fig, name)
+    info.update(rms_cte_cm=m["cte_rms_cm"], rms_he_deg=m["he_rms_deg"], lock_pct=m["lock_%"], kak_lulus=bool(m["kak_lulus"]),
+                selesai=bool(lg["reached"]),
+                snapshot=[dict(no=n, posisi=lab, s_m=float(sp[k]), t_s=float(t[k]), lock=bool(frames[k]["lock"]),
+                               cte_det_cm=float(100 * lg["cte_meas"][k]) if frames[k]["lock"] else None)
+                          for n, (lab, k) in enumerate(snaps, 1)])
+    json.dump(info, open(f"{OUT}/{name}.json", "w"), indent=1)
+    print(f"{name}: RMS CTE {m['cte_rms_cm']:.2f} cm, lulus {m['kak_lulus'] and lg['reached']}")
+    for x in info["snapshot"]:
+        print(f"  {x['no']}: {x['posisi']:24s} s {x['s_m']:.2f} m  t {x['t_s']:5.2f} s")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["figs", "anim", "anim_peta"])
+    ap.add_argument("what", choices=["figs", "anim", "anim_peta", "snapshot", "snapshot_uji"])
     ap.add_argument("--model", default="caps", choices=["caps", "opt4"])
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
@@ -558,6 +708,10 @@ def main():
         figs(a.model)
     elif a.what == "anim_peta":
         anim_peta()
+    elif a.what == "snapshot":
+        snapshot("nyata")
+    elif a.what == "snapshot_uji":
+        snapshot("uji")
     else:
         anim()
 

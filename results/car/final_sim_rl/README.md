@@ -23,6 +23,10 @@ python final_sim_rl.py anim     # anim_fov_caps_s5.mp4
 | `fig_ablasi_caps.png/.pdf` | δ terhadap s untuk CAPS s5 dan opt_a_s2 (tanpa CAPS) pada seed noise 0 yang sama; panel bawah = δ dikurangi tren 0.15 m, hanya di bagian lurus (\|κ\| < 0.3 m⁻¹) |
 | `anim_fov_caps_s5.mp4` (tidak di-commit) | Animasi CAPS s5: peta zoom mengikuti mobil dengan area pandang kamera, stiker terlihat, p1/p2, garis fit, titik look-ahead dan sinar α, kedip merah + "LOCK HILANG" saat lock hilang; panel pandangan kamera (frame kendaraan); panel kecil CTE dan δ yang berjalan. 30 fps (real time), 1600 × 900, H.264 (`avc1`), 760 frame, 25.3 s. Buat ulang dengan `python final_sim_rl.py anim` |
 | `anim_fov_caps_s5.json` | Parameter video (frame, fps, resolusi, codec) |
+| `fig_snapshot_caps_s5.png/.pdf` | Snapshot gaya paper acuan, lintasan nyata (seed 0): jejak + 7 potret mobil dengan area pandang kamera dan stiker terlihat (lihat bagian "Snapshot") |
+| `fig_snapshot_caps_s5_uji.png/.pdf` | Sama untuk satu lintasan set uji (#23, RMS CTE mendekati median) |
+| `fig_snapshot_caps_s5*.json` | Posisi tiap potret (s, t, lock, CTE detektor) dan metrik episode |
+| `anim_peta_caps_s5.mp4` (tidak di-commit) + `anim_peta_caps_s5_t8s.png` | Animasi demo sederhana: hanya peta 1920 × 1080 (`python final_sim_rl.py anim_peta`), pratinjau t = 8 s |
 | `angka_caps_s5.json` | Semua angka di balik gambar: episode seed 0, 10 seed noise per seed, ablasi, set uji 40 lintasan |
 
 PNG 200 dpi; PDF vektor. Ukuran huruf 12–14 pt untuk cetak setengah halaman A4.
@@ -68,6 +72,53 @@ CAPS s5, mean ± std atas 40 lintasan:
 Lintasan set uji lebih tajam dari lintasan nyata (R_min nyata 0.50 m di satu tikungan, sedangkan set uji punya tikungan
 0.57–0.90 m yang lebih panjang dan lebih banyak). **Semua 23 kegagalan KAK di set uji disebabkan RMS CTE > 5 cm.** Tidak ada
 yang karena δ > 30°, osilasi > 5°, atau tidak selesai.
+
+## Snapshot (`python final_sim_rl.py snapshot`, `snapshot_uji`)
+
+Isi gambar:
+- garis stiker (kuning) dan jejak titik poros depan PPO-L CAPS s5 (biru);
+- potret mobil dengan ukuran asli dan arahnya;
+- area pandang kamera (poligon area terlihat dari model kamera bev.yaml + K, D, crop BEV 0–0.9 m × ±0.4 m, diisi transparan);
+- stiker yang terlihat pada potret itu (bingkai hijau);
+- waypoint lintasan dari `data_real/data/real/track_waypoints_m.csv` (lingkaran kecil; hanya lintasan nyata).
+
+Area pandang kamera (0.9 m) lebih panjang dari jarak antar potret, jadi potret dibagi ke dua panel bersumbu sama:
+(a) potret ganjil, (b) potret genap. Nomor potret berurutan sepanjang lintasan. Legenda juga memuat "Stiker terlihat"
+untuk menjelaskan bingkai hijau. Judul tidak ada di dalam gambar (ditulis di caption).
+
+**`fig_snapshot_caps_s5`**: lintasan nyata (simulasi), 0.11 m/s, seed noise 0 (episode sama dengan gambar 1–2).
+**RMS CTE 3.82 cm**, RMS HE 11.76°, lock 98.8 %, lulus KAK. Panel bertumpuk (lintasan lebar).
+
+| No | Posisi | s [m] | t [s] | CTE detektor [cm] |
+|---|---|---|---|---|
+| 1 | start | 0.70 | 0.00 | +1.9 |
+| 2 | lurus | 1.07 | 5.76 | −1.2 |
+| 3 | masuk tikungan kiri | 1.44 | 9.60 | −5.8 |
+| 4 | keluar tikungan kiri | 1.74 | 12.42 | −2.7 |
+| 5 | masuk tikungan kanan | 2.08 | 15.22 | +6.0 |
+| 6 | di dalam tikungan kanan | 2.27 | 16.75 | +7.6 |
+| 7 | dekat ujung | 3.04 | 24.35 | +0.8 |
+
+Lock ada di ketujuh potret. CTE di potret 3, 5, 6 melewati ±5 cm sesaat (masuk tikungan). RMS CTE seluruh episode tetap 3.82 cm.
+
+**`fig_snapshot_caps_s5_uji`**: set uji 40 lintasan, lintasan **#23** (R_min nyata 0.64 m, seed noise 700023). Lintasan ini
+dipilih karena RMS CTE CAPS s5-nya (5.36 cm) paling dekat dengan median 40 lintasan (5.35 cm). Lintasan ini tidak pernah dipakai
+untuk training maupun pemilihan model. **RMS CTE 5.36 cm** (sama dengan evaluasi tersimpan), RMS HE 15.01°, lock 99.0 %, selesai,
+tetapi **tidak lulus KAK** karena RMS CTE > 5 cm. Ini jujur mencerminkan median set uji: hanya 42.5 % lintasan uji yang lulus.
+Potret disebar merata sepanjang s. Panel berdampingan karena lintasannya tinggi. Tidak ada waypoint (lintasan acak).
+
+| No | Posisi | s [m] | t [s] | CTE detektor [cm] |
+|---|---|---|---|---|
+| 1 | start | 0.00 | 0.00 | −0.1 |
+| 2 | tikungan kiri | 0.58 | 7.78 | −0.7 |
+| 3 | tikungan kanan | 1.16 | 12.48 | +10.8 |
+| 4 | lurus (keluar tikungan) | 1.73 | 17.56 | +8.2 |
+| 5 | lurus | 2.31 | 22.39 | +2.6 |
+| 6 | lurus | 2.89 | 27.34 | +0.5 |
+| 7 | dekat ujung | 3.46 | 32.43 | +2.8 |
+
+Garis tetap terlihat sepanjang lintasan (lock 99 %). Error besar terjadi di tikungan kanan yang tajam (potret 3–4), lalu
+kembali ke < 3 cm di bagian lurus.
 
 ## Model opt4 (gambar `*_opt4.png`): belum dibuat
 

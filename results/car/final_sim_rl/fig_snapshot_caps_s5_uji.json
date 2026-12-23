@@ -1,0 +1,71 @@
+{
+ "lintasan": "set uji 40 lintasan, #23 (RMS CTE mendekati median 5.35 cm)",
+ "path": 23,
+ "r_min": 0.6415074709259838,
+ "seed_noise": 700023,
+ "cte_tersimpan": 5.36,
+ "lulus_tersimpan": false,
+ "rms_cte_cm": 5.36,
+ "rms_he_deg": 15.01,
+ "lock_pct": 99.0,
+ "kak_lulus": false,
+ "selesai": true,
+ "snapshot": [
+  {
+   "no": 1,
+   "posisi": "start",
+   "s_m": 0.0,
+   "t_s": 0.0,
+   "lock": true,
+   "cte_det_cm": -0.09765913792309819
+  },
+  {
+   "no": 2,
+   "posisi": "tikungan kiri",
+   "s_m": 0.5780000000000003,
+   "t_s": 7.776330189642254,
+   "lock": true,
+   "cte_det_cm": -0.7064753629438446
+  },
+  {
+   "no": 3,
+   "posisi": "tikungan kanan",
+   "s_m": 1.1560000000000008,
+   "t_s": 12.482946922167184,
+   "lock": true,
+   "cte_det_cm": 10.784534532351051
+  },
+  {
+   "no": 4,
+   "posisi": "lurus",
+   "s_m": 1.7320000000000013,
+   "t_s": 17.5640476841319,
+   "lock": true,
+   "cte_det_cm": 8.155397318988287
+  },
+  {
+   "no": 5,
+   "posisi": "lurus",
+   "s_m": 2.31199999999998,
+   "t_s": 22.392746202005576,
+   "lock": true,
+   "cte_det_cm": 2.6165561047818406
+  },
+  {
+   "no": 6,
+   "posisi": "lurus",
+   "s_m": 2.8860000000000157,
+   "t_s": 27.33904022444108,
+   "lock": true,
+   "cte_det_cm": 0.5089192176970857
+  },
+  {
+   "no": 7,
+   "posisi": "dekat ujung",
+   "s_m": 3.464000000000078,
+   "t_s": 32.427336069082074,
+   "lock": true,
+   "cte_det_cm": 2.7553091335136606
+  }
+ ]
+}
