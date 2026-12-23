@@ -1,7 +1,7 @@
 # Raspberry Pi (Raspberry Pi OS Bookworm 64-bit): stanley_field.py + patch PPO-L (deploy/pi_patch/).
 # PPO-L di Pi hanya butuh numpy (forward MLP); torch TIDAK diperlukan.
 # picamera2 dan OpenCV sebaiknya dari apt:  sudo apt install python3-picamera2 python3-opencv
-# Versi di Pi tidak dicatat saat uji 7 Des 2026, jadi di sini tidak dipatok; sama dengan pi_code/requirements.txt.
+# Versi di Pi tidak dicatat saat uji mobil, jadi di sini tidak dipatok; sama dengan pi_code/requirements.txt.
 numpy
 pyyaml
 pyserial             # komunikasi ke Arduino/supervisor (actuator.py)

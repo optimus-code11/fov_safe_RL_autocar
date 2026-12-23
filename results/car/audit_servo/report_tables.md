@@ -2,7 +2,7 @@
 
 Model aktuator simulator: sudut roda = g_L·δ (δ > 0, kiri) / g_R·δ (δ < 0, kanan) + offset, setelah RateLimiter, saturasi 25° dan delay. Asumsi sekarang (A) memakai g_R = 3·g_L, sesuai rasio µs/° config Pi (6.0/2.0). Rasio ini **belum diverifikasi fisik**.
 
-## a. Fit ulang log run 21 Nov (`python validate_car.py --stage servo`, `audit_servo/fit_servo.json`)
+## a. Fit ulang log run identifikasi (`python validate_car.py --stage servo`, `audit_servo/fit_servo.json`)
 
 Lintasan `photo@0.003`, Nelder-Mead sama dengan tahap A validasi (parameter bebas: gain + s_off + c_v). J = Δδ/1° + ΔCTE/1 cm + ΔHE/3° + |Δ jarak berhenti|/5 cm. ΔCTE, ΔHE, Δδ = RMS beda sinyal sim vs log (dihaluskan, fungsi jarak tempuh).
 Log nyata: RMS CTE 5.10 cm, RMS HE 13.63°, δ terkirim maks 19.0°.

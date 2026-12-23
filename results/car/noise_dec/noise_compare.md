@@ -1,4 +1,4 @@
-# Noise detektor: log mobil 7/9 Des 2026 vs Stanley k = 1 di simulator (lintasan nyata, 0.11 m/s)
+# Noise detektor: log mobil R1/R2 vs Stanley k = 1 di simulator (lintasan nyata, 0.11 m/s)
 
 Jendela 0.5-9.0 s (kolom lockW .. rate) = metrik `tools/metrik_jendela_0_9s.py`; kolom lock% .. maxdHE = seluruh bagian bergerak (sebelum mobil diangkat). Satuan: sd_dHE [deg/frame], sd_dCTE [cm/frame], dd/dHE [deg/deg], dd/dCTE [deg/cm], CTE [cm], HE [deg], rate [deg/s], jump = |dHE| > 10 deg antar frame lock.
 
@@ -11,7 +11,7 @@ Jendela 0.5-9.0 s (kolom lockW .. rate) = metrik `tools/metrik_jendela_0_9s.py`;
 | 20261209_150247 | 100 | 2.54 | 1.01 | 0.56 | 0.96 | 0.90 | 2.3 | 9.1 | 4.9 | 89 | 1.66 | 0.52 | 0.32 | 0.16 | 1.26 | 18.1 | 25.7 | 0 | 0 |
 | 20261209_150701 | 100 | 3.17 | 1.34 | 0.62 | 1.15 | 0.82 | 2.6 | 9.5 | 6.9 | 83 | 1.94 | 0.58 | 0.17 | 0.25 | 0.82 | 17.3 | 27.4 | 8 | 100 |
 | 20261209_151502 | 98 | 3.10 | 1.23 | 0.87 | 1.75 | 0.87 | 3.0 | 11.2 | 9.5 | 88 | 2.04 | 0.69 | 0.23 | 0.08 | 1.02 | 17.0 | 29.5 | 1 | 100 |
-| **mean 9 Des (lockW>=90%)** | 99 | 2.97 | 1.21 | 0.72 | 1.36 | 0.87 | 2.6 | 10.3 | 7.4 | 88 | 1.61 | 0.57 | 0.21 | 0.22 | 0.97 | 16.9 | 26.5 | 2 | 75 |
+| **mean R2 (lockW>=90%)** | 99 | 2.97 | 1.21 | 0.72 | 1.36 | 0.87 | 2.6 | 10.3 | 7.4 | 88 | 1.61 | 0.57 | 0.21 | 0.22 | 0.97 | 16.9 | 26.5 | 2 | 75 |
 
 ## Simulator (Stanley k = 1, PiStanley = speed_profile Pi; mean atas seed noise)
 

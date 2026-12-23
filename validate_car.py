@@ -43,7 +43,7 @@ def uniform_waypoints(wp, period=PERIOD):
     return np.vstack([wp[:1], wp[0] + np.cumsum(u * period, axis=0)])
 
 
-PERIOD_36 = 0.0855                 # [m] stiker 5.8 cm + celah 2.75 cm (data pengguna, 22 Nov 2026)
+PERIOD_36 = 0.0855                 # [m] stiker 5.8 cm + celah 2.75 cm (data pengguna)
 N_HIDDEN = 4                       # stiker tertutup mobil di foto (sebelum stiker pertama CSV)
 
 
@@ -478,7 +478,7 @@ SERVO_HYP = {"A": "M4_servo_ratio", "B": "M1_sym_g", "C": "M2_asym_g"}   # A: gR
 
 
 def stage_servo(out_dir="results/car/audit_servo", delays=(1, 2, 3), mode=SELECTED_TRACK, procs=None):
-    """Fit ulang log run 21 Nov dengan hipotesis gain servo A/B/C (Nelder-Mead, sama dengan tahap A) di lintasan terpilih.
+    """Fit ulang log run identifikasi dengan hipotesis gain servo A/B/C (Nelder-Mead, sama dengan tahap A) di lintasan terpilih.
     Hasil -> <out_dir>/fit_servo.json (fit.json tidak diubah)."""
     from multiprocessing import Pool
     jobs = []

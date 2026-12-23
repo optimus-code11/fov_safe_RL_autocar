@@ -182,7 +182,7 @@ class CarEnv(FovPathEnv):
         self.lost = 0
         self._held = None
         self.stopped, self.stop_time, self.n_stops, self._t_go = False, 0.0, 0, 0.0   # lost_mode="resume"
-        self._drop_left = 0                  # sisa frame burst lock putus (noise Des 2026)
+        self._drop_left = 0                  # sisa frame burst lock putus (noise kondisi nyata R1/R2)
         self._jump_left, self._jump_ang = 0, 0.0
         self.curve_w = 0.0
         self.m = self._measure(self.state)
@@ -270,7 +270,7 @@ class CarEnv(FovPathEnv):
         return lane
 
     def _real_noise(self, dashes):
-        """Noise kondisi nyata Des 2026 pada stiker TERUKUR (detektor bersih tidak terpengaruh): burst lock putus dan
+        """Noise kondisi nyata (uji R1/R2) pada stiker TERUKUR (detektor bersih tidak terpengaruh): burst lock putus dan
         lompatan garis (rotasi di sekitar stiker terdekat), keduanya lebih sering di tikungan. Bilangan acak hanya
         ditarik bila kenopnya aktif -> preset lama identik."""
         c, r = self.cfg.car, self.np_random

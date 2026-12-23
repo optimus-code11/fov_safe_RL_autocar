@@ -24,7 +24,7 @@ cd ~/stanley_field && patch -p1 --dry-run < stanley_field_rl.patch && patch -p1 
 
 Tidak perlu torch di Pi. Yang dibutuhkan hanya numpy (sudah ada).
 
-**Pembaruan 9 Des 2026: `rl.reset()` selama belum armed.** `stanley_field_rl.patch` dan `pi_patch_rl_roi_delay.patch` sekarang
+**Pembaruan: `rl.reset()` selama belum armed.** `stanley_field_rl.patch` dan `pi_patch_rl_roi_delay.patch` sekarang
 memanggil `rl.reset()` setiap frame selama `not armed`, misalnya selama hitungan mundur `--auto-start`, tepat sebelum
 `lost = 0 if res.has_lock else lost + 1`. Kedua patch diuji `patch --dry-run` pada `stanley_field_v5` / `pi_code` yang bersih.
 Kalau Pi **sudah** dipasangi patch lama, patch baru akan ditolak ("Reversed (or previously applied) patch"). Pakai patch tambahan:
@@ -101,5 +101,5 @@ Policy untuk uji Opsi B: `models/policy_car_B_ext_s3.npz` (dari `runs/car_B_ext_
 `models/policy_car.npz` lama tidak diubah. Skenario, perintah persis, dan kriteria keputusan: `results/car/optionB/recommendation.md`.
 
 Uji (`results/car/optionB/patch_check.md`): dry-run deterministik (`tests/pi_dryrun_harness.py`, jam palsu 1/30 s/frame) pada
-video asli 21 Nov memberi `log.csv` **identik byte demi byte** antara kode Pi asli dan patch dengan opsi default (Stanley),
+video asli run identifikasi memberi `log.csv` **identik byte demi byte** antara kode Pi asli dan patch dengan opsi default (Stanley),
 serta antara patch lama dan patch baru (`--controller rl`).

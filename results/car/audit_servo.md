@@ -7,7 +7,7 @@ diverifikasi fisik. Audit ini menguji apakah kesimpulan "PPO-L CAPS ≤ Stanley 
 Detail tabel: `audit_servo/report_tables.md`. Data: `audit_servo/fit_servo.json`, `audit_servo/eval.json`, `audit_servo/summary.json`.
 Perintah: `python validate_car.py --stage servo`, `python audit_servo.py eval`, `python audit_servo.py report`.
 
-## a. Fit ulang log run 21 Nov
+## a. Fit ulang log run identifikasi
 
 Lintasan `photo@0.003`, Nelder-Mead yang sama dengan validasi (bebas: gain, s_off, c_v), d = 1/2/3.
 J = Δδ/1° + ΔCTE/1 cm + ΔHE/3° + |Δ jarak berhenti|/5 cm. Δ = RMS beda sinyal sim vs log (dihaluskan, fungsi jarak tempuh).

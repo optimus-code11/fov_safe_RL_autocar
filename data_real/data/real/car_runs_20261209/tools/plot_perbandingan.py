@@ -18,5 +18,5 @@ ax[0].set_ylabel("CTE [cm]"); ax[1].set_ylabel("HE [deg]"); ax[2].set_ylabel("δ
 ax[3].set_ylabel("amplitudo δ [deg]"); ax[3].set_xlabel("frekuensi [Hz]"); ax[3].axvline(1,ls="--",c="k",lw=.8)
 ax[0].legend(fontsize=8,loc="upper left")
 for a in ax: a.grid(alpha=.3)
-fig.suptitle("Mobil nyata 9 Des 2026, 0–9.5 s pertama (lurus + belokan pertama)")
+fig.suptitle("Mobil nyata uji R2, 0–9.5 s pertama (lurus + belokan pertama)")
 fig.tight_layout(); fig.savefig("/mnt/user-data/outputs/analisis_car_runs/perbandingan_R2.png",dpi=130)

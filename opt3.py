@@ -1,4 +1,4 @@
-"""Opt3: PPO-L di preset car_n3 (noise Des 2026 + lock hilang >= 8 frame seperti Pi), CAPS spasial x w_dact, 3 seed.
+"""Opt3: PPO-L di preset car_n3 (noise kondisi nyata R1/R2 + lock hilang >= 8 frame seperti Pi), CAPS spasial x w_dact, 3 seed.
 Training: results/car/opt3/train.sh. Hasil -> results/car/opt3/.
 
   python opt3.py val_ref                         # Stanley k=1 di set validasi car_n3 (60 path, seed 99000+)
@@ -783,7 +783,7 @@ def report(_):
     ck_ch = os.path.dirname(ch["chosen"]["ck"]) + "/val_best.pt"
     plot_traces(ck_ch, f"{OUT}/lintasan_nyata_cte_he_delta.png")
     from static_gain import gate
-    L = ["# Opt3: PPO-L di car_n3 (noise Des 2026, lock hilang >= 8 frame seperti Pi) vs Stanley k = 1", ""]
+    L = ["# Opt3: PPO-L di car_n3 (noise kondisi nyata R1/R2, lock hilang >= 8 frame seperti Pi) vs Stanley k = 1", ""]
     yes = lambda b: "✓" if b else "✗"   # noqa: E731
     L += [f"Model terpilih: **{ch['chosen']['variant']} s{ch['chosen']['seed']}** ({ck_ch} = `{os.path.basename(ch['chosen']['ck'])}`)"
           + (f" -> `{ex['npz']}`" if ex else ""), ""]

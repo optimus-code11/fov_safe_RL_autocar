@@ -98,7 +98,7 @@ class EnvConfig:
 
 @dataclass
 class CarConfig:
-    """Model mobil asli (run Pi 21 Nov 2026). Hanya dipakai car_env.CarEnv; lihat car_config()."""
+    """Model mobil asli (run Pi identifikasi). Hanya dipakai car_env.CarEnv; lihat car_config()."""
     # --- kinematika
     kinematics: str = "front_axle"      # "front_axle": origin poros depan bergerak searah roda (theta+delta),
                                         #   dtheta = v sin(delta)/L (v = kecepatan titik poros depan)
@@ -160,7 +160,7 @@ class CarConfig:
     spike_pos: float = 0.01             # [m] std posisi saat spike
     spike_dir_deg: float = 20.0         # [deg] std arah saat spike
     noise_scale_range: tuple = (1.0, 1.0)  # DR: pengali semua noise (juga peluang drop_* / jump_* di bawah)
-    # --- noise kondisi nyata Des 2026 (noise_calib.py, results/car/noise_dec/; semua 0 = MATI = perilaku lama).
+    # --- noise kondisi nyata uji R1/R2 (noise_calib.py, results/car/noise_dec/; semua 0 = MATI = perilaku lama).
     # Bobot tikungan w = clip((|sudut geometris stiker terdekat thd mobil| - lo) / (hi - lo), 0, 1).
     curve_ang_lo_deg: float = 10.0
     curve_ang_hi_deg: float = 15.0
@@ -168,9 +168,9 @@ class CarConfig:
     # melihat stiker (dashes kosong -> LaneFinish tanpa lock, last_cte tidak berubah, sama seperti HSV gagal di Pi)
     drop_p0: float = 0.0
     drop_p1: float = 0.0
-    drop_len_pmf: tuple = (0.62, 0.15, 0.08, 0.0375, 0.0375, 0.0375, 0.0375)   # panjang burst 1..7 frame (log 9 Des)
+    drop_len_pmf: tuple = (0.62, 0.15, 0.08, 0.0375, 0.0375, 0.0375, 0.0375)   # panjang burst 1..7 frame (log R2)
     # lompatan garis: semua stiker terukur diputar sebesar J di sekitar stiker terdekat p1 selama jump_len frame
-    # (log 9 Des: dCTE/dHE = -0.39 cm/deg = garis berputar di sekitar X ~ 0.22 m), |J| ~ U(jump_deg), tanda acak
+    # (log R2: dCTE/dHE = -0.39 cm/deg = garis berputar di sekitar X ~ 0.22 m), |J| ~ U(jump_deg), tanda acak
     jump_p0: float = 0.0
     jump_p1: float = 0.0
     jump_deg: tuple = (12.0, 25.0)
@@ -245,7 +245,7 @@ def toy_config(**kw) -> EnvConfig:
 
 
 def car_config(**kw) -> EnvConfig:
-    """Mobil asli (run Pi 21 Nov 2026, data/real). WAJIB dipakai lewat car_env.CarEnv / make_env.
+    """Mobil asli (run Pi identifikasi, data/real). WAJIB dipakai lewat car_env.CarEnv / make_env.
     Sumber angka: README.md bagian "Preset car" dan results/car/validation/fit.json."""
     veh = VehicleConfig(
         L=0.135,                          # [TERUKUR] wheelbase (config Pi 0.145 salah)
@@ -340,16 +340,16 @@ def car_opt_config(**kw) -> EnvConfig:
     return _apply(car_train_config(**TRAIN_OPT), kw)
 
 
-# --- Noise kondisi nyata Des 2026 (noise_calib.py, results/car/noise_dec/noise_report.md): car_opt + lock putus-sambung dan
-# lompatan garis di tikungan, dikalibrasi dengan Stanley k = 1 pada log 9 Des (cahaya redup). Noise putih per stiker lama
+# --- Noise kondisi nyata uji R1/R2 (noise_calib.py, results/car/noise_dec/noise_report.md): car_opt + lock putus-sambung dan
+# lompatan garis di tikungan, dikalibrasi dengan Stanley k = 1 pada log R2 (cahaya redup). Noise putih per stiker lama
 # sudah setara log (sd dHE 3.3 vs 2.5-3.2 deg/frame) dan tidak diubah. DR noise diperlebar ke bawah (x0.5) agar
-# mencakup kondisi cahaya baik 7 Des.
+# mencakup kondisi cahaya baik R1.
 NOISE_DEC = dict(drop_p0=0.018, drop_p1=0.18, jump_p1=0.05)
 TRAIN_N2 = dict(TRAIN_OPT, noise_scale_range=(0.5, 1.5), **NOISE_DEC)
 
 
 def car_n2_config(**kw) -> EnvConfig:
-    """car_opt + noise kondisi nyata Des 2026 (lock putus-sambung & lompatan HE di tikungan), DR noise x0.5-1.5."""
+    """car_opt + noise kondisi nyata uji R1/R2 (lock putus-sambung & lompatan HE di tikungan), DR noise x0.5-1.5."""
     return _apply(car_train_config(**TRAIN_N2), kw)
 
 

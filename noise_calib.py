@@ -1,4 +1,4 @@
-"""Kalibrasi noise detektor simulator terhadap uji mobil 7/9 Des 2026 (data_real/data/real/car_runs_20261209).
+"""Kalibrasi noise detektor simulator terhadap uji mobil R1/R2 (data_real/data/real/car_runs_20261209).
 
   python noise_calib.py real                                  # statistik log nyata (Stanley, CAPS, opt_a)
   python noise_calib.py sim --tag car                         # Stanley k=1 (PiStanley) di lintasan nyata, preset car
@@ -290,7 +290,7 @@ def _print(rows, key):
 
 def compare(_):
     real_rows = json.load(open(f"{OUT}/real_stats.json"))
-    L = ["# Noise detektor: log mobil 7/9 Des 2026 vs Stanley k = 1 di simulator (lintasan nyata, 0.11 m/s)", "",
+    L = ["# Noise detektor: log mobil R1/R2 vs Stanley k = 1 di simulator (lintasan nyata, 0.11 m/s)", "",
          f"Jendela {T0}-{T1} s (kolom lockW .. rate) = metrik `tools/metrik_jendela_0_9s.py`; kolom lock% .. maxdHE = seluruh "
          "bagian bergerak (sebelum mobil diangkat). Satuan: sd_dHE [deg/frame], sd_dCTE [cm/frame], dd/dHE [deg/deg], "
          "dd/dCTE [deg/cm], CTE [cm], HE [deg], rate [deg/s], jump = |dHE| > 10 deg antar frame lock.", "",
@@ -300,7 +300,7 @@ def compare(_):
             L.append(_fmt_row(r["run"][:15] + (" (lockW<90%)" if r["lock_win"] < 0.9 else ""), r))
     st9 = [r for r in real_rows if r["ctl"] == "stanley" and r["day"] == "20261209" and r["lock_win"] >= 0.9]
     if st9:
-        L.append(_fmt_row("**mean 9 Des (lockW>=90%)**", {k: float(np.mean([r.get(k, np.nan) for r in st9])) for k, *_ in COLS}))
+        L.append(_fmt_row("**mean R2 (lockW>=90%)**", {k: float(np.mean([r.get(k, np.nan) for r in st9])) for k, *_ in COLS}))
     L += ["", "## Simulator (Stanley k = 1, PiStanley = speed_profile Pi; mean atas seed noise)", ""] + _header()
     for f in sorted(glob.glob(f"{OUT}/sim_*.json"), key=os.path.getmtime):
         s = json.load(open(f))

@@ -384,7 +384,7 @@ dengan `--k 2` lalu `--k 3` di mobil (tanpa kode baru). PPO-L layak diuji sebaga
   `stanley_field.py` + `stanley_field_rl.patch` (`--controller rl`, default tetap Stanley, pengaman tidak berubah).
   `tests/test_deploy.py`: δ deploy vs simulator **max 3.7e-8 rad** (1502 langkah, termasuk 28 frame tanpa lock).
   Uji integrasi: patch diterapkan ke salinan kode Pi lalu `stanley_field.py --controller rl --dry-run` dijalankan pada video
-  kamera mentah run 21 Nov. Program jalan sampai selesai (1011 frame armed, replay open-loop).
+  kamera mentah run identifikasi. Program jalan sampai selesai (1011 frame armed, replay open-loop).
 
 ### Opsi B: skenario dengan batasan visibilitas aktif (`results/car/optionB/`, `optionB.py`)
 

@@ -12,7 +12,7 @@ Tugas Besar IK5127 Artificial Intelligence for Autonomous System.
 reward mengejar galat lintasan kecil dan setir halus, sedangkan cost membatasi jumlah frame saat garis hilang dari area pandang
 kamera. Pelatihan dilakukan sepenuhnya di simulator Python yang dikalibrasi ke mobil nyata: dinamika, model kamera dan BEV,
 detektor stiker, noise, dan latensi. Model terpilih, **PPO-L CAPS s5**, diekspor ke numpy dan dijalankan di Raspberry Pi. Di
-lintasan nyata model ini mencapai RMS CTE 3.82 cm di simulasi dan 4.72 cm di mobil (uji 7 Desember 2026).
+lintasan nyata model ini mencapai RMS CTE 3.82 cm di simulasi dan 4.72 cm di mobil (uji lintasan R1).
 
 ## Struktur folder
 
@@ -136,7 +136,7 @@ python tools/analisis_laporan/gambar_sim_waktu.py results/car/final_sim_rl/episo
     --out tools/analisis_laporan/hasil/sim_waktu_caps_s5
 ```
 
-Keluaran yang diharapkan untuk run CAPS s5 7 Desember:
+Keluaran yang diharapkan untuk run CAPS s5 uji R1:
 - durasi 26.6 s;
 - RMS CTE 4.72 cm;
 - CTE maks 15.3 cm;
@@ -163,7 +163,7 @@ Stanley bukan pembanding hasil.
 | `car` | `car_config` | Model mobil nyata hasil identifikasi: L 0.135 m, dt 1/30 s, v 0.11 m/s, δ maks 25°, laju setir 200°/s, ρ (look-ahead) 0.40 m, kamera dan BEV dari `bev.yaml` + `camera_calib.yaml`. Dipakai untuk pengendali acuan Stanley |
 | `car_train` | `car_train_config` | `car` + observasi v3 (hanya keluaran detektor) + DR dasar + cost = frame tanpa lock. Dipakai untuk evaluasi PPO-L di lintasan nyata |
 | `car_opt` | `car_opt_config` (`TRAIN_OPT`) | **Preset pelatihan model laporan.** Isinya `car_train` + distribusi path `TRAIN_FINAL` + 50 % path S-curve mirip lintasan nyata |
-| `car_n3` | `car_n3_config` (`TRAIN_N3`) | `car_opt` + noise kondisi nyata Desember 2026: lock putus-sambung dan lompatan garis di tikungan (`NOISE_DEC`), DR noise ×0.5–1.5. Juga semantik Pi untuk garis hilang: lock hilang ≥ 8 frame → mobil berhenti, jalan lagi saat lock kembali, gagal bila diam > 3 s |
+| `car_n3` | `car_n3_config` (`TRAIN_N3`) | `car_opt` + noise kondisi nyata uji mobil R1/R2: lock putus-sambung dan lompatan garis di tikungan (`NOISE_DEC`), DR noise ×0.5–1.5. Juga semantik Pi untuk garis hilang: lock hilang ≥ 8 frame → mobil berhenti, jalan lagi saat lock kembali, gagal bila diam > 3 s |
 
 **Domain randomization `car_opt`** (dari `car_train_config` + `TRAIN_FINAL` + `TRAIN_OPT`), diacak per episode:
 - **Path.** Path acak berstiker dengan R_min 0.5–1.5 m dan panjang 2.5–4 m. 50 % S-curve: lurus 0.2–0.5 m → R 0.8–1.2 m →
@@ -200,9 +200,9 @@ episode, yaitu 0.95 × J_C Stanley k = 1 (14.63) di distribusi pelatihan `car_op
 | `data_real/data/real/calib/bev.yaml` | Homografi BEV (gambar → lantai, frame kendaraan) dan crop BEV, RMS 2.0 mm |
 | `data_real/data/real/calib/bev_check.png` | Gambar cek BEV |
 | `data_real/data/real/track_waypoints_m.csv` | 32 pusat stiker lintasan nyata [m] (x maju dari stiker pertama, y ke kiri), dari `track_photo.png` |
-| `data_real/data/real/run_20261121_194506/` | Log Stanley k = 1 pertama (21 Nov), dipakai untuk identifikasi sistem (`validate_car.py`) |
-| `data_real/data/real/car_runs_20261209/` | Semua log uji 7 dan 9 Desember (Stanley, CAPS s5, opt_a s2), dipakai untuk kalibrasi noise (`noise_calib.py`) |
-| `data_real/car_runs/` | Log uji 7 Desember yang dipakai laporan: CAPS s5 (`20261207_125652_...`) dan opt_a s2 (`20261207_125740_...`), masing-masing `log.csv` + `config_used.yaml` |
+| `data_real/data/real/run_20261121_194506/` | Log Stanley k = 1 pertama (run identifikasi), dipakai untuk identifikasi sistem (`validate_car.py`) |
+| `data_real/data/real/car_runs_20261209/` | Semua log uji R1 (cahaya baik) dan R2 (cahaya redup): Stanley, CAPS s5, opt_a s2. Dipakai untuk kalibrasi noise (`noise_calib.py`) |
+| `data_real/car_runs/` | Log uji R1 yang dipakai laporan: CAPS s5 (`20261207_125652_...`) dan opt_a s2 (`20261207_125740_...`), masing-masing `log.csv` + `config_used.yaml` |
 | `data_real/data/real/pi_code/` | Kode Pi asli (tidak diubah) |
 
 Video run tidak disertakan.
@@ -232,7 +232,7 @@ Kolom `log.csv`, satu baris per frame kamera (sekitar 30 Hz), ditulis oleh `stan
 
 | Angka / gambar di laporan | Nilai | Skrip (perintah) | File hasil |
 |---|---|---|---|
-| Kolom "Mobil nyata" Tabel 5.2: RMS CTE, CTE maks, RMS HE, lock, osilasi, loop p95 (run 7 Des CAPS s5) | 4.72 cm, 15.3 cm, 14.1°, 93.1 %, 0.29°, 35 ms | `tools/analisis_laporan/analisis_mobil.py` | `tools/analisis_laporan/hasil/mobil_caps_s5_r1.json` |
+| Kolom "Mobil nyata" Tabel 5.2: RMS CTE, CTE maks, RMS HE, lock, osilasi, loop p95 (run R1 CAPS s5) | 4.72 cm, 15.3 cm, 14.1°, 93.1 %, 0.29°, 35 ms | `tools/analisis_laporan/analisis_mobil.py` | `tools/analisis_laporan/hasil/mobil_caps_s5_r1.json` |
 | Gambar 5.3 (respons mobil nyata vs waktu) | – | `tools/analisis_laporan/analisis_mobil.py` | `tools/analisis_laporan/hasil/mobil_caps_s5_r1.png/.pdf` |
 | Tabel 5.4, CTE per bagian lintasan (mobil) | lurus awal 1.6, tikungan kiri 4.6, tikungan kanan 7.3, lurus akhir 4.2 cm | `tools/analisis_laporan/analisis_mobil.py` | `mobil_caps_s5_r1.json` (`segmen`) |
 | Gambar 5.2 dan Tabel 5.4 kolom "Simulasi" | RMS CTE 3.82 cm (sebenarnya 2.14 cm) | `tools/analisis_laporan/gambar_sim_waktu.py` | `tools/analisis_laporan/hasil/sim_waktu_caps_s5.png/.pdf` |
@@ -242,7 +242,7 @@ Kolom `log.csv`, satu baris per frame kamera (sekitar 30 Hz), ditulis oleh `stan
 | Ablasi CAPS: ayunan setir di bagian lurus | RMS δ 1.45° (CAPS) vs 5.59° (tanpa CAPS) | `python final_sim.py weave`, gambar: `python final_sim_rl.py figs` | `results/car/final_sim/ayunan_setir.json`, `results/car/final_sim_rl/fig_ablasi_caps.png` |
 | Batas cost d | 13.9 (= 0.95 × 14.63) | `python final_opt.py costs` | `results/car/opt/costs_car_opt.json` |
 | Identifikasi sistem (sim vs log Stanley) | – | `python validate_car.py --stage all` | `results/car/validation/fit.json` |
-| Kalibrasi noise kondisi Desember | – | `python noise_calib.py real/sim/compare` | `results/car/noise_dec/` |
+| Kalibrasi noise kondisi uji R1/R2 | – | `python noise_calib.py real/sim/compare` | `results/car/noise_dec/` |
 | Gambar lintasan, sinyal, metrik, snapshot | – | `python final_sim_rl.py figs / snapshot / snapshot_uji` | `results/car/final_sim_rl/*.png/.pdf` |
 
 ## Uji otomatis

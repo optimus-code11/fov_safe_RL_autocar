@@ -128,7 +128,7 @@ def main():
     ap.add_argument("--smooth-frames", type=int, default=9)
     ap.add_argument("--x-max", type=float, default=0.65,
                     help="hanya stiker dengan X <= ini [m]: di luar daerah tag kalibrasi skala BEV memampat "
-                         "(run 21 Nov: jarak stiker 8.3 cm di X 0.25-0.65, ~7 cm di X > 0.65)")
+                         "(run identifikasi: jarak stiker 8.3 cm di X 0.25-0.65, ~7 cm di X > 0.65)")
     ap.add_argument("--out", default="results/car/vo")
     a = ap.parse_args()
     rd = a.run_dir or run_dir()

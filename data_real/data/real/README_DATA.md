@@ -2,8 +2,8 @@
 
 | Path | Asal |
 |---|---|
-| `run_20261121_194506/` | Folder run Pi apa adanya (`log.csv`, `config_used.yaml`, `video.mp4`): Stanley k=1.0, 21 Nov 2026 |
-| `calib/bev.yaml`, `camera_calib.yaml`, `bev_check.png`, `error_validation.csv` | Folder `calib/` dari Pi (BEV dikalibrasi 27 Okt 2026, RMS 2.0 mm) |
+| `run_20261121_194506/` | Folder run Pi apa adanya (`log.csv`, `config_used.yaml`, `video.mp4`): Stanley k=1.0, run identifikasi |
+| `calib/bev.yaml`, `camera_calib.yaml`, `bev_check.png`, `error_validation.csv` | Folder `calib/` dari Pi (BEV RMS 2.0 mm) |
 | `pi_code/config.yaml` | `config.yaml` dari Pi (isinya sama dengan `run_20261121_194506/config_used.yaml` kecuali format) |
 | `pi_code/actuator.py` | Versi Pi: pemetaan servo asimetris `servo_us_per_deg_left/right` (disalin dari Pi) |
 | `pi_code/*` lainnya | Dari `stanley_field_v5` (kode Pi sebelumnya). Tidak semua diverifikasi identik dengan Pi saat run |

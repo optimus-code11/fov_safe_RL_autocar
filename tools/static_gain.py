@@ -1,6 +1,6 @@
 """Uji "gain statis" policy deploy (.npz) dengan rantai umpan balik yang SAMA dengan stanley_field.py + rl_steer.py.
 
-  python tools/static_gain.py                                   # policy uji mobil Des 2026 (caps_s5, opt_a_s2)
+  python tools/static_gain.py                                   # policy uji mobil R1/R2 (caps_s5, opt_a_s2)
   python tools/static_gain.py --npz deploy/models/x.npz --steps 30 --cte -0.025 -0.02 0.02
 
 Observasi tetap: garis lurus sejajar mobil dengan offset cte (he = 0, lookahead_lat = cte), v_obs = 0.11, lock selalu ada.

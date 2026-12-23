@@ -1,4 +1,4 @@
-# Log uji mobil nyata, 7 Desember 2026 (lintasan R1)
+# Log uji mobil nyata, uji R1 (cahaya baik)
 
 Isi folder ini adalah salinan apa adanya dari `data_real/data/real/car_runs_20261209/logs/`. Arti kolom `log.csv`
 dijelaskan di README utama, bagian "Dataset".

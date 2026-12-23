@@ -91,7 +91,7 @@ lateral nyata lebih besar dari margin ROI dan hasilnya tidak bisa dibandingkan d
 
 ### Urutan run (bergantian, ≥ 3 per pengendali per skenario)
 
-Start selalu dari pose yang sama dengan run 21 Nov (titik awal lintasan, mobil lurus searah garis, baterai sama). Catat di kertas
+Start selalu dari pose yang sama dengan run identifikasi (titik awal lintasan, mobil lurus searah garis, baterai sama). Catat di kertas
 untuk setiap run: selesai (melewati stiker terakhir) / berhenti di stiker ke-berapa.
 
 ```bash
@@ -134,6 +134,6 @@ osilasi > 1 Hz, KAK lulus, selesai. Laporkan juga mean ± std per pengendali.
 ## 4. Uji yang sudah dilakukan untuk rekomendasi ini
 
 - `tests/test_deploy.py --ckpt runs/car_B_ext_s3/val_best.pt`: 1547 langkah (31 tanpa lock), max |δ deploy − δ sim| = 6.7e-8 rad.
-- Dry-run kode Pi + patch (`tests/pi_dryrun_harness.py`) pada video 21 Nov, 1051 frame, tanpa error untuk
+- Dry-run kode Pi + patch (`tests/pi_dryrun_harness.py`) pada video run identifikasi, 1051 frame, tanpa error untuk
   `--controller rl --rl-model models/policy_car_B_ext_s3.npz --roi-y-half 0.06`, idem `0.04`, dan `--k 1.25 --roi-y-half 0.06`.
   Stiker terdeteksi rata-rata 3.69 (|Y| ≤ 0.06) dan 3.27 (|Y| ≤ 0.04) per frame (replay open-loop, hanya uji jalan).

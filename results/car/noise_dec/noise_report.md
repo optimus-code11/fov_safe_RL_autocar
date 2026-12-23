@@ -1,4 +1,4 @@
-# Kalibrasi noise & baseline Stanley terhadap uji mobil 7/9 Des 2026 (langkah 1–3, sebelum training ulang)
+# Kalibrasi noise & baseline Stanley terhadap uji mobil R1/R2 (langkah 1–3, sebelum training ulang)
 
 Data: `data_real/data/real/car_runs_20261209/` (TEMUAN.md). Log mobil hanya dipakai untuk kalibrasi simulator.
 Tabel lengkap: [noise_compare.md](noise_compare.md). Skrip: `noise_calib.py` (real / sim / compare / stanley_check / costs),
@@ -19,14 +19,14 @@ Tabel lengkap: [noise_compare.md](noise_compare.md). Skrip: `noise_calib.py` (re
 
 | | sd dHE [°/frame] | sd dCTE [cm/frame] | lock % | putus/s | burst 1 / 2–3 / ≥4 | lompatan >10°/s | p99 \|dHE\| [°] | berhenti (lost ≥ 8) |
 |---|---|---|---|---|---|---|---|---|
-| Mobil 9 Des (4 run, cahaya redup) | 2.5–3.2 (2.97) | 1.0–1.34 (1.21) | 83–91 | 0.8–2.0 | 0.57 / 0.21 / 0.22 | 0.8–1.3 | 15–18 | 3 dari 4 run |
-| Mobil 7 Des (1 run, cahaya baik) | 1.29 | 0.54 | 99 | 0.34 | 1.00 / 0 / 0 | 0.45 | 10 | 0 |
+| Mobil R2 (4 run, cahaya redup) | 2.5–3.2 (2.97) | 1.0–1.34 (1.21) | 83–91 | 0.8–2.0 | 0.57 / 0.21 / 0.22 | 0.8–1.3 | 15–18 | 3 dari 4 run |
+| Mobil R1 (1 run, cahaya baik) | 1.29 | 0.54 | 99 | 0.34 | 1.00 / 0 / 0 | 0.45 | 10 | 0 |
 | Sim lama `car` (100 seed) | 3.32 | 1.35 | 98 | 0.19 | 0.70 / 0 / 0.30 | 1.01 | 15 | 0 % episode |
 | **Sim baru `car_n2` (100 seed)** | **3.54** | **1.42** | **87** | **1.76** | **0.54 / 0.24 / 0.21** | **1.26** | **19** | **50 % episode** |
 
 Temuan:
-- **Noise putih per frame di simulator lama TIDAK lebih kecil dari mobil.** Nilainya sudah sedikit lebih besar dari 9 Des
-  (3.32 vs 2.97° dan 1.35 vs 1.21 cm), dan jauh lebih besar dari 7 Des. Angka σ ≈ 2° / 0.8 cm di TEMUAN adalah
+- **Noise putih per frame di simulator lama TIDAK lebih kecil dari mobil.** Nilainya sudah sedikit lebih besar dari R2
+  (3.32 vs 2.97° dan 1.35 vs 1.21 cm), dan jauh lebih besar dari R1. Angka σ ≈ 2° / 0.8 cm di TEMUAN adalah
   sd(beda)/√2. Noise σ 4° di sim berlaku per stiker, bukan per keluaran detektor. Nilai ini tidak diubah.
 - Yang memang kurang di simulator adalah **lock putus-sambung**: 0.19 vs 1.6 kali/s, lock 98 vs 88 %. Di mobil, putusnya
   lock **bergantung tikungan**. Peluang per frame 2.5 % untuk \|HE\| < 10° dan 15–19 % untuk \|HE\| ≥ 15°. Lock putus
@@ -39,18 +39,18 @@ Perubahan. Kenop baru di `CarConfig`, semuanya default 0 = mati, dan preset lama
 `sim_car_lama` sama byte demi byte sebelum/sesudah, dan `tests/test_car.py`, `test_det_clean.py`, `test_optionB.py`,
 `test_deploy.py` lolos.
 - Bobot tikungan w dihitung dari sudut **geometris** stiker terlihat terdekat terhadap mobil, naik linier dari 10° ke 15°.
-- `drop_p0/p1` (0.018 / 0.18): peluang burst dimulai = p0 + (p1 − p0)·w. Panjang burst diambil dari pmf log 9 Des, 1–7
+- `drop_p0/p1` (0.018 / 0.18): peluang burst dimulai = p0 + (p1 − p0)·w. Panjang burst diambil dari pmf log R2, 1–7
   frame. Selama burst detektor tidak melihat stiker, sama seperti HSV gagal di Pi.
 - `jump_p0/p1` (0 / 0.05): semua stiker terukur diputar ±U(12°, 25°) di sekitar p1 selama 1–3 frame. Perubahan CTE muncul
   dengan sendirinya lewat `LaneFinish`.
 - Kedua peluang ikut dikali pengali DR noise. Detektor bersih (`det_clean`, sinyal reward) tidak terpengaruh.
 - Preset **`car_n2`** = `car_opt` + nilai di atas + DR noise **×0.5–1.5** (sebelumnya 0.7–1.5). Noise ×0.5 masih lebih bising
-  dari 7 Des (sd dHE 2.5 vs 1.3°), jadi batas bawah tidak dibuat lebih tinggi dari 0.5.
+  dari R1 (sd dHE 2.5 vs 1.3°), jadi batas bawah tidak dibuat lebih tinggi dari 0.5.
 
 Catatan / keterbatasan:
 - **Semantik "lock hilang ≥ 8 frame" berbeda.** Di Pi, mobil berhenti lalu jalan lagi saat lock kembali (`go = lost < 8`).
   Di simulator, episode gagal. Dengan `car_n2`, 50 % episode Stanley gagal di lintasan nyata. Di mobil, 3 dari 4 run Stanley
-  9 Des mengalami ≥ 1 kali berhenti. Jadi angkanya sebanding, tetapi distribusi training jadi didominasi kegagalan
+  R2 mengalami ≥ 1 kali berhenti. Jadi angkanya sebanding, tetapi distribusi training jadi didominasi kegagalan
   (lihat keputusan terbuka A).
 - RMS HE sim tetap lebih kecil dari mobil (7.9 vs 10.3°). Ini masalah amplitudo puncak tikungan yang sudah diketahui
   (65–80 %), bukan noise.
@@ -63,13 +63,13 @@ Catatan / keterbatasan:
 
 **Simulator sudah memakai v_ref = speed_profile, sama seperti Pi**, sehingga tidak ada kode yang perlu diubah. `PiStanley`
 (`car_env.py`) meng-import `speed_profile` + `stanley_steer` dari `pi_code/controllers.py`, dengan `CarConfig.pi_controller`
-= v_max 0.3, v_min 0.12, slow_cte_gain 4, slow_he_gain 1 (sama dengan `config_used.yaml` 7/9 Des). Semua evaluasi preset
+= v_max 0.3, v_min 0.12, slow_cte_gain 4, slow_he_gain 1 (sama dengan `config_used.yaml` R1/R2). Semua evaluasi preset
 mobil (`final*.py`, `optionB.py`, `audit_servo.py`, `evaluate_car.py`) memakai `PiStanley`.
 
 Bukti (`stanley_check.json`):
 - Rumus `PiStanley` pada (cte, he) log Stanley nyata dibandingkan `delta_cmd` Pi: selisih maksimum **0.015°** di 7 run
   (pembulatan log). Rumus dengan v = 0.11 meleset sampai 8°. v_ref median 0.23–0.28 m/s.
-- Regresi per frame Stanley sim, dd/dCTE 1.77 °/cm dan dd/dHE 0.95, cocok dengan mobil 9 Des (0.96–1.75 dan 0.56–0.87).
+- Regresi per frame Stanley sim, dd/dCTE 1.77 °/cm dan dd/dHE 0.95, cocok dengan mobil R2 (0.96–1.75 dan 0.56–0.87).
 - TEMUAN poin 5 berasal dari `tools/metrik_semua_run.py`, yang membuat Stanley pembanding sendiri dengan `stanley(cte, he, 0.11)`.
   Simulator tidak memakai rumus itu.
 

@@ -1,7 +1,7 @@
 # Uji patch ROI & delay buatan (Opsi B)
 
 `tests/pi_dryrun_harness.py`: `stanley_field.py --dry-run --headless --source raw.avi --auto-start 0.2` pada panel kamera mentah
-video run 21 Nov (1051 frame), jam palsu maju tepat 1/30 s per frame sehingga hasil deterministik.
+video run identifikasi (1051 frame), jam palsu maju tepat 1/30 s per frame sehingga hasil deterministik.
 
 | Uji | Hasil |
 |---|---|

@@ -50,7 +50,7 @@ tidak dipakai untuk memilih policy.
 Prediksi Stanley k = 1: CTE 4.28 cm, HE 12.31°.
 
 - `python tests/test_deploy.py --ckpt runs/car_final_c3_s1/val_best.pt`: max |δ deploy − δ sim| = 6.8e-8 rad (1551 langkah, 28 tanpa lock).
-- Dry-run kode Pi + `pi_patch_rl_roi_delay.patch` (atau `stanley_field_rl.patch`) pada video 21 Nov: jalan sampai selesai tanpa error.
+- Dry-run kode Pi + `pi_patch_rl_roi_delay.patch` (atau `stanley_field_rl.patch`) pada video run identifikasi: jalan sampai selesai tanpa error.
 - Simulator meremehkan CTE (~15 %, validasi Stanley 4.43 sim vs 5.10 mobil). Trim servo harus dikalibrasi karena policy simetris.
 
 ## 4. Perintah uji mobil (tanpa ROI, 0.11 m/s = 75 RPM, tanpa ubah config.yaml)
@@ -213,7 +213,7 @@ Cek:
 - `python tests/test_deploy.py --ckpt runs/car_opt2_t05s05_s5/val_best.pt` → max |δ deploy − δ sim| = 2.7e-8 rad (1471 langkah,
   30 tanpa lock).
 - `python tests/test_deploy.py --ckpt runs/car_opt_a_s2/val_best.pt` → 3.5e-8 rad.
-- Dry-run kode Pi versi `deploy/` pada video mentah 21 Nov (`python tools/pi_dryrun.py --work <folder> -- <argumen>`, 1051 frame,
+- Dry-run kode Pi versi `deploy/` pada video mentah run identifikasi (`python tools/pi_dryrun.py --work <folder> -- <argumen>`, 1051 frame,
   jam palsu 1/30 s) berjalan sampai selesai tanpa error untuk ketiga kontroler.
 - `deploy/rl_steer.py` sekarang mendukung filter orde-1 (β dibaca dari .npz). Untuk kedua policy ini β = 0, jadi perilakunya sama
   dengan versi lama. Tetap salin versi terbaru ke Pi.

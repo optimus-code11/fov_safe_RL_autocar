@@ -1,9 +1,9 @@
-"""Dry-run kode Pi (versi deploy/) pada video kamera mentah run 21 Nov, deterministik (tests/pi_dryrun_harness.py).
+"""Dry-run kode Pi (versi deploy/) pada video kamera mentah run identifikasi, deterministik (tests/pi_dryrun_harness.py).
 
   python tools/pi_dryrun.py --work <folder kerja> -- --controller rl --rl-model models/policy_car_opt_a_s2.npz --rl-v 0.11
 
 Membangun <work>/pi: salinan data_real/.../pi_code + deploy/stanley_field.py, deploy/lane_detector.py, deploy/rl_steer.py,
-deploy/lane_obs.py, calib/ dan deploy/models/. Video mentah (panel kiri 640x360 dari video.mp4 run 21 Nov) dibuat sekali ke
+deploy/lane_obs.py, calib/ dan deploy/models/. Video mentah (panel kiri 640x360 dari video.mp4 run identifikasi) dibuat sekali ke
 <work>/raw.avi. Argumen setelah "--" diteruskan ke stanley_field.py (selalu ditambah --dry-run --headless --source raw.avi
 --auto-start 0.2). Mencetak folder log + ringkasan (frame, lock, delta).
 """
