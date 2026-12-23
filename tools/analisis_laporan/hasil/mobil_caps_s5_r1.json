@@ -1,0 +1,34 @@
+{
+ "durasi_s": 26.572000000000003,
+ "rms_cte_cm": 4.723316705337969,
+ "waktu_cte_le5_pct": 72.98387096774194,
+ "cte_maks_cm": 15.340000000000002,
+ "cte_maks_median5_cm": 11.18,
+ "rms_he_deg": 14.05852796378041,
+ "lock_pct": 93.11639549436796,
+ "osilasi_1hz_deg": 0.28572797241484815,
+ "energi_di_atas_1hz_pct": 3.9798479152102915,
+ "laju_setir_deg_s": 8.81292730309925,
+ "setir_maks_deg": 21.411432804038864,
+ "saturasi_pct": 0.0,
+ "loop_median_ms": 33.300000000000004,
+ "loop_p95_ms": 35.0,
+ "segmen": {
+  "lurus awal": {
+   "rms_cte_cm": 1.64544894850994,
+   "waktu_cte_le5_pct": 99.55156950672645
+  },
+  "tikungan kiri": {
+   "rms_cte_cm": 4.553584295033176,
+   "waktu_cte_le5_pct": 67.3469387755102
+  },
+  "tikungan kanan": {
+   "rms_cte_cm": 7.280846371740642,
+   "waktu_cte_le5_pct": 29.444444444444446
+  },
+  "lurus akhir": {
+   "rms_cte_cm": 4.189250357367179,
+   "waktu_cte_le5_pct": 87.11340206185567
+  }
+ }
+}
