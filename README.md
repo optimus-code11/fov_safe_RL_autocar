@@ -249,6 +249,6 @@ Kolom `log.csv`, satu baris per frame kamera (sekitar 30 Hz), ditulis oleh `stan
 
 ```bash
 python tests/test_deploy.py --ckpt runs/car_opt2_t05s05_s5/val_best.pt   # deploy numpy == simulator (< 1e-6)
-python tests/test_det_clean.py
-python tests/test_car.py
-```
+python tests/test_det_clean.py      # reward dari detektor bersih
+python tests/test_car.py            # simulator == kode Pi (detektor, BEV, observasi)
+python tests/test_optionB.py        # ROI/delay + regresi preset (baris RL lama dilewati bila run-nya tidak ada)```

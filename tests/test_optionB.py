@@ -68,10 +68,14 @@ def test_defaults_unchanged():
     assert all(abs(st[k] - old[k]) < 1e-12 if isinstance(old[k], float) else st[k] == old[k] for k in old)
     from analysis_car_feasible import _cost_job
     rows = json.load(open(os.path.join(HERE, "results/car/feasible/costs_training_dist.json")))["rows"]
-    for r in rows[:3] + [x for x in rows if x["spec"][0] == "rl"][:3]:
+    rl = [x for x in rows if x["spec"][0] == "rl"][:3]
+    # checkpoint RL lama (runs/car_v2abs_*) tidak di-commit di main (docs/daftar_run.md): baris RL dilewati bila tidak ada
+    rl_ok = [x for x in rl if os.path.exists(os.path.join(HERE, x["spec"][1]))]
+    for r in rows[:3] + rl_ok:
         got = _cost_job((tuple(r["spec"]), r["seed"]))
         assert abs(got["Jc"] - r["Jc"]) < 1e-9 and abs(got["Je"] - r["Je"]) < 1e-9 and got["steps"] == r["steps"], r
-    print("[OK] opsi default: preset car (validasi) dan car_train (cost path acak) identik dengan hasil tersimpan")
+    skip = f" ({len(rl) - len(rl_ok)} baris RL dilewati: checkpoint {rl[0]['spec'][1]} tidak ada)" if len(rl_ok) < len(rl) else ""
+    print("[OK] opsi default: preset car (validasi) dan car_train (cost path acak) identik dengan hasil tersimpan" + skip)
 
 
 def test_extra_delay():
