@@ -20,7 +20,7 @@ lintasan nyata model ini mencapai RMS CTE 3.82 cm di simulasi dan 4.72 cm di mob
 |---|---|
 | `ppo_lagrangian.py` | Algoritma PPO-Lagrangian (PID-Lagrangian, CAPS, policy simetris) dan pelatihan |
 | `config.py` | Semua preset simulasi (`car`, `car_train`, `car_opt`, `car_n3`, ...): parameter kendaraan, reward, cost, domain randomization |
-| `fov_env.py`, `car_env.py`, `car_model.py`, `lane_obs.py`, `path_utils.py`, `controllers.py` | Simulator: lingkungan Gymnasium, model mobil, kamera, detektor stiker, observasi, path acak, kontroler Stanley dan pembungkus policy |
+| `fov_env.py`, `car_env.py`, `car_model.py`, `lane_obs.py`, `path_utils.py`, `controllers.py` | Simulator: lingkungan Gymnasium, model mobil, kamera, detektor stiker, observasi, path acak, pengendali acuan Stanley dan pembungkus policy |
 | `validate_car.py`, `noise_calib.py` | Identifikasi sistem dan kalibrasi noise terhadap log mobil nyata |
 | `final.py`, `final_opt.py`, `final_opt2.py`, `final_he.py` | Pemilihan checkpoint (set validasi), evaluasi lintasan nyata (10 seed noise), set uji 40 lintasan |
 | `final_sim_rl.py`, `final_sim.py`, `final_figs.py`, `final_fov.py` | Gambar dan animasi untuk laporan |
@@ -73,8 +73,8 @@ python ppo_lagrangian.py --preset car_opt --symmetric --total-steps 2000000 --th
   Isinya `best.pt`, `last.pt`, `ckpt_XXXX.pt` per 25 iterasi, `history.json`, dan `train.log`.
 - **Hasil pelatihan ulang.** Bisa berbeda sedikit dari checkpoint asli, karena urutan operasi float dan versi PyTorch.
 
-Checkpoint akhir `val_best.pt` dipilih di set validasi path acak (60 path, seed 98000+), berpasangan dengan Stanley
-k = 1. Lintasan nyata dan set uji tidak dipakai untuk memilih. Pemilihan untuk run hasil latih ulang:
+Checkpoint akhir `val_best.pt` dipilih di set validasi path acak (60 path, seed 98000+), berpasangan dengan
+pengendali acuan Stanley k = 1. Lintasan nyata dan set uji tidak dipakai untuk memilih. Pemilihan untuk run hasil latih ulang:
 
 ```bash
 python final_opt2.py select --runs car_opt2_caps       # semua runs/car_opt2_caps_s*/ -> val_best.pt + results/car/opt2/val_select_car_opt2_caps.json
@@ -151,9 +151,16 @@ Hasil yang sudah dijalankan ada di `tools/analisis_laporan/hasil/`.
 
 Semua preset didefinisikan di `config.py`, lalu dipilih dengan `--preset` dan didaftarkan di `PRESETS`.
 
+Stanley (k = 1, setelan bawaan program Pi) hanya dipakai sebagai **pengendali acuan**, untuk:
+- identifikasi sistem dan kalibrasi noise dari log mobil;
+- menentukan batas cost d;
+- referensi berpasangan saat memilih checkpoint di set validasi.
+
+Stanley bukan pembanding hasil.
+
 | Preset | Fungsi di `config.py` | Isi |
 |---|---|---|
-| `car` | `car_config` | Model mobil nyata hasil identifikasi: L 0.135 m, dt 1/30 s, v 0.11 m/s, δ maks 25°, laju setir 200°/s, ρ (look-ahead) 0.40 m, kamera dan BEV dari `bev.yaml` + `camera_calib.yaml`. Dipakai untuk Stanley |
+| `car` | `car_config` | Model mobil nyata hasil identifikasi: L 0.135 m, dt 1/30 s, v 0.11 m/s, δ maks 25°, laju setir 200°/s, ρ (look-ahead) 0.40 m, kamera dan BEV dari `bev.yaml` + `camera_calib.yaml`. Dipakai untuk pengendali acuan Stanley |
 | `car_train` | `car_train_config` | `car` + observasi v3 (hanya keluaran detektor) + DR dasar + cost = frame tanpa lock. Dipakai untuk evaluasi PPO-L di lintasan nyata |
 | `car_opt` | `car_opt_config` (`TRAIN_OPT`) | **Preset pelatihan model laporan.** Isinya `car_train` + distribusi path `TRAIN_FINAL` + 50 % path S-curve mirip lintasan nyata |
 | `car_n3` | `car_n3_config` (`TRAIN_N3`) | `car_opt` + noise kondisi nyata Desember 2026: lock putus-sambung dan lompatan garis di tikungan (`NOISE_DEC`), DR noise ×0.5–1.5. Juga semantik Pi untuk garis hilang: lock hilang ≥ 8 frame → mobil berhenti, jalan lagi saat lock kembali, gagal bila diam > 3 s |
