@@ -11,3 +11,10 @@ __pycache__/
 *.zip
 # bundel salinan lama untuk Pi (usang; pakai deploy_pi/ yang dibuat dari deploy/)
 pi_bundle/
+# run pelatihan: hanya model laporan (CAPS s5) dan pembanding ablasi (opt_a s2) yang di-commit.
+# Run lain dibuat ulang dengan perintah di docs/daftar_run.md (python tools/daftar_run.py); masih ada di riwayat git.
+runs/*
+!runs/car_opt2_t05s05_s5/
+!runs/car_opt_a_s2/
+# dipakai tests/test_car_n4.py (uji regresi reward)
+!runs/car_n3_cs1_wd200_s1/
