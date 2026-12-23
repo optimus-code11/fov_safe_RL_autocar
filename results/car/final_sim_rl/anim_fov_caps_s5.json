@@ -1,0 +1,9 @@
+{
+ "file": "results/car/final_sim_rl/anim_fov_caps_s5.mp4",
+ "frames": 760,
+ "fps": 30,
+ "width": 1600,
+ "height": 900,
+ "codec": "avc1",
+ "seed": 0
+}

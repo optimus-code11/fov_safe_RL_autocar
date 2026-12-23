@@ -1,0 +1,77 @@
+# Visualisasi simulasi untuk laporan: PPO-L saja (`final_sim_rl.py`)
+
+Model utama: **PPO-L CAPS s5**, yaitu model yang diuji di mobil: `deploy/models/policy_car_opt2_caps_s5.npz`. Simulasi memakai
+checkpoint sumbernya, `runs/car_opt2_t05s05_s5/val_best.pt` (tercatat di metadata `source` npz; selisih δ npz vs simulator
+< 1e-6 rad, `tests/test_deploy.py`). Model **opt_a_s2** (`runs/car_opt_a_s2/val_best.pt`, sumber `policy_car_opt_a_s2.npz`) hanya
+dipakai di gambar ablasi CAPS. Tidak ada Stanley sebagai pembanding.
+
+Setup sama dengan `final_sim.py` / `final.real_episode`: lintasan nyata 36 stiker (simulasi, preset car/car_train), 0.11 m/s,
+dengan noise, seed noise 0–9. Simulator dan model tidak diubah. Folder `results/car/final_sim/` tidak ditimpa.
+
+```bash
+python final_sim_rl.py figs     # gambar 1-4 + angka_caps_s5.json
+python final_sim_rl.py anim     # anim_fov_caps_s5.mp4
+```
+
+## File
+
+| File | Isi |
+|---|---|
+| `fig_lintasan_caps_s5.png/.pdf` | Peta lintasan nyata (garis stiker) dengan jejak mobil CAPS s5 (seed 0) diwarnai \|CTE detektor\|, tanda start, dan label segmen lurus / tikungan kiri / tikungan kanan (tikungan = \|κ\| ≥ 1 m⁻¹) |
+| `fig_sinyal_caps_s5.png/.pdf` | Terhadap posisi s (seed 0): CTE detektor (pita target ±5 cm), HE detektor, δ terkirim (batas ±25°), status lock |
+| `fig_metrik_caps_s5.png/.pdf` | Batang mean ± std 10 seed noise (titik = tiap seed) untuk RMS CTE, lock %, osilasi > 1 Hz, δ maks, dengan garis target 5 cm / 90 % / 5° / 30° |
+| `fig_ablasi_caps.png/.pdf` | δ terhadap s untuk CAPS s5 dan opt_a_s2 (tanpa CAPS) pada seed noise 0 yang sama; panel bawah = δ dikurangi tren 0.15 m, hanya di bagian lurus (\|κ\| < 0.3 m⁻¹) |
+| `anim_fov_caps_s5.mp4` (tidak di-commit) | Animasi CAPS s5: peta zoom mengikuti mobil dengan area pandang kamera, stiker terlihat, p1/p2, garis fit, titik look-ahead dan sinar α, kedip merah + "LOCK HILANG" saat lock hilang; panel pandangan kamera (frame kendaraan); panel kecil CTE dan δ yang berjalan. 30 fps (real time), 1600 × 900, H.264 (`avc1`), 760 frame, 25.3 s. Buat ulang dengan `python final_sim_rl.py anim` |
+| `anim_fov_caps_s5.json` | Parameter video (frame, fps, resolusi, codec) |
+| `angka_caps_s5.json` | Semua angka di balik gambar: episode seed 0, 10 seed noise per seed, ablasi, set uji 40 lintasan |
+
+PNG 200 dpi; PDF vektor. Ukuran huruf 12–14 pt untuk cetak setengah halaman A4.
+
+## Angka di balik gambar 3: lintasan nyata (simulasi), 0.11 m/s, 10 seed noise
+
+| Metrik | mean ± std | min – maks | Target | Tercapai |
+|---|---|---|---|---|
+| RMS CTE [cm] | **4.02 ± 0.12** | 3.82 – 4.25 | ≤ 5 | ya (10/10 seed) |
+| lock [%] | **98.51 ± 0.21** | 98.1 – 98.8 | ≥ 90 | ya |
+| osilasi setir > 1 Hz [°] | **0.17 ± 0.03** | 0.12 – 0.22 | ≤ 5 | ya |
+| δ maks [°] | **14.71 ± 1.74** | 12.7 – 18.4 | ≤ 30 | ya |
+
+Lulus KAK (CTE, δ, osilasi) dan selesai: **10/10 seed**. Angkanya identik dengan evaluasi tersimpan
+(`results/car/opt2/rl_real_car_opt2_t05s05.json`); cek ada di `angka_caps_s5.json["cek_vs_evaluasi_tersimpan"]`.
+Episode seed 0 (gambar 1, 2, animasi): RMS CTE 3.82 cm, RMS HE 11.76°, lock 98.8 %, δ maks 13.4°, osilasi 0.12°.
+
+## Ablasi CAPS (gambar 4), 10 seed noise (`results/car/final_sim/ayunan_setir.json`)
+
+| | RMS δ di bagian lurus [°] | total variasi δ [°/m] |
+|---|---|---|
+| CAPS s5 (dengan CAPS) | **1.45 ± 0.08** | 65.3 ± 8.8 |
+| opt_a_s2 (tanpa CAPS) | 5.59 ± 1.01 | 147.3 ± 16.8 |
+
+Ayunan opt_a_s2 lambat: frekuensi dominan 0.57 Hz di bagian lurus terakhir (seed 0). Karena itu ayunan ini tidak tertangkap
+metrik osilasi > 1 Hz (KAK), tetapi terlihat jelas di gambar 4.
+
+## Set uji 40 lintasan acak (seed baru, R_min nyata 0.57–0.90 m, 0.11 m/s, dengan noise; `results/car/opt2/testset.json`)
+
+CAPS s5, mean ± std atas 40 lintasan:
+
+| Metrik | Nilai |
+|---|---|
+| RMS CTE [cm] | 5.21 ± 1.18 |
+| CTE maks [cm] | 14.28 ± 2.53 |
+| RMS HE [°] | 17.22 ± 3.73 |
+| maks \|α\| [°] | 20.12 ± 4.96 |
+| lock [%] | 98.67 ± 0.23 |
+| osilasi > 1 Hz [°] | 0.15 ± 0.04 (maks 0.27) |
+| δ maks [°] | 17.88 ± 4.45 |
+| lulus KAK | **42.5 % (17/40)** |
+
+Lintasan set uji lebih tajam dari lintasan nyata (R_min nyata 0.50 m di satu tikungan, sedangkan set uji punya tikungan
+0.57–0.90 m yang lebih panjang dan lebih banyak). **Semua 23 kegagalan KAK di set uji disebabkan RMS CTE > 5 cm.** Tidak ada
+yang karena δ > 30°, osilasi > 5°, atau tidak selesai.
+
+## Model opt4 (gambar `*_opt4.png`): belum dibuat
+
+Training Opt4 belum selesai. 8 dari 12 run selesai (485 iterasi), tetapi 4 run `car_n4_cs2_wd100_s3` dan
+`car_n4_cs2_wd200_s{1,2,3}` terhenti di iterasi 310–325 (22 Des, 22:17). Seleksi dan ekspor belum dijalankan, jadi belum ada
+model opt4 terpilih. Setelah diekspor (`results/car/opt4/export.json`), gambar 1–3 dibuat dengan
+`python final_sim_rl.py figs --model opt4`.
