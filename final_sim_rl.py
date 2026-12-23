@@ -458,14 +458,106 @@ def anim(seed=SEED, fps=30):
               open(f"{OUT}/anim_fov_caps_s5.json", "w"), indent=1)
 
 
+def anim_peta(seed=SEED, fps=30, preview_s=8.0):
+    """Versi demo sederhana: HANYA peta (zoom mengikuti mobil) 1920x1080 tanpa sumbu. Elemen: stiker, mobil, area pandang
+    kamera (hijau = garis terdeteksi, merah = lock hilang), stiker terlihat, titik look-ahead; teks judul + t; inset lintasan.
+    Episode sama dengan anim(): CAPS s5, lintasan nyata, seed noise 0."""
+    import cv2
+    import final_fov as V
+    plt = style()
+    from matplotlib.patches import Polygon
+    from animate_car import vehicle_poly
+    from validate_car import _track
+    tr = _track("photo36@0.003")
+    P = tr["path"]
+    env, lg, frames = V.run(("rl", CAPS), seed)
+    cg = V.CamGeom(env.cam)
+    r = V.prepare("PPO-L CAPS s5", COL, env, lg, frames, P, cg)
+    c = env.cfg.car
+    DL, DW = c.dash_length, 0.015
+    t = lg["t"] - lg["t"][0]
+    n = len(t)
+    RED = "#e0301e"
+    WIN_W = 1.9                      # lebar jendela peta [m]; tinggi = 9/16 lebar
+    AHEAD = 0.38                     # pusat jendela di depan poros depan [m] (area pandang sampai 0.9 m)
+
+    fig = plt.figure(figsize=(19.2, 10.8), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_facecolor("#fbfbf8")
+    for (cx, cy), h in zip(env.dash_xy, env.dash_hd):
+        ax.add_patch(Polygon(V.rect(cx, cy, h, DL, DW), closed=True, fc="#e3b505", ec="#8a6d00", lw=0.6, zorder=2))
+    st_hl = [ax.add_patch(Polygon(V.rect(cx, cy, h, DL + 0.010, DW + 0.010), closed=True, fc="none", ec=COL, lw=2.5,
+                                  visible=False, zorder=4)) for (cx, cy), h in zip(env.dash_xy, env.dash_hd)]
+    fov = ax.add_patch(Polygon(cg.outline, closed=True, fc=COL, ec=COL, alpha=0.18, lw=2.0, zorder=3))
+    body = ax.add_patch(Polygon(vehicle_poly(0, 0, 0), closed=True, fc="#2b6cb0", ec="k", lw=1.5, alpha=0.95, zorder=6))
+    la, = ax.plot([], [], "o", color=COL, mec="k", mew=1.5, ms=14, zorder=8)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    txt = fig.text(0.015, 0.975, "", fontsize=30, va="top", ha="left", family="DejaVu Sans",
+                   bbox=dict(fc="white", ec="0.75", alpha=0.85, boxstyle="round,pad=0.4"))
+    ins = fig.add_axes([0.835, 0.025, 0.15, 0.15])
+    ins.set_facecolor((1, 1, 1, 0.85))
+    ins.plot(P.xy[:, 0], P.xy[:, 1], color="0.45", lw=2)
+    ins_car, = ins.plot([], [], "o", color="#2b6cb0", mec="k", ms=10)
+    ins.set_aspect("equal", adjustable="datalim")
+    ins.set_xticks([])
+    ins.set_yticks([])
+    for sp_ in ins.spines.values():
+        sp_.set_edgecolor("0.6")
+    fig.canvas.draw()
+    w, h = fig.canvas.get_width_height()
+    out = f"{OUT}/anim_peta_caps_s5.mp4"
+    if os.path.exists(out):
+        raise SystemExit(f"{out} sudah ada (tidak ditimpa)")
+    vw, codec = None, None
+    for cc in ("avc1", "mp4v"):
+        vw = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*cc), fps, (w, h))
+        if vw.isOpened():
+            codec = cc
+            break
+    k_prev = int(round(preview_s * fps))
+    for k in range(n):
+        f = frames[k]
+        x, y, th = lg["x"][k], lg["y"][k], lg["theta"][k]
+        lost = not f["lock"]
+        ok, _, _ = V.sticker_state(env, x, y, th)
+        fov.set_xy(V.to_world(cg.outline, x, y, th))
+        fov.set_facecolor(RED if lost else COL)
+        fov.set_edgecolor(RED if lost else COL)
+        fov.set_alpha(0.28 if lost else 0.18)
+        body.set_xy(vehicle_poly(x, y, th))
+        for i, p_ in enumerate(st_hl):
+            p_.set_visible(bool(ok[i]))
+        if f["lock"] and f["dir"] is not None:
+            p = V.to_world(np.array([[V.RHO, f["la"]]]), x, y, th)[0]
+            la.set_data([p[0]], [p[1]])
+        else:
+            la.set_data([], [])
+        cx, cy = x + AHEAD * math.cos(th), y + AHEAD * math.sin(th)
+        ax.set_xlim(cx - WIN_W / 2, cx + WIN_W / 2)
+        ax.set_ylim(cy - WIN_W * 9 / 32, cy + WIN_W * 9 / 32)
+        ins_car.set_data([x], [y])
+        txt.set_text(f"PPO-L CAPS s5 (simulasi)\nt = {t[k]:5.2f} s")
+        fig.canvas.draw()
+        img = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]
+        vw.write(cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+        if k == k_prev:
+            fig.savefig(f"{OUT}/anim_peta_caps_s5_t{preview_s:.0f}s.png", dpi=100)
+    vw.release()
+    plt.close(fig)
+    print("->", out, f"({n} frame, {n / fps:.1f} s, {w}x{h}, codec {codec}); pratinjau t = {preview_s:.0f} s")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["figs", "anim"])
+    ap.add_argument("what", choices=["figs", "anim", "anim_peta"])
     ap.add_argument("--model", default="caps", choices=["caps", "opt4"])
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     if a.what == "figs":
         figs(a.model)
+    elif a.what == "anim_peta":
+        anim_peta()
     else:
         anim()
 
