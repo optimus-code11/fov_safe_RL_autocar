@@ -1,5 +1,12 @@
 # Safe RL (PPO-Lagrangian) untuk Visual-Servoing Path Following dengan Batasan FOV
 
+> **Catatan historis.** Ini README lama proyek, berisi log pengembangan. Petunjuk yang berlaku ada di `README.md`
+> utama. Beberapa hal yang dibahas di sini sudah tidak ada di branch `main`, tetapi masih tersedia di riwayat git (tag
+> `laporan-v1`):
+> - folder `matlab/` dan skrip ekspor `.mat`;
+> - hasil tahap awal `results/toy_*` dan `results/paper*`;
+> - folder `runs/` lama.
+
 Port Python dari simulasi MATLAB paper Ramadhan dkk. (*Visual-Servoing Path-Following Control with
 FOV Constraints Using BLF*), dengan kontroler BLF diganti policy PPO-Lagrangian dan Stanley sebagai
 pembanding. Penurunan metodenya ada di dokumen "Penurunan Kontroler Safe RL (PPO-Lagrangian)".
@@ -76,10 +83,8 @@ python ppo_lagrangian.py $C $D $E $B --w-dact 10             --out runs/toy_v3_C
 python ppo_lagrangian.py $C $D $E $B --w-dact 10 --rho 0.25 --out runs/toy_v3_CDEBF_wd10   # ρ = 0.25 (fisik!)
 python tune_stanley.py --preset toy --rho 0.25 --out results/toy_v3/stanley_rho025          # ke_best = 1.5
 python compare_v3.py --out results/toy_v3      # CSV, markdown, plot; v ∈ {0.42, 0.6, 0.84} × noise × blind
-python export_policy_mat.py --ckpt runs/toy_v3_CDEB_wd10/best.pt  --out matlab/policy_toy_v3.mat
-python export_policy_mat.py --ckpt runs/toy_v3_CDEBF_wd10/best.pt --out matlab/policy_toy_v3_rho025.mat
 ```
-Rantai ablation memakai `--w-dact 3` (setelan toy lama). MATLAB: `PRESET = 'toy_v3'` atau `'toy_v3_rho025'` di `main_compare.m`.
+Rantai ablation memakai `--w-dact 3` (setelan toy lama).
 
 ### Hasil ablation (path uji, v = 0.6 m/s, **dengan noise**, blind = tidak, 1 seed)
 
@@ -159,7 +164,6 @@ max |Δx|, |Δct|, |Δα| ≤ 1.2e-7.
 | `tests/test_car.py` | Uji kesetaraan dengan kode Pi + smoke test `CarEnv` |
 | `evaluate_car.py` | Tuning k Stanley (path acak) + tabel KAK di lintasan nyata → `results/car/` |
 | `tools/export_policy_npz.py` | Checkpoint → `deploy/models/*.npz` (+ salin `lane_obs.py` ke `deploy/`) |
-| `tools/export_car_mat.py` | Lintasan, kamera, dan log referensi untuk uji kesetaraan MATLAB |
 | `deploy/` | Kode untuk Raspberry Pi (`rl_steer.py`, patch `stanley_field.py`), lihat `deploy/README.md` |
 | `tests/test_deploy.py` | δ deploy (numpy) == δ simulator (< 1e-6) |
 | `animate_car.py` | Animasi Stanley k=1 vs PPO-L di lintasan nyata (area pandang kamera, stiker terlihat, CTE & δ) → `results/car/animation_car*.mp4` |
@@ -374,16 +378,13 @@ besar. Tidak ada varian PPO-L yang mendekati Stanley k = 3 dalam RMS CTE.
 **Kesimpulan untuk uji mobil:** pembanding Stanley yang adil adalah k ≈ 2–3, bukan k = 1. Langkah paling murah adalah menguji Stanley
 dengan `--k 2` lalu `--k 3` di mobil (tanpa kode baru). PPO-L layak diuji sebagai perbandingan, bukan sebagai kontroler yang terbukti lebih baik.
 
-### Deployment & MATLAB
+### Deployment
 
 - `deploy/` (lihat `deploy/README.md`): `rl_steer.py` (numpy), salinan identik `lane_obs.py`, `models/policy_car.npz`,
   `stanley_field.py` + `stanley_field_rl.patch` (`--controller rl`, default tetap Stanley, pengaman tidak berubah).
   `tests/test_deploy.py`: δ deploy vs simulator **max 3.7e-8 rad** (1502 langkah, termasuk 28 frame tanpa lock).
   Uji integrasi: patch diterapkan ke salinan kode Pi lalu `stanley_field.py --controller rl --dry-run` dijalankan pada video
   kamera mentah run 21 Nov. Program jalan sampai selesai (1011 frame armed, replay open-loop).
-- MATLAB R2025b: `matlab/params_car.m`, `sim_car_stanley.m`, `test_car_equivalence.m` (data dari
-  `python tools/export_car_mat.py`). Stanley versi mobil, tanpa noise, 736 langkah: selisih maks MATLAB vs Python
-  x/y 5.6e-17 m, δ 4.2e-16 rad, CTE 1.4e-16 m, lock identik (`matlab/car_equivalence.txt`).
 
 ### Opsi B: skenario dengan batasan visibilitas aktif (`results/car/optionB/`, `optionB.py`)
 
