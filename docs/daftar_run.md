@@ -24,6 +24,11 @@ tabel di bawah.
 
 Hasil yang dipakai laporan ada di `results/car/`, dan gambar laporan di `results/car/final_sim_rl/`.
 
+## Preset car_n4 (tidak dipakai laporan)
+
+Preset car_n4 dan tests/test_car_n4.py adalah implementasi awal saran perbaikan desain reward (bonus per langkah dan
+penalti gagal sebanding sisa lintasan; laporan Bab 6, saran 3). Pelatihannya belum selesai dan tidak dipakai di laporan.
+
 ## Run pelatihan
 
 | Run | Ukuran | Preset | Perintah pelatihan |

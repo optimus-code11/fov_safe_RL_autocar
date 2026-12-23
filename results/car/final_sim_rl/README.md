@@ -151,7 +151,7 @@ pembulatan ke 6 angka penting.
 - **Baris tanpa lock.** Ada 9 baris dengan `has_lock = 0`, dan di baris itu `cte_m` dan `he_rad` bernilai 0. Saring
   `has_lock = 1` sebelum menghitung statistik CTE/HE.
 - **Kolom `stopped` selalu 0 di episode ini.** Episode lintasan nyata memakai `lost_mode = "fail"`, karena logika
-  tahan/berhenti (`"resume"`) hanya ada di preset car_n3/car_n4. Kolom ini tetap disertakan agar format CSV sama untuk
+  tahan/berhenti (`"resume"`) hanya ada di preset car_n3. Kolom ini tetap disertakan agar format CSV sama untuk
   episode lain.
 - **Posisi baris tanpa lock.** Lock hilang di baris 517 (1 frame, tikungan kanan) dan di baris 752–759 (8 frame, ujung
   lintasan, s 3.13–3.16 m, saat stiker sudah habis). Episode berakhir sebagai "selesai" di baris 759.
@@ -165,10 +165,3 @@ pembanding di episode yang sama:
 - RMS `cte_true_m` = 2.14 cm;
 - lock 98.8 %;
 - episode selesai dan lulus KAK.
-
-## Model opt4 (gambar `*_opt4.png`): belum dibuat
-
-Training Opt4 belum selesai. 8 dari 12 run selesai (485 iterasi), tetapi 4 run `car_n4_cs2_wd100_s3` dan
-`car_n4_cs2_wd200_s{1,2,3}` terhenti di iterasi 310–325 (22 Des, 22:17). Seleksi dan ekspor belum dijalankan, jadi belum ada
-model opt4 terpilih. Setelah diekspor (`results/car/opt4/export.json`), gambar 1–3 dibuat dengan
-`python final_sim_rl.py figs --model opt4`.
